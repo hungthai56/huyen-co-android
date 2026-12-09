@@ -129,3 +129,20 @@ import java.time.LocalDate
         }
     }
 }
+
+@Composable private fun TamTaiDetail(yearBranch:Int,position:Int){
+    val names=listOf("Địa Võng","Địa Hình","Thiên Linh","Thiên Hình","Thiên Cướp","Hắc Sát","Âm Mưu","Bạch Sát","Nhơn Hoàng","Thiên Họa","Địa Tài","Địa Bại")
+    val days=listOf(22,14,15,14,13,11,20,8,8,7,6,21)
+    Panel{
+        Text("Tam Tai · lời luận và phong tục",color=Gold,fontSize=20.sp)
+        Text("Năm "+listOf("đầu","giữa","cuối")[position]+" trong ba năm Tam Tai.")
+        Text("Bài 27 luận Tam Tai nặng hơn sao, hạn; mỗi tuổi gặp ba năm liên tiếp. Sách nói trong ba năm có một năm nặng, nhưng không quy định cố định năm giữa luôn nặng nhất.")
+        Text("Tam Ngươn Tiểu Lược · bài 27 · tr. in 48–49.",color=Muted,fontSize=12.sp)
+        DetailDisclosure("Nghi thức dân gian được ghi trong sách"){
+            Text("Năm "+ClassicEngine.branches[yearBranch]+" · thần "+names[yearBranch]+" · ngày "+days[yearBranch]+".")
+            Text("Sách ghi lễ có đồ thế, bộ tam sanh, tóc, rối và ghi tuổi người mắc Tam Tai; gói cùng ít tiền bạc, cúng chiều tối tại ngã ba đường, quay lộ, rồi bỏ gói. Sách ghi có thể cúng trước một hoặc hai ngày; đồ lễ người khác ăn được, người cúng thì kiêng.")
+            Text("Đây là mô tả phong tục, không phải yêu cầu thực hiện. Không bỏ đồ trên đường, không gây cản trở giao thông hoặc đốt lửa nơi công cộng. Không có bằng chứng nghi thức làm thay đổi vận hạn.",color=Muted,fontSize=12.sp)
+            Text("Nguồn: Tam Ngươn Tiểu Lược · bài 27 · tr. in 49 (PDF 50).",color=Muted,fontSize=12.sp)
+        }
+    }
+}
