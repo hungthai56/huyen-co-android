@@ -60,6 +60,22 @@ object TamNguonRules {
         }
     }
     val palaces=listOf("Càn","Khảm","Cấn","Chấn","Tốn","Ly","Khôn","Đoài")
+    data class PrintedPalace(val male:Int,val female:Int,val printedPage:Int)
+    // Direct rows only. 1992 is printed Khôn/Đoài, not corrected to a modern formula.
+    private val verifiedYears=mapOf(
+        1984 to PrintedPalace(7,2,6),
+        1996 to PrintedPalace(4,6,6),
+        2008 to PrintedPalace(1,2,6),
+        2020 to PrintedPalace(7,2,6),
+        2032 to PrintedPalace(4,6,6),
+        1992 to PrintedPalace(6,7,12),
+        2028 to PrintedPalace(2,7,12),
+        2040 to PrintedPalace(6,1,12),
+        2017 to PrintedPalace(1,2,12),
+        2029 to PrintedPalace(7,2,12),
+        2005 to PrintedPalace(4,6,12)
+    )
+    fun printedPalace(year:Int)=verifiedYears[year]
     // Tam Ngươn Đồ Hình printed pp24–31, PDF pp25–32.
     val directionNames=listOf("Bắc","Đông Bắc","Đông","Đông Nam","Nam","Tây Nam","Tây","Tây Bắc")
     private val fortuneNames=listOf("Sanh khí","Duyên niên","Thiên y","Phục vị","Tuyệt mạng","Ngũ quỉ","Lục sát","Họa hại")
