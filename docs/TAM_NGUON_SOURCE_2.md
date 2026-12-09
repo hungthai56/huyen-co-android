@@ -1,0 +1,13 @@
+# Bộ 10 cổ thư — đợt Tam Ngươn 2
+
+## Dữ liệu mới hiển thị trực tiếp (không tải PDF)
+- Tam Ngươn Đồ Hình, phần “Bài coi cung phi, coi trực gì, mạng gì”, trang in 6–14, PDF 7–15. Nhập 60 đoạn Can Chi, mỗi đoạn có ba năm Thượng/Trung/Hạ sanh; tổng 180 năm liên tiếp 1864–2043. Lưu riêng từng cặp cung phi nam/nữ theo bản in, cung sanh, mạng hành, trực, kỳ sanh và trang bắt đầu/kết thúc. Không tự suy ra ngoài phạm vi bảng. Chưa nhập phần cốt con và lời giải chữ A/H/T.
+- Giữ những dòng khác với công thức hiện đại: 1990 nam Khảm nữ Tốn; 1992 nam Khôn nữ Đoài; 1983 và 2001 nam Tốn nữ Đoài. Không sửa theo quy luật suy đoán. Từng mục là dữ liệu chép lại, cần kiểm tra chéo lần nữa trước phát hành.
+- Hướng nhà/la bàn: đã nối bảng 180 năm vào màn hình tra cung phi và giữ lựa chọn cung thủ công; hiển thị cung sanh/mạng/trực từ sách. Các hướng tra theo bảng chữ Q của đợt 1.
+- Tam Ngươn Đại Lược, trang in 35–36, PDF 36–37: 64 tổ hợp “8 cung biến”, có tên Phước đức, Du hồn, Tuyệt thể, Qui hồn ghi kèm. Cưới gả xét cả hai cung theo Tam Ngươn Đồ Hình tr.14. Màn hình Hợp tuổi đối chiếu riêng cung phi nam/nữ và cung sanh; không cộng điểm. Trang in 37, PDF 38: bốn cặp Bát san tuyệt mạng và bốn cặp Bát san giao chiến. Trang in 36: sáu cặp Thiên can sát mạng (tên mục sách, nội dung là tuổi địa chi). Dần–Tỵ được đọc theo hình ảnh hùm bắt rắn trong câu thơ cùng dòng; không tự áp dụng quy tắc khác. Sách Coi Bói tr.179 vẫn được đối chiếu riêng. Chưa có kết luận tổng hợp cưới gả.
+- Tam Ngươn Tiểu Lược, Bài 41 “Bát-môn Tiểu-độn”, trang in 63–64, PDF 64–65: đủ 60 ngày Can Chi chia 8 cửa. Giữ tên Kiển như bài thơ trang 64, không thay bằng bảng Đại-độn. Các dòng Thương, Đỗ ghi “6 ngày” nhưng liệt kê 9 tên: lấy danh sách tên đọc được, không bỏ ba tên. Hưu 9, Sanh 6, Thương 9, Đỗ 9, Kiển 6, Tử 9, Kinh 6, Khai 6; 21 ngày thuộc nhóm tốt/tốt lắm theo bảng, 39 nhóm xấu/xấu lắm. Kết quả xuất hành hiển thị trực tiếp cửa, cung, lời lược giải và nguồn. Tốt/xấu theo sách, không phải dự báo được kiểm chứng.
+
+## Kiểm tra
+- Đọc ảnh từ PDF gốc, nhập dữ liệu vào Kotlin. Kiểm tra tĩnh từ mã đã commit: 60 đoạn/180 năm liên tiếp không trùng, đủ 60 Can Chi ngày không trùng, 8 hàng cung biến đủ tám tổ hợp và đối xứng, màn hình có liên kết các hàm mới.
+- Thêm JUnit kiểm tra biên và các trường hợp bản in. Chưa chạy JUnit/Android CI hoặc kiểm thử thiết bị trong đợt này.
+- Chưa tăng version, chưa build APK. Còn các module Tử Vi/Bát tự, Lỗ Ban, tuổi làm nhà, nạp âm và một số kết quả lịch/widget chưa thay bằng nguồn thuộc 10 tài liệu. Phần 125 quẻ, giải mộng, nhân tướng, cân lượng Đại Diệc và các bộ Dịch/xăm còn thiếu dữ liệu. Không coi dự án đã đạt yêu cầu nguồn toàn diện.
