@@ -159,3 +159,60 @@ import java.time.format.DateTimeFormatter
         Text("Phân hạng đại kiết, tiểu kiết, đại hung, tiểu hung theo bảng cổ thư; không bảo đảm kết quả thực tế.",color=Muted,fontSize=12.sp)
     }
 }
+
+@Composable internal fun ClassicalMarriagePanel(){
+    Header("Hợp tuổi cưới gả","Tam Ngươn Đồ Hình & Đại Lược")
+    var groom by rememberSaveable{mutableStateOf("")}
+    var bride by rememberSaveable{mutableStateOf("")}
+    Panel{
+        Text("Năm sinh âm lịch chú rể",color=Gold)
+        ProfilePicker{p->groom=VietCalendar.fromSolar(LocalDate.ofEpochDay(p.day)).year.toString()}
+        OutlinedTextField(groom,{groom=it.filter{c->c.isDigit()}.take(4)},label={Text("Năm sinh chú rể")},singleLine=true,modifier=Modifier.fillMaxWidth())
+        Text("Năm sinh âm lịch cô dâu",color=Gold)
+        ProfilePicker{p->bride=VietCalendar.fromSolar(LocalDate.ofEpochDay(p.day)).year.toString()}
+        OutlinedTextField(bride,{bride=it.filter{c->c.isDigit()}.take(4)},label={Text("Năm sinh cô dâu")},singleLine=true,modifier=Modifier.fillMaxWidth())
+        Text("Tra trực tiếp năm in trong sách: 1864–2043. Cung sanh và cung phi là hai dữ liệu khác nhau.",color=Muted,fontSize=12.sp)
+    }
+    val g=groom.toIntOrNull()?.let{TamNguonBirthCatalog.find(it)}
+    val b=bride.toIntOrNull()?.let{TamNguonBirthCatalog.find(it)}
+    if(g==null||b==null){
+        Text("Nhập đủ hai năm thuộc bảng sách.",color=Muted)
+        return
+    }
+    Panel{
+        listOf("Chú rể" to g,"Cô dâu" to b).forEach{(label,p)->
+            val phi=if(label=="Chú rể")p.male else p.female
+            Text(label+" · "+ClassicEngine.years[VietCalendar.yearIndex(p.year)],color=Gold,fontSize=18.sp)
+            Text("Cung sanh "+TamNguonRules.palaces[p.birthPalace]+" · cung phi "+TamNguonRules.palaces[phi])
+            Text("Mạng "+p.element+" · Trực "+p.truc)
+            Text("Tam Ngươn Đồ Hình · tr. in "+p.pageLabel,color=Muted,fontSize=12.sp)
+            HorizontalDivider()
+        }
+        Text("Cưới gả xét cả cung sanh và cung phi",color=Muted,fontSize=13.sp)
+        Text("Tam Ngươn Đồ Hình · tr. in 14 (PDF 15).",color=Muted,fontSize=12.sp)
+    }
+    listOf(Triple("Cung phi (chánh)",g.male,b.female),Triple("Cung sanh (phó)",g.birthPalace,b.birthPalace)).forEach{(label,a,c)->
+        val reading=TamNguonMarriage.compare(a,c)
+        Panel{
+            Text(label,color=Gold)
+            Text(TamNguonRules.palaces[a]+" – "+TamNguonRules.palaces[c])
+            Text(reading.name,color=Gold,fontSize=22.sp)
+            reading.special?.let{Text(it,color=UiPalette.bad)}
+            Text("Tam Ngươn Đại Lược · 8 cung biến · tr. in "+reading.page+"; điều kỵ tr. 37.",color=Muted,fontSize=12.sp)
+        }
+    }
+    Panel{
+        Text("Thiên can sát mạng (tên mục trong sách)",color=Gold,fontSize=18.sp)
+        val gi=VietCalendar.yearIndex(g.year)
+        val bi=VietCalendar.yearIndex(b.year)
+        val taboo=TamNguonMarriage.branchTaboo(gi%12,bi%12)
+        Text(if(taboo)"Cặp tuổi nằm trong sáu cặp kỵ cưới gả được liệt kê." else "Không nằm trong sáu cặp được liệt kê; không đồng nghĩa đã hợp tuổi.",color=if(taboo)UiPalette.bad else Muted)
+        Text("Tam Ngươn Đại Lược · tr. in 36, PDF 37.",color=Muted,fontSize=12.sp)
+        HorizontalDivider()
+        Text("Đối chiếu Can Chi · Sách Coi Bói, tr.179",color=Gold)
+        val original=ClassicalRelations.compare(gi,bi)
+        if(original.isEmpty())Text("Không có cặp được ghi nhận trong các bảng đã nhập.",color=Muted)
+        original.forEach{Text(it)}
+        Text("Từng phép được giữ riêng; không cộng điểm hay tự kết luận hôn nhân thành bại. Nội dung phản ánh quan niệm cổ truyền.",color=Muted,fontSize=12.sp)
+    }
+}
