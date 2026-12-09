@@ -3,7 +3,7 @@
 This is the 1.0.0 release candidate source until CI and device checks pass. Do not treat the version number as proof of a successful build.
 
 ## CI
-- Push to main changing gradle.properties runs unit tests and assembles a debug APK; does not publish or use signing secrets.
+- Push to main changing gradle.properties runs unit tests, assembles a debug APK, and automatically signs and publishes a new version if all four signing secrets are present. If secrets are missing, the workflow warns and leaves Releases unchanged.
 - Manual Android CI: publish=false runs the same validation. publish=true additionally requires the four existing signing secrets, verifies the signed APK, compares signing certificate with the previous published APK (if any), and publishes HuyenCo.apk plus SHA256. Existing tags are not overwritten.
 - Unit-test XML is uploaded even if tests fail. Debug APK must not be installed as the production app: the signature differs from the release key.
 - Install only the first signed release from Releases; future versions increase code and version name and retain the original signing key. User confirmation in Android is required for each sideloaded update.
