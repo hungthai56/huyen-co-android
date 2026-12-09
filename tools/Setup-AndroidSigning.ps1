@@ -121,7 +121,7 @@ try {
     Set-RepoSecret 'ANDROID_STORE_PASSWORD' $password
     Set-RepoSecret 'ANDROID_KEY_ALIAS' $aliasName
     Set-RepoSecret 'ANDROID_KEY_PASSWORD' $password
-    & $gh workflow run android.yml --ref main --repo $repo
+    & $gh workflow run android.yml --ref main --repo $repo -f publish=true
     if ($LASTEXITCODE -ne 0) { throw 'Secrets configured. Trigger Android CI manually from GitHub Actions.' }
     Write-Host 'Setup completed. Signed build requested.' -ForegroundColor Green
     Write-Host "Back up this key securely: $key"
