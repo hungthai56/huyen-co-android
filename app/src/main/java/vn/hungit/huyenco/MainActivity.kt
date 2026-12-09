@@ -146,7 +146,8 @@ class MainActivity:ComponentActivity(){
     }
 }
 @Composable private fun WeightScreen(initial:BirthProfile?){
-    Header("Cân xương luận số","Đối chiếu Sách Coi Số và Đại Diệc Toàn Bộ")
+    Header("Cân xương chuyên sâu","Đối chiếu Sách Coi Số và Đại Diệc Toàn Bộ")
+    WeightGuide()
     var year by rememberSaveable{mutableIntStateOf(0)}
     var month by rememberSaveable{mutableIntStateOf(0)}
     var day by rememberSaveable{mutableIntStateOf(0)}
