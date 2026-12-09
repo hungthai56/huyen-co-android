@@ -19,7 +19,10 @@ class ClassicalAdviceTest {
         assertTrue(ClassicalAdvice.age(16)!!.source.contains("36"))
         assertTrue(ClassicalAdvice.age(27)!!.text.contains("nhân nghĩa"))
         assertNull(ClassicalAdvice.age(15))
-        assertEquals(12,(0..59).count{ClassicalAdvice.age(it)!=null})
+        assertEquals(21,(0..59).count{ClassicalAdvice.age(it)!=null})
+        assertTrue(ClassicalAdvice.age(34)!!.text.contains("dằn bớt"))
+        assertTrue(ClassicalAdvice.age(41)!!.source.endsWith("50"))
+        assertNull(ClassicalAdvice.age(29))
         assertNull(ClassicalAdvice.age(59))
     }
 }
