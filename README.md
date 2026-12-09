@@ -1,5 +1,10 @@
 # Huyền Cơ Android
 Ứng dụng tra cứu huyền học cổ truyền Việt Nam. Kotlin + Jetpack Compose; dữ liệu tính toán tách khỏi lời giải.
+## v1.0.0 — Release candidate (kiểm thử trước phát hành)
+- Chốt mã nguồn 29 đường dẫn và toàn bộ module đã triển khai. Chưa xác nhận APK chạy thực tế.
+- Kiểm thử và build debug khi tăng phiên bản trên main; chỉ phát hành bản ký khi chạy Android CI thủ công với publish=true.
+- Kiểm tra package, versionCode, versionName, chữ ký APK cập nhật và chữ ký bản phát hành trước. Đính kèm SHA256 khi phát hành.
+- [Quy trình phát hành và checklist thiết bị](docs/RELEASE_1_0.md).
 ## v0.9.0 — Giao diện thương mại (mã nguồn, chưa build)
 - Trang chủ dashboard gọn, sáu lối tắt, ngày âm dương và sự kiện sắp tới; 29 đường dẫn chức năng được phân nhóm, tìm tiếng Việt bỏ dấu và chỉ mục cổ thư.
 - Điều hướng 5 tab, mở thẳng chức năng con, icon Canvas thống nhất, hoạt ảnh nhẹ, ghi chú phương pháp thu gọn.
@@ -56,7 +61,7 @@
 - Kiểm tra bản cập nhật GitHub Releases; tải APK và mở trình cài đặt Android.
 - Các chức năng xem ngày, tướng, giải mộng đầy đủ sẽ cần dữ liệu đã kiểm chứng; không hiển thị tính năng giả.
 ## Build (chỉ khi đã chốt phát triển)
-Actions → Android CI → Run workflow → Artifacts (APK debug dùng thử). Chỉ phát hành APK release khi đã cài đặt khóa ký ổn định.
+Actions → Android CI → Run workflow → publish=false để kiểm thử, hoặc xem lượt tự động khi tăng phiên bản. APK debug chỉ dùng thử. Chỉ chọn publish=true sau khi kiểm thử và cấu hình khóa ký ổn định.
 ## Thiết lập phát hành lần đầu trên Windows (khuyến nghị)
 
 Sau khi CI build debug thành công, dùng [công cụ Setup-AndroidSigning.ps1](tools/Setup-AndroidSigning.ps1). Công cụ kiểm tra đúng tài khoản hungthai56, cài GitHub CLI/JDK nếu thiếu và được đồng ý, tạo hoặc tái sử dụng khóa ký cục bộ, lưu 4 GitHub Actions Secrets qua GitHub CLI rồi kích hoạt Android CI. Không thay khóa nếu đã có release. Không cần PAT.
@@ -81,5 +86,5 @@ Giữ bản sao khóa và mật khẩu riêng. Trong Settings → Secrets and va
 - ANDROID_STORE_PASSWORD
 - ANDROID_KEY_ALIAS (huyenco)
 - ANDROID_KEY_PASSWORD
-Không gửi khóa hoặc mật khẩu trong chat hoặc commit. Chạy workflow thủ công sau khi cấu hình.
+Không gửi khóa hoặc mật khẩu trong chat hoặc commit. Chạy workflow thủ công với publish=true sau khi cấu hình.
 Mỗi lần nâng cấp tăng APP_VERSION_CODE và APP_VERSION_NAME trong gradle.properties. Workflow dùng GITHUB_TOKEN contents:write, phát hành APK ký cố định vào Releases, không cần PAT. APK debug chỉ để thử nghiệm, không cập nhật đè sang release nếu khác chữ ký; nên cài release lần đầu.
