@@ -1,5 +1,9 @@
 name: Android CI
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/release-request.txt'
   workflow_dispatch:
     inputs:
       publish:
@@ -17,6 +21,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -43,7 +49,7 @@ jobs:
           name: HuyenCo-debug
           path: app/build/outputs/apk/debug/app-debug.apk
       - name: Prepare release signing
-        if: inputs.publish
+        if: github.event_name == 'push' || inputs.publish
         id: signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -54,10 +60,7 @@ jobs:
           if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_STORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Release signing is not configured completely. Run the one-time Windows signing setup. No APK release was published."
-            if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-              exit 1
-            fi
-            exit 0
+            exit 1
           fi
           umask 077
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/huyenco.jks"
@@ -74,6 +77,34 @@ jobs:
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/release/app-release.apk
           cp app/build/outputs/apk/release/app-release.apk HuyenCo.apk
           sha256sum HuyenCo.apk > HuyenCo.apk.sha256
+      - name: Verify update compatibility
+        if: steps.signing.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Compare with the newest published, non-prerelease build, not a draft.
+          PREVIOUS=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | select(.draft == false and .prerelease == false)][0].tag_name // empty')
+          if [ -n "$PREVIOUS" ]; then
+            mkdir -p "$RUNNER_TEMP/previous"
+            gh release download "$PREVIOUS" --pattern HuyenCo.apk --dir "$RUNNER_TEMP/previous"
+            SIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+            OLD=$("$SIGNER" verify --print-certs "$RUNNER_TEMP/previous/HuyenCo.apk" | grep 'certificate SHA-256 digest:' | sort)
+            NEW=$("$SIGNER" verify --print-certs HuyenCo.apk | grep 'certificate SHA-256 digest:' | sort)
+            test -n "$OLD"
+            if [ "$OLD" != "$NEW" ]; then
+              echo "::error::Release signing key differs from previous published APK."
+              exit 1
+            fi
+          fi
+      - name: Save verified signed APK
+        if: steps.signing.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: HuyenCo-signed-release
+          path: |
+            HuyenCo.apk
+            HuyenCo.apk.sha256
+          if-no-files-found: error
       - name: Publish new release only
         if: steps.signing.outputs.ready == 'true'
         env:
@@ -82,23 +113,19 @@ jobs:
           VERSION=$(grep '^APP_VERSION_NAME=' gradle.properties | cut -d= -f2)
           TAG="v$VERSION"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Version already published. Increase APP_VERSION_NAME and APP_VERSION_CODE for updates."
-          else
-            # Compare against the most recent published APK before release to preserve upgrade compatibility.
-            PREVIOUS=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=1" --jq '.[0].tag_name // empty')
-            if [ -n "$PREVIOUS" ]; then
-              mkdir -p "$RUNNER_TEMP/previous"
-              gh release download "$PREVIOUS" --pattern HuyenCo.apk --dir "$RUNNER_TEMP/previous"
-              SIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
-              OLD=$("$SIGNER" verify --print-certs "$RUNNER_TEMP/previous/HuyenCo.apk" | grep 'certificate SHA-256 digest:' | sort)
-              NEW=$("$SIGNER" verify --print-certs HuyenCo.apk | grep 'certificate SHA-256 digest:' | sort)
-              test -n "$OLD"
-              if [ "$OLD" != "$NEW" ]; then
-                echo "::error::Release signing key differs from previous published APK."
-                exit 1
-              fi
-            fi
-            gh release create "$TAG" HuyenCo.apk HuyenCo.apk.sha256 --target "$GITHUB_SHA" --title "Huyền Cơ $TAG" --generate-notes
+            echo "Version already exists; refusing to overwrite it."
+            exit 1
+          fi
+          # GITHUB_TOKEN cannot create a release targeting a commit whose
+          # workflow files differ from the current default branch.
+          git fetch origin main
+          if ! git diff --quiet "$GITHUB_SHA" origin/main -- .github/workflows/; then
+            echo "::error::Workflow files changed on main during build. Run again from main without changing workflow files until release finishes."
+            exit 1
+          fi
+          if ! gh release create "$TAG" HuyenCo.apk HuyenCo.apk.sha256 --target "$GITHUB_SHA" --title "Huyền Cơ $TAG" --generate-notes; then
+            echo "::error::GitHub refused to publish. The verified signed APK is retained in the HuyenCo-signed-release artifact. Check repository release/tag restrictions and permissions."
+            exit 1
           fi
       - name: Remove temporary key
         if: always()
