@@ -27,11 +27,11 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-private val Ink=Color(0xFF10241F)
-private val Jade=Color(0xFF20382F)
-private val Gold=Color(0xFFD8B779)
-private val Paper=Color(0xFFF4E8D2)
-private val Muted=Color(0xFFB2C1AF)
+internal val Ink=Color(0xFF10241F)
+internal val Jade=Color(0xFF20382F)
+internal val Gold=Color(0xFFD8B779)
+internal val Paper=Color(0xFFF4E8D2)
+internal val Muted=Color(0xFFB2C1AF)
 class MainActivity:ComponentActivity(){
     override fun onCreate(savedInstanceState:Bundle?){
         super.onCreate(savedInstanceState)
@@ -44,6 +44,13 @@ class MainActivity:ComponentActivity(){
 }
 @Composable private fun HuyenCo(){
     var page by rememberSaveable{mutableStateOf("home")}
+    var bookName by rememberSaveable{mutableStateOf(SourceBook.SO.name)}
+    var sourcePage by rememberSaveable{mutableIntStateOf(1)}
+    var sourceBack by rememberSaveable{mutableStateOf("library")}
+    val stateHolder=androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    fun openSource(book:SourceBook,p:Int,back:String){
+        bookName=book.name;sourcePage=p;sourceBack=back;page="source"
+    }
     var offeredRelease by remember { mutableStateOf<Release?>(null) }
     var showUpdate by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
@@ -57,32 +64,36 @@ class MainActivity:ComponentActivity(){
             confirmButton={TextButton(onClick={showUpdate=false;page="settings"}){Text("Cập nhật")}},
             dismissButton={TextButton(onClick={showUpdate=false}){Text("Để sau")}})
     }
-    BackHandler(page!="home"){page="home"}
+    BackHandler(page!="home"){page=if(page=="source")sourceBack else if(page=="index")"library" else "home"}
     Scaffold(containerColor=Ink,bottomBar={
         NavigationBar(containerColor=Jade){
-            listOf(Triple("home","⌂","Trang chủ"),Triple("library","冊","Cổ thư"),Triple("settings","⚙","Cài đặt")).forEach{(id,symbol,label)->
+            listOf(Triple("home","⌂","Trang chủ"),Triple("calendar","▦","Lịch"),Triple("library","冊","Cổ thư"),Triple("settings","⚙","Cài đặt")).forEach{(id,symbol,label)->
                 NavigationBarItem(selected=page==id,onClick={page=id},icon={Text(symbol,fontSize=22.sp)},label={Text(label)})
             }
         }
     }){padding->
-        Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal=20.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
-            if(page!="home")TextButton(onClick={page="home"}){Text("‹ Trang chủ")}
+        stateHolder.SaveableStateProvider(page){ Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal=20.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
+            if(page!="home")TextButton(onClick={page=if(page=="source")sourceBack else if(page=="index")"library" else "home"}){Text("‹ Quay lại")}
             when(page){
                 "home"->Home{page=it}
-                "weight"->WeightScreen()
+                "weight"->WeightScreen{openSource(SourceBook.SO,it,"weight")}
+                "calendar"->CalendarScreen()
+                "elements"->ElementsScreen()
+                "index"->WeightIndexScreen{openSource(SourceBook.SO,it,"index")}
+                "source"->key(bookName,sourcePage){SourceReader(SourceBook.valueOf(bookName),sourcePage)}
                 "cast"->CastScreen()
-                "library"->LibraryScreen()
+                "library"->LibraryScreen({b->openSource(b,1,"library")},{page="index"})
                 "settings"->SettingsScreen(offeredRelease)
             }
-        }
+        } }
     }
 }
-@Composable private fun Panel(content:@Composable ColumnScope.()->Unit){
+@Composable internal fun Panel(content:@Composable ColumnScope.()->Unit){
     Card(colors=CardDefaults.cardColors(containerColor=Jade),shape=RoundedCornerShape(20.dp),modifier=Modifier.fillMaxWidth()){
         Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(9.dp),content=content)
     }
 }
-@Composable private fun Header(title:String,subtitle:String){
+@Composable internal fun Header(title:String,subtitle:String){
     Text(title,color=Gold,fontSize=30.sp,fontWeight=FontWeight.SemiBold)
     Text(subtitle,color=Muted,fontSize=14.sp)
 }
@@ -90,8 +101,12 @@ class MainActivity:ComponentActivity(){
     Header("HUYỀN CƠ","Tinh hoa huyền học phương Đông")
     Panel{
         Text("今日   ·   HÔM NAY",color=Gold,fontSize=12.sp)
-        Text(LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, dd/MM/yyyy",Locale("vi","VN"))),fontSize=21.sp)
-        Text("Khám phá cổ thư, hiểu thêm phong tục.",color=Muted)
+        val date=todayVN()
+        val lunar=remember(date){VietCalendar.fromSolar(date)}
+        Text(date.format(DateTimeFormatter.ofPattern("EEEE, dd/MM/yyyy",Locale("vi","VN"))),fontSize=21.sp)
+        Text("Âm lịch: "+lunar.label(),fontSize=18.sp,color=Gold)
+        Text("Ngày "+ClassicEngine.years[VietCalendar.dayIndex(date)]+" · "+VietCalendar.term(date.atTime(12,0)),color=Muted)
+        OutlinedButton(onClick={go("calendar")},modifier=Modifier.fillMaxWidth()){Text("Xem lịch âm dương")}
     }
     Text("Khám phá",fontSize=21.sp,fontWeight=FontWeight.Medium)
     Panel{
@@ -106,6 +121,11 @@ class MainActivity:ComponentActivity(){
         Text("Mô phỏng phép gieo ba lượt theo Sách Coi Bói.",color=Muted)
         Button(onClick={go("cast")},modifier=Modifier.fillMaxWidth()){Text("Gieo quẻ")}
     }
+    Panel{
+        Text("Can chi & Ngũ hành",fontSize=21.sp,color=Gold)
+        Text("Tra cứu 10 thiên can, 12 địa chi, âm dương và ngũ hành.",color=Muted)
+        OutlinedButton(onClick={go("elements")},modifier=Modifier.fillMaxWidth()){Text("Tra cứu")}
+    }
     OutlinedButton(onClick={go("library")},modifier=Modifier.fillMaxWidth()){Text("Khám phá thư viện cổ thư")}
     Text("Nội dung theo quan niệm cổ truyền, dùng để tham khảo.",fontSize=12.sp,color=Muted)
 }
@@ -119,24 +139,55 @@ class MainActivity:ComponentActivity(){
         }
     }
 }
-@Composable private fun WeightScreen(){
-    Header("Cân xương luận số","Sách Coi Số · trang in 7–9")
+@Composable private fun WeightScreen(openSource:(Int)->Unit){
+    Header("Cân xương luận số","Sách Coi Số · trang in 7–17")
     var year by rememberSaveable{mutableIntStateOf(0)}
     var month by rememberSaveable{mutableIntStateOf(0)}
     var day by rememberSaveable{mutableIntStateOf(0)}
     var hour by rememberSaveable{mutableIntStateOf(0)}
     var leap by rememberSaveable{mutableStateOf(false)}
-    var result by remember{mutableStateOf<ClassicEngine.Weight?>(null)}
+    var result by rememberSaveable{mutableStateOf(false)}
+    var solarMode by rememberSaveable{mutableStateOf(true)}
+    var birthDay by rememberSaveable{mutableStateOf(LocalDate.of(1990,1,1).toEpochDay())}
+    var hh by rememberSaveable{mutableIntStateOf(12)}
+    var mm by rememberSaveable{mutableIntStateOf(0)}
+    var useLapXuan by rememberSaveable{mutableStateOf(true)}
+    val birth=LocalDate.ofEpochDay(birthDay)
+    val birthTime=java.time.LocalTime.of(hh,mm)
+    val lunar=remember(birth){VietCalendar.fromSolar(birth)}
+    val selectedYear=if(solarMode)VietCalendar.yearIndex(if(useLapXuan)VietCalendar.solarYear(birth.atTime(birthTime)) else lunar.year)else year
+    val selectedMonth=if(solarMode)lunar.month else month+1
+    val selectedDay=if(solarMode)lunar.day else day+1
+    val selectedHour=if(solarMode)VietCalendar.hourBranch(birthTime)else hour
+    val selectedLeap=if(solarMode)lunar.leap else leap
     Panel{
-        Choice("Năm sinh (can chi)",ClassicEngine.years,year){year=it;result=null}
-        Choice("Tháng âm lịch",List(12){"Tháng ${it+1}"},month){month=it;result=null}
-        Row(verticalAlignment=Alignment.CenterVertically){Checkbox(checked=leap,onCheckedChange={leap=it;result=null});Text("Tháng nhuận")}
-        Choice("Ngày âm lịch",List(30){"Ngày ${it+1}"},day){day=it;result=null}
-        Choice("Giờ sinh",ClassicEngine.branches,hour){hour=it;result=null}
-        Text("Chọn can chi và ngày âm lịch đã biết. Chưa tự chuyển đổi dương lịch.",fontSize=12.sp,color=Muted)
-        Button(onClick={result=ClassicEngine.weight(year,month+1,day+1,hour,leap)},modifier=Modifier.fillMaxWidth()){Text("Luận số")}
+        Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+            FilterChip(selected=solarMode,onClick={solarMode=true;result=false},label={Text("Ngày dương")})
+            FilterChip(selected=!solarMode,onClick={solarMode=false;result=false},label={Text("Nhập âm lịch")})
+        }
+        if(solarMode){
+            Text("Ngày sinh dương lịch",color=Muted)
+            SolarPicker(birth){birthDay=it.toEpochDay();result=false}
+            Text("Giờ sinh (giờ Việt Nam)",color=Muted)
+            BirthTimePicker(hh,mm){h,m->hh=h;mm=m;result=false}
+            Text("Âm lịch: "+lunar.label(),color=Gold)
+            Row(verticalAlignment=Alignment.CenterVertically){
+                Checkbox(useLapXuan,{useLapXuan=it;result=false})
+                Text("Lấy năm can chi theo Lập Xuân (cổ thư)")
+            }
+            Text("Năm dùng để tính: "+ClassicEngine.years[selectedYear],color=Muted,fontSize=13.sp)
+            Text("Nếu sinh sát thời điểm giao tiết hoặc trước 1976, cần đối chiếu và nhập âm lịch thủ công.",color=Muted,fontSize=12.sp)
+        }else{
+            Choice("Năm sinh (can chi)",ClassicEngine.years,year){year=it;result=false}
+            Choice("Tháng âm lịch",List(12){"Tháng ${it+1}"},month){month=it;result=false}
+            Row(verticalAlignment=Alignment.CenterVertically){Checkbox(checked=leap,onCheckedChange={leap=it;result=false});Text("Tháng nhuận")}
+            Choice("Ngày âm lịch",List(30){"Ngày ${it+1}"},day){day=it;result=false}
+            Choice("Giờ sinh",ClassicEngine.branches,hour){hour=it;result=false}
+        }
+        Button(onClick={result=true},modifier=Modifier.fillMaxWidth()){Text("Luận số")}
     }
-    result?.let{w->
+    if(result){
+        val w=ClassicEngine.weight(selectedYear,selectedMonth,selectedDay,selectedHour,selectedLeap)
         Panel{
             Text("TỔNG TRỌNG LƯỢNG",color=Muted,fontSize=12.sp)
             Text(ClassicEngine.display(w.total),fontSize=32.sp,color=Gold,fontWeight=FontWeight.Bold)
@@ -149,7 +200,12 @@ class MainActivity:ComponentActivity(){
                 Text("Trích nguyên văn cổ thư",color=Gold)
                 Text("“"+excerpt.text+"…”")
                 Text("Sách Coi Số, trang in ${excerpt.page}. Trích đoạn, chưa phải toàn văn.",fontSize=12.sp,color=Muted)
-            }else Text("Lời tổng đoán tương ứng chưa được số hóa.",color=Muted)
+            }
+            val entry=WeightSource.find(w.total)
+            if(entry!=null){
+                Text("Lời tổng đoán · trang in ${entry.printedPage}",color=Gold)
+                OutlinedButton(onClick={openSource(entry.pdfPage)},modifier=Modifier.fillMaxWidth()){Text("Xem nguyên văn cổ thư")}
+            }else Text("Tổng này không có mục tương ứng trong ấn bản.",color=Muted)
         }
     }
 }
@@ -186,14 +242,19 @@ class MainActivity:ComponentActivity(){
         Text("Mỗi lượt chọn một màu ngẫu nhiên. Ba lượt tạo 125 tổ hợp có thứ tự.",fontSize=12.sp,color=Muted)
     }
 }
-@Composable private fun LibraryScreen(){
+@Composable private fun LibraryScreen(open:(SourceBook)->Unit,openIndex:()->Unit){
     Header("Thư viện cổ thư","Tướng Mạng Mộng Bốc – Yếu Pháp Lập Thành")
     listOf(
         "01  ·  Sách Coi Số" to "56 trang PDF. Can chi, tiết khí, cân xương, phép đo tay.",
         "02  ·  Sách Coi Tướng" to "76 trang PDF. Bộ vị, tam đình, ngũ nhạc, 12 cung, nốt ruồi và vân tay.",
         "03  ·  Sách Đoán Mộng" to "58 trang PDF. 27 nhóm mộng; lời dặn và khảo về nghĩa mộng.",
         "04  ·  Sách Coi Bói" to "98 trang PDF. Phép cầu tài chiêm vận và 125 quẻ ngũ sắc."
-    ).forEach{(title,description)->Panel{Text(title,color=Gold,fontSize=19.sp);Text(description);Text("Huyền Mặc Đạo Nhân · Tín Đức Thư Xã",color=Muted,fontSize=12.sp)}}
+    ).forEachIndexed{i,(title,description)->Panel{
+        Text(title,color=Gold,fontSize=19.sp);Text(description)
+        Text("Huyền Mặc Đạo Nhân · Tín Đức Thư Xã",color=Muted,fontSize=12.sp)
+        OutlinedButton(onClick={open(SourceBook.entries[i])},modifier=Modifier.fillMaxWidth()){Text("Đọc bản gốc")}
+        if(i==0)TextButton(onClick=openIndex){Text("50 mục lời tổng đoán ›")}
+    }}
     Text("Giữ nguyên lời cổ thư khi số hóa; chú giải (nếu có) được ghi riêng. Các lời đoán phản ánh quan niệm cổ truyền, không phải kết luận khoa học.",color=Muted,fontSize=13.sp)
 }
 @Composable private fun SettingsScreen(initialRelease:Release?){
