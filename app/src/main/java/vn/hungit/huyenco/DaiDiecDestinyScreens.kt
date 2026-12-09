@@ -155,6 +155,12 @@ import java.time.LocalDate
         Panel{
             Text(s.name,color=Gold,fontSize=26.sp)
             Text(s.summary)
+            TamNguonRitualDetails.find(s.name)?.let{v->
+                HorizontalDivider()
+                Text("Tháng thuận – kỵ theo Tam Ngươn",color=Gold,fontSize=18.sp)
+                Text(v.months)
+                Text("Tam Ngươn Tiểu Lược · bài 28 · tr. in 49 (PDF 50).",color=Muted,fontSize=12.sp)
+            }
             AdviceSection(ClassicalAdvice.star(s.name))
             HorizontalDivider()
             var showRitual by rememberSaveable(s.name){mutableStateOf(false)}
@@ -162,8 +168,15 @@ import java.time.LocalDate
             if(showRitual){
                 Text("Theo Đại Diệc Toàn Bộ · bài 8",color=Gold)
                 Text("Ngày "+s.ritualDay+" âm lịch mỗi tháng · "+s.lamps+" ngọn đèn · hướng "+s.direction+" · bài vị giấy "+s.paper.lowercase()+".")
+                TamNguonRitualDetails.find(s.name)?.let{v->
+                    HorizontalDivider()
+                    Text("Theo Tam Ngươn Tiểu Lược · bài 26",color=Gold)
+                    Text("Ngày "+v.day+" âm lịch mỗi tháng · "+v.lamps+" ngọn đèn · hướng "+v.direction+" · bài vị giấy "+v.paper.lowercase()+". Cúng hạn hai ngọn đèn.")
+                    Text(TamNguonRitualDetails.preparation)
+                    Text("Tam Ngươn Tiểu Lược · tr. in 48 (PDF 49).",color=Muted,fontSize=12.sp)
+                }
                 TamNguonAnnual.variant(s.name)?.let{v->
-                    Text("Dị bản Tam Ngươn Tiểu Lược · bài 26 · tr. in 48: "+v.description,color=Gold)
+                    Text("Điểm khác giữa hai bản in: "+v.description,color=Gold)
                 }
                 Text("Sách ghi cúng hạn dùng 2 ngọn đèn. Đây là ghi chép phong tục tự nguyện, không có bằng chứng bảo đảm giải hạn. Không cần mua lễ vật hay thực hiện nghi thức để sử dụng ứng dụng.",color=Muted,fontSize=13.sp)
             }
