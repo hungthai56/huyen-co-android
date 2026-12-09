@@ -85,8 +85,9 @@ class MainActivity:ComponentActivity(){
                 "physiognomy"->PhysiognomyScreen{openSource(SourceBook.TUONG,it,"physiognomy")}
                 "index"->WeightIndexScreen{openSource(SourceBook.SO,it,"index")}
                 "source"->key(bookName,sourcePage){SourceReader(SourceBook.valueOf(bookName),sourcePage)}
-                "cast"->CastScreen()
-                "library"->LibraryScreen({b->openSource(b,1,"library")},{page="index"},{page="physiognomy"})
+                "cast"->OracleScreen{openSource(SourceBook.BOI,it,"cast")}
+                "dream"->DreamScreen{openSource(SourceBook.MONG,it,"dream")}
+                "library"->LibraryScreen({b->openSource(b,1,"library")},{page="index"},{page="physiognomy"},{page="dream"},{page="cast"})
                 "settings"->SettingsScreen(offeredRelease)
             }
         } }
@@ -134,8 +135,14 @@ class MainActivity:ComponentActivity(){
     Panel{
         Text("五 色",color=Gold,fontSize=27.sp)
         Text("Ngũ sắc chiêm vận",fontSize=21.sp)
-        Text("Mô phỏng phép gieo ba lượt theo Sách Coi Bói.",color=Muted)
+        Text("Gieo ba lượt, tra đủ 125 quẻ theo mục lục cổ thư.",color=Muted)
         Button(onClick={go("cast")},modifier=Modifier.fillMaxWidth()){Text("Gieo quẻ")}
+    }
+    Panel{
+        Text("夢 占",color=Gold,fontSize=27.sp)
+        Text("Giải mã giấc mơ",fontSize=21.sp)
+        Text("27 nhóm mộng theo cổ thư và nhật ký riêng tư.",color=Muted)
+        Button(onClick={go("dream")},modifier=Modifier.fillMaxWidth()){Text("Tra cứu giấc mơ")}
     }
     Panel{
         Text("Can chi & Ngũ hành",fontSize=21.sp,color=Gold)
@@ -225,40 +232,7 @@ class MainActivity:ComponentActivity(){
         }
     }
 }
-@Composable private fun CastScreen(){
-    Header("Ngũ sắc chiêm vận","Sách Coi Bói · trang in 180–183")
-    var cast by remember{mutableStateOf(emptyList<Int>())}
-    val colors=listOf(Color(0xFFAD4646),Color(0xFFE0B64C),Color(0xFF4C9876),Color(0xFFF1EDE1),Color(0xFF202020))
-    Panel{
-        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceEvenly){
-            repeat(3){i->
-                val v=cast.getOrNull(i)
-                Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(8.dp)){
-                    Box(Modifier.size(76.dp).background(v?.let{colors[it]}?:Ink,RoundedCornerShape(16.dp)),contentAlignment=Alignment.Center){
-                        Text(v?.let{ClassicEngine.colors[it]}?:"?",color=if(v==1||v==3)Ink else Paper)
-                    }
-                    Text("Lần ${i+1}",fontSize=12.sp,color=Muted)
-                }
-            }
-        }
-        Button(onClick={cast=if(cast.size==3)emptyList()else cast+ClassicEngine.cast()},modifier=Modifier.fillMaxWidth()){Text(if(cast.size==3)"Gieo lại" else "Gieo lần ${cast.size+1}")}
-        if(cast.size==3){
-            Text(cast.joinToString(" · "){ClassicEngine.colors[it]},color=Gold,fontSize=20.sp)
-            Text("Lời giải của tổ hợp này đang chờ đối chiếu cổ thư.",color=Muted)
-        }
-    }
-    Panel{
-        Text("Năm màu · Ngũ hành",color=Gold,fontSize=18.sp)
-        ClassicEngine.colors.forEachIndexed{i,name->
-            Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
-                Box(Modifier.size(18.dp).background(colors[i],RoundedCornerShape(9.dp)))
-                Text(name);Spacer(Modifier.weight(1f));Text(ClassicEngine.elements[i],color=Muted)
-            }
-        }
-        Text("Mỗi lượt chọn một màu ngẫu nhiên. Ba lượt tạo 125 tổ hợp có thứ tự.",fontSize=12.sp,color=Muted)
-    }
-}
-@Composable private fun LibraryScreen(open:(SourceBook)->Unit,openIndex:()->Unit,openAtlas:()->Unit){
+@Composable private fun LibraryScreen(open:(SourceBook)->Unit,openIndex:()->Unit,openAtlas:()->Unit,openDream:()->Unit,openOracle:()->Unit){
     Header("Thư viện cổ thư","Tướng Mạng Mộng Bốc – Yếu Pháp Lập Thành")
     listOf(
         "01  ·  Sách Coi Số" to "56 trang PDF. Can chi, tiết khí, cân xương, phép đo tay.",
@@ -271,6 +245,8 @@ class MainActivity:ComponentActivity(){
         OutlinedButton(onClick={open(SourceBook.entries[i])},modifier=Modifier.fillMaxWidth()){Text("Đọc bản gốc")}
         if(i==0)TextButton(onClick=openIndex){Text("50 mục lời tổng đoán ›")}
         if(i==1)TextButton(onClick=openAtlas){Text("Bản đồ & tra cứu nhân tướng ›")}
+        if(i==2)TextButton(onClick=openDream){Text("27 nhóm giải mộng ›")}
+        if(i==3)TextButton(onClick=openOracle){Text("125 quẻ ngũ sắc ›")}
     }}
     Text("Giữ nguyên lời cổ thư khi số hóa; chú giải (nếu có) được ghi riêng. Các lời đoán phản ánh quan niệm cổ truyền, không phải kết luận khoa học.",color=Muted,fontSize=13.sp)
 }
