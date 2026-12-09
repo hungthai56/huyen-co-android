@@ -43,7 +43,7 @@ private fun verdictColor(v:AuspiciousEngine.Verdict)=when(v){
     if(expanded)Text("Giờ Tý hiển thị hai khoảng thuộc ngày dân sự đang xem; một số trường phái đổi ngày từ 23:00.",fontSize=12.sp,color=Muted)
 }
 @Composable internal fun AuspiciousScreen(initialDay:Long?=null,initialEvent:String?=null){
-    Header("Vạn sự cát hung","Chọn ngày giờ theo phong tục")
+    Header("Vạn sự cát hung","Cổ thư và bộ lọc ngày giờ bổ sung")
     var mode by rememberSaveable{mutableStateOf(initialDay==null)}
     var eventName by rememberSaveable{mutableStateOf(AuspiciousEngine.Event.entries.firstOrNull{it.name==initialEvent}?.name?:AuspiciousEngine.Event.WEDDING.name)}
     val event=AuspiciousEngine.Event.valueOf(eventName)
@@ -83,6 +83,14 @@ private fun verdictColor(v:AuspiciousEngine.Verdict)=when(v){
         SolarPicker(date){selectedDay=it.toEpochDay()}
         AgeDropdown(if(event==AuspiciousEngine.Event.WEDDING)"Tuổi cô dâu" else "Tuổi chủ sự",age1){age1=it}
         AgeDropdown(if(event==AuspiciousEngine.Event.WEDDING)"Tuổi chú rể" else "Tuổi người thứ hai (tùy chọn)",age2){age2=it}
+        if(ages.size==2&&event==AuspiciousEngine.Event.WEDDING){
+            HorizontalDivider()
+            Text("Đối chiếu hai tuổi · Sách Coi Bói, tr.179",color=Gold,fontWeight=FontWeight.Medium)
+            val relations=ClassicalRelations.compare(ages[0],ages[1])
+            if(relations.isEmpty())Text("Không thấy cặp hợp, xung, hại hoặc nhóm hình đã nhập trong bảng này.",color=Muted)
+            relations.forEach{Text(it,fontSize=13.sp)}
+        }
+        Text("Kết quả chọn ngày bên dưới là bộ lọc bổ sung, không phải phép chọn ngày cưới hoàn chỉnh trong Sách Coi Bói.",color=Muted,fontSize=12.sp)
         var filters by rememberSaveable{mutableStateOf(false)}
         TextButton(onClick={filters=!filters}){Text(if(filters)"Ẩn bộ lọc" else "Tùy chỉnh bộ lọc ›")}
         if(filters){
@@ -116,7 +124,7 @@ private fun verdictColor(v:AuspiciousEngine.Verdict)=when(v){
                 if(r.negatives.isNotEmpty())Text(r.negatives.joinToString(" · "),color=AuspiciousRed,fontSize=13.sp)
                 val expanded=expandedDate==r.day.date.toEpochDay()
                 TextButton(onClick={expandedDate=if(expanded)null else r.day.date.toEpochDay()}){Text(if(expanded)"Thu gọn" else "Chi tiết ngày giờ ›")}
-                if(expanded){ResultDetails(r);SaveDayButton(r.day.date,event.title)}
+                if(expanded){ResultDetails(r,ages);SaveDayButton(r.day.date,event.title)}
             }
         }
     }else{
@@ -125,7 +133,7 @@ private fun verdictColor(v:AuspiciousEngine.Verdict)=when(v){
         }
         Panel{
             Text(result.verdict.label,color=verdictColor(result.verdict),fontSize=22.sp,fontWeight=FontWeight.SemiBold)
-            ResultDetails(result)
+            ResultDetails(result,ages)
             SaveDayButton(result.day.date,event.title)
         }
     }
@@ -135,9 +143,21 @@ private fun verdictColor(v:AuspiciousEngine.Verdict)=when(v){
         Text("Nguồn bổ sung: Lịch Vạn Sự, GioHoangDao.vn, Tử Vi Các; tài liệu phương pháp trong repository.",color=Muted,fontSize=12.sp)
     }
 }
-@Composable private fun ResultDetails(r:AuspiciousEngine.Result){
+@Composable private fun ResultDetails(r:AuspiciousEngine.Result,ages:List<Int>){
     DayFacts(r.day,true)
+    if(ages.isNotEmpty()){
+        HorizontalDivider()
+        Text("Đối chiếu can chi ngày với tuổi · Sách Coi Bói, tr.179",color=Gold)
+        ages.distinct().forEach{age->
+            Text(ClassicEngine.years[age],fontWeight=FontWeight.Medium)
+            val relations=ClassicalRelations.compare(r.day.dayIndex,age)
+            if(relations.isEmpty())Text("Không có cặp được ghi nhận trong các bảng đã nhập.",fontSize=12.sp,color=Muted)
+            relations.forEach{Text(it,fontSize=13.sp)}
+        }
+        Text("Đây là đối chiếu bảng can chi, không phải kết luận riêng của sách về hôn lễ.",fontSize=12.sp,color=Muted)
+    }
     HorizontalDivider()
+    Text("Bộ lọc ngày giờ bổ sung",color=Gold)
     if(r.positives.isNotEmpty()){
         Text("Điều thuận",color=AuspiciousGreen,fontWeight=FontWeight.Medium)
         r.positives.forEach{Text("• "+it,fontSize=13.sp)}
