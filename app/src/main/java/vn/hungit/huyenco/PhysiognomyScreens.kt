@@ -22,9 +22,9 @@ import androidx.compose.ui.unit.sp
 
 private enum class AtlasTab(val title:String){ FACE("Khuôn mặt"), PALM("Bàn tay"), MOLE("Nốt ruồi"), INDEX("Tra cứu") }
 
-@Composable internal fun PhysiognomyScreen(openSource:(Int)->Unit){
+@Composable internal fun PhysiognomyScreen(initialTab:String?=null,openSource:(Int)->Unit){
     Header("Nhân tướng học","Sách Coi Tướng · Huyền Mặc Đạo Nhân")
-    var tabName by rememberSaveable{mutableStateOf(AtlasTab.FACE.name)}
+    var tabName by rememberSaveable{mutableStateOf(AtlasTab.entries.firstOrNull{it.name==initialTab}?.name?:AtlasTab.FACE.name)}
     val tab=AtlasTab.valueOf(tabName)
     Row(horizontalArrangement=Arrangement.spacedBy(6.dp),modifier=Modifier.fillMaxWidth()){
         AtlasTab.entries.take(2).forEach{t->
