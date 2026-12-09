@@ -13,8 +13,9 @@ internal object FeatureCatalog {
         Feature("auspicious:CONTRACT","Ký hợp đồng","Ngày ký kết","book","Lịch & ngày tốt","giao dịch"),
         Feature("auspicious:GENERAL","Xem ngày tốt","Hoàng đạo, 12 trực, ngày kỵ","calendar","Lịch & ngày tốt","vạn sự cát hung giờ hoàng đạo"),
         Feature("weight","Cân xương","Luận số theo lượng chỉ","scale","Bản mệnh","cân xương đoán số"),
-        Feature("destiny:0","Tử vi","Lá số 12 cung","orbit","Bản mệnh","đẩu số an sao đại hạn"),
-        Feature("destiny:1","Bát tự","Tứ trụ, thập thần, đại vận","grid","Bản mệnh","nhật chủ tàng can lưu niên"),
+        Feature("classicaldestiny","Luận mạng cổ thư","Tuổi, mùa sanh, sao hạn","orbit","Bản mệnh","đại diệc vận mạng cửu diệu trực"),
+        Feature("destiny:0","Tử vi","Chưa đủ nguồn an sao","orbit","Bản mệnh","đẩu số an sao đại hạn"),
+        Feature("destiny:1","Bát tự","Chưa đủ nguồn luận giải","grid","Bản mệnh","nhật chủ tàng can lưu niên"),
         Feature("elements","Can chi & Ngũ hành","Thiên can, địa chi","orbit","Bản mệnh","âm dương 12 con giáp"),
         Feature("fengshui:NAP","Nạp âm","60 hoa giáp","orbit","Bản mệnh","ngũ hành bản mệnh"),
         Feature("physiognomy:FACE","Nhân tướng","Bản đồ 13 bộ vị, 12 cung","person","Nhân tướng","khuôn mặt ngũ nhạc tam đình"),
@@ -33,7 +34,7 @@ internal object FeatureCatalog {
         Feature("personal","Cá nhân","Hồ sơ, sự kiện, yêu thích","person","Tiện ích","gia đình widget sao lưu backup"),
         Feature("settings","Cài đặt","Giao diện và cập nhật","settings","Tiện ích","sáng tối dark light phiên bản")
     )
-    val quick=listOf("auspicious:WEDDING","destiny:0","weight","fengshui:COMPASS","physiognomy:FACE","cast")
+    val quick=listOf("auspicious:WEDDING","classicaldestiny","weight","fengshui:COMPASS","physiognomy:FACE","cast")
     fun search(q:String)=features.filter{PhysiognomyCatalog.matches(q,it.title,it.subtitle,it.group,it.keywords)}
     fun find(route:String)=features.firstOrNull{it.route==route}
 }
