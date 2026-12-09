@@ -116,7 +116,7 @@ private fun verdictColor(v:AuspiciousEngine.Verdict)=when(v){
                 if(r.negatives.isNotEmpty())Text(r.negatives.joinToString(" · "),color=AuspiciousRed,fontSize=13.sp)
                 val expanded=expandedDate==r.day.date.toEpochDay()
                 TextButton(onClick={expandedDate=if(expanded)null else r.day.date.toEpochDay()}){Text(if(expanded)"Thu gọn" else "Chi tiết ngày giờ ›")}
-                if(expanded)ResultDetails(r)
+                if(expanded){ResultDetails(r);SaveDayButton(r.day.date,event.title)}
             }
         }
     }else{
@@ -126,6 +126,7 @@ private fun verdictColor(v:AuspiciousEngine.Verdict)=when(v){
         Panel{
             Text(result.verdict.label,color=verdictColor(result.verdict),fontSize=22.sp,fontWeight=FontWeight.SemiBold)
             ResultDetails(result)
+            SaveDayButton(result.day.date,event.title)
         }
     }
     Panel{
