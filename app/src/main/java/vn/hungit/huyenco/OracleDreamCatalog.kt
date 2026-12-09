@@ -14,7 +14,7 @@ object OracleCatalog {
         247,247,248,248,249,250,250,251,251,252,253,253,254,255,255,256,256,257,258,258,259,259,260,261,261
     )
     // Grade only where the actual heading has been visually checked.
-    private val grades=mapOf(1 to "Thượng thượng",2 to "Thượng thượng",3 to "Thượng trung",4 to "Trung hạ",5 to "Trung bình",6 to "Thượng thượng",7 to "Thượng thượng",8 to "Thượng trung",9 to "Thượng thượng",113 to "Trung hạ",114 to "Trung bình",115 to "Thượng trung",116 to "Thượng trung",117 to "Thượng thượng",118 to "Trung hạ",119 to "Thượng thượng",120 to "Trung bình",121 to "Thượng thượng",122 to "Trung hạ",123 to "Trung bình",124 to "Hạ hạ",125 to "Thượng trung")
+    private val grades=mapOf(1 to "Thượng thượng",2 to "Thượng thượng",3 to "Thượng trung",4 to "Trung hạ",5 to "Trung bình",6 to "Thượng thượng",7 to "Thượng thượng",8 to "Thượng trung",9 to "Thượng thượng",10 to "Trung hạ",11 to "Thượng thượng",12 to "Hạ hạ",13 to "Thượng trung",14 to "Trung bình",15 to "Trung bình",16 to "Hạ hạ",113 to "Trung hạ",114 to "Trung bình",115 to "Thượng trung",116 to "Thượng trung",117 to "Thượng thượng",118 to "Trung hạ",119 to "Thượng thượng",120 to "Trung bình",121 to "Thượng thượng",122 to "Trung hạ",123 to "Trung bình",124 to "Hạ hạ",125 to "Thượng trung")
     // The first color heads the ordering for both remaining positions.
     val entries=(0..4).flatMap{a->
         val order=listOf(a)+(0..4).filter{it!=a}
