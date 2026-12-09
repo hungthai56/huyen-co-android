@@ -116,7 +116,7 @@ import java.time.LocalDate
         HorizontalDivider()
         Text("Bàn tay Khoan Ốc",color=Gold,fontSize=20.sp)
         if(oc!=null){
-            Text("Cách đếm: "+age/10+" chục + "+age%10+" đơn vị = "+oc.steps+" bước, đi thuận qua sáu cung.",color=Muted)
+            Text("Cách đếm tái lập từ hình: "+age/10+" chục + "+age%10+" đơn vị = "+oc.steps+" vị trí tính cả điểm đầu, đi thuận qua sáu cung.",color=Muted)
             Text(oc.name,color=if(oc.exception!=null)Gold else if(oc.index in listOf(0,1,3))UiPalette.good else UiPalette.bad,fontSize=24.sp)
             Text(oc.reading)
             oc.exception?.let{Text(it,color=Gold)}
@@ -140,7 +140,7 @@ import java.time.LocalDate
         Text("Tam Ngươn Tiểu Lược · bài 27 · tr. in 48–49.",color=Muted,fontSize=12.sp)
         DetailDisclosure("Nghi thức dân gian được ghi trong sách"){
             Text("Năm "+ClassicEngine.branches[yearBranch]+" · thần "+names[yearBranch]+" · ngày "+days[yearBranch]+".")
-            Text("Sách ghi lễ có đồ thế, bộ tam sanh, tóc, rối và ghi tuổi người mắc Tam Tai; gói cùng ít tiền bạc, cúng chiều tối tại ngã ba đường, quay lộ, rồi bỏ gói. Sách ghi có thể cúng trước một hoặc hai ngày; đồ lễ người khác ăn được, người cúng thì kiêng.")
+            Text("Sách ghi lễ có đồ thế, bộ tam sanh, gỡ tóc rối và ghi tuổi người mắc Tam Tai; gói cùng ít cắc bạc. Cúng chiều tối tại ngã ba đường lộ với gạo muối, hoặc trước sân; sau đó sách nói đem gói bỏ ngoài đường cái. Đồ cúng người khác ăn được, người có tuổi cúng thì sách dặn không ăn.")
             Text("Đây là mô tả phong tục, không phải yêu cầu thực hiện. Không bỏ đồ trên đường, không gây cản trở giao thông hoặc đốt lửa nơi công cộng. Không có bằng chứng nghi thức làm thay đổi vận hạn.",color=Muted,fontSize=12.sp)
             Text("Nguồn: Tam Ngươn Tiểu Lược · bài 27 · tr. in 49 (PDF 50).",color=Muted,fontSize=12.sp)
         }
