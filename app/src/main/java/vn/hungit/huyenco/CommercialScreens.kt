@@ -1,6 +1,5 @@
 package vn.hungit.huyenco
 
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -20,6 +19,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.format.DateTimeFormatter
@@ -82,7 +83,7 @@ import java.util.Locale
             Text("HUYỀN CƠ",fontWeight=FontWeight.Bold,fontSize=27.sp,letterSpacing=2.sp,color=Gold)
             Text("Tinh hoa huyền học phương Đông",style=MaterialTheme.typography.bodySmall,color=Muted)
         }
-        IconButton(onClick={go("settings")}){AppIcon("settings")}
+        IconButton(onClick={go("settings")},modifier=Modifier.semantics{contentDescription="Cài đặt"}){AppIcon("settings")}
     }
     Surface(onClick={go("explore")},shape=RoundedCornerShape(16.dp),color=Jade,border=androidx.compose.foundation.BorderStroke(1.dp,UiPalette.outline)){
         Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
@@ -136,7 +137,7 @@ import java.util.Locale
     }
     if(q.isNotBlank()){
         val topics=remember(q){PhysiognomyCatalog.topics.filter{PhysiognomyCatalog.matches(q,it.title,it.aliases)}.take(8)}
-        val dreams=remember(q){DreamCatalog.search(q).take(6)}
+        val dreams=remember(q){DreamCatalog.search(q).filter{PhysiognomyCatalog.matches(q,it.title,it.keywords)||q.trim().split(" ").size>1}.take(6)}
         if(topics.isNotEmpty()||dreams.isNotEmpty()){
             SectionHeading("Chỉ mục cổ thư")
             Panel{
@@ -147,4 +148,17 @@ import java.util.Locale
         if(found.isEmpty()&&topics.isEmpty()&&dreams.isEmpty())Text("Không tìm thấy. Thử từ khóa ngắn hơn.",color=Muted)
     }
     Text("Tìm kiếm theo tên, từ khóa và chỉ mục; không tìm toàn văn PDF.",style=MaterialTheme.typography.bodySmall,color=Muted)
+}
+
+@Composable internal fun DetailDisclosure(title:String,content:@Composable ColumnScope.()->Unit){
+    var expanded by rememberSaveable{mutableStateOf(false)}
+    Panel{
+        Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+            Text(title,style=MaterialTheme.typography.titleMedium,color=Paper,modifier=Modifier.weight(1f))
+            TextButton(onClick={expanded=!expanded}){Text(if(expanded)"Thu gọn" else "Chi tiết")}
+        }
+        androidx.compose.animation.AnimatedVisibility(visible=expanded){
+            Column(verticalArrangement=Arrangement.spacedBy(8.dp),content=content)
+        }
+    }
 }
