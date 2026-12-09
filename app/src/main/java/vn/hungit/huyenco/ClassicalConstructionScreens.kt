@@ -21,7 +21,7 @@ import java.time.LocalDate
     }
 }
 @Composable internal fun ClassicalHouseAgeScreen(){
-    Header("Tuổi cất nhà","Tam Ngươn Tiểu Lược · bài 21, 25, 27")
+    Header("Tuổi cất nhà","Tam Ngươn Tiểu Lược & Đại Độn Toán Số")
     var birth by rememberSaveable{mutableStateOf("")}
     var target by rememberSaveable{mutableStateOf(VietCalendar.fromSolar(todayVN()).year.toString())}
     var male by rememberSaveable{mutableStateOf(true)}
@@ -62,8 +62,10 @@ import java.time.LocalDate
             Text("Ba chi năm kỵ: "+tai.joinToString(", "){ClassicEngine.branches[it]})
             Text("Tam Ngươn Tiểu Lược · bài 27 · tr. in 48–49.",color=Muted,fontSize=12.sp)
             if(exempt)Text("Bài 21 nêu ngoại lệ cho tám tuổi; bảng sao và Tam Tai vẫn được trình bày riêng, không gộp thành phán quyết.",color=Muted,fontSize=12.sp)
-            Text("Chưa xét đủ tháng, ngày, giờ, hướng và phép Kim Lâu/Hoan Ốc riêng; không kết luận tổng thể nên hay không nên xây nhà.",color=Muted,fontSize=12.sp)
+            Text("Chưa xét đủ tháng, ngày, giờ và hướng; không kết luận tổng thể nên hay không nên xây nhà.",color=Muted,fontSize=12.sp)
         }
+        DaiDonHouseAgePanel(age)
+        if(inTai)TamTaiDetail(VietCalendar.yearIndex(y)%12,tai.indexOf(VietCalendar.yearIndex(y)%12))
     }
     ConstructionTrucPanel()
 }
@@ -98,5 +100,32 @@ import java.time.LocalDate
         ConstructionTruc.names.forEach{t->Text(t+" · "+ConstructionTruc.element(t))}
         Text("Tam Ngươn Đồ Hình · trang in 23 (PDF 24).",color=Muted,fontSize=12.sp)
         Text("Đây là phong tục cổ truyền, không thay cho thiết kế kết cấu và tiêu chuẩn an toàn xây dựng.",color=Muted,fontSize=12.sp)
+    }
+}
+
+@Composable private fun DaiDonHouseAgePanel(age:Int){
+    val kim=DaiDonHouseAge.kimLau(age)
+    val oc=DaiDonHouseAge.hoanOc(age)
+    Panel{
+        Text("Bàn tay Kim Lâu · Đại Độn",color=Gold,fontSize=20.sp)
+        if(kim!=null){
+            Text("Tuổi "+age+" tại "+kim.palace,color=Gold,fontSize=18.sp)
+            Text(kim.meaning)
+        }else Text("Chưa xác định được vị trí Kim Lâu của tuổi này từ các ví dụ đã đọc.",color=Muted)
+        Text(DaiDonHouseAge.kimLauScope,color=Muted,fontSize=12.sp)
+        HorizontalDivider()
+        Text("Bàn tay Khoan Ốc",color=Gold,fontSize=20.sp)
+        if(oc!=null){
+            Text("Cách đếm: "+age/10+" chục + "+age%10+" đơn vị = "+oc.steps+" bước, đi thuận qua sáu cung.",color=Muted)
+            Text(oc.name,color=if(oc.exception!=null)Gold else if(oc.index in listOf(0,1,3))UiPalette.good else UiPalette.bad,fontSize=24.sp)
+            Text(oc.reading)
+            oc.exception?.let{Text(it,color=Gold)}
+        }else Text("Chỉ áp dụng phép đếm đã nhập trong phạm vi 10–99 tuổi.",color=Muted)
+        Text("Đại Độn Toán Số · tr. in 131–132 (PDF 132–133).",color=Muted,fontSize=12.sp)
+        DetailDisclosure("Điều kỵ và ngoại lệ của phép này"){
+            Text("Bốn cung Kim Lâu kỵ: Khôn (Thân), Càn (Thê), Cấn (Tử), Tốn (Lục Súc). Bốn cung Khảm, Chấn, Ly, Đoài được ghi tốt. Cung trung có các trường hợp cất được, nhưng không mặc nhiên bỏ qua Khoan Ốc.")
+            Text("Khoan Ốc chia ba tốt (Nhứt kiết, Nhì nghi, Tứ tấn tài) và ba xấu (Tam địa sát, Ngũ thọ tử, Lục khoan ốc). Trang 132 xếp Lục khoan ốc xấu nhất, Ngũ thọ tử thứ nhì, Tam địa sát thứ ba. Trang 131 ghi riêng tuổi 50 cất được; tuổi 45, 65, 75 phải tránh theo trang 132.")
+            Text("Không trộn phép này với danh sách tuổi cất nhà của Tam Ngươn Tiểu Lược. Không thay đổi kết cấu công trình chỉ dựa trên các phép xem tuổi.")
+        }
     }
 }
