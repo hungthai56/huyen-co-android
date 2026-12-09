@@ -90,7 +90,11 @@ private object LocalSources{
             catch(e:Exception){error=e.message?:"Không thể mở trang"}
         }
     }
+    val store=remember(context){PersonalStore(context)}
+    var bookmarkRevision by remember{mutableIntStateOf(0)}
+    val bookmarked=remember(book,page,bookmarkRevision){runCatching{store.favorites().any{it.book==book&&it.page==page}}.getOrDefault(false)}
     Header(book.title,"Bản scan gốc · Huyền Mặc Đạo Nhân")
+    OutlinedButton(onClick={runCatching{store.toggleFavorite(book,page)}.onSuccess{bookmarkRevision++;error=""}.onFailure{error=it.message?:"Không lưu được"}},modifier=Modifier.fillMaxWidth()){Text(if(bookmarked)"★ Bỏ đánh dấu trang "+page else "☆ Đánh dấu trang "+page)}
     Panel{
         if(!imported)Text("Nhập bản PDF bạn đã sở hữu để xem nguyên văn, giữ nguyên cách trình bày và lời đoán cổ. PDF chỉ lưu trên thiết bị, không tải lên máy chủ.")
         Text("Đúng bản scan: ${book.pages} trang PDF. Kiểm tra tên bìa sau khi nhập.",fontSize=12.sp,color=Muted)
