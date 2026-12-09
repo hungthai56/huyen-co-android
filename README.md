@@ -1,5 +1,14 @@
 # Huyền Cơ Android
 Ứng dụng tra cứu huyền học cổ truyền Việt Nam. Kotlin + Jetpack Compose; dữ liệu tính toán tách khỏi lời giải.
+
+## Đợt hiện tại — tinh gọn ngoại tuyến (chưa build)
+- Không tự động build khi push; chỉ chạy Android CI khi chủ dự án chủ động yêu cầu. Giữ nguyên phiên bản, chữ ký và updater.
+- Bỏ trình đọc/nhập PDF, nút mở nguồn bên ngoài, widget và chuyển sự kiện sang lịch Android. Chỉ tra cứu nội dung đã số hóa trực tiếp; phần chưa đủ nguồn đưa vào mục Nội dung & tiến độ.
+- Giữ hồ sơ, nhật ký, lịch sử quẻ và sao lưu. 105/125 quẻ có lời luận, còn 20 quẻ chưa nhập. Không tự đặt lời đoán thay thế.
+- [Lộ trình 10 tài liệu và quy định triển khai](docs/OFFLINE_SOURCE_ROADMAP.md). Chưa chạy CI hoặc kiểm thử thiết bị.
+
+Các mục phiên bản bên dưới là lịch sử phát triển, không mô tả toàn bộ chức năng hiện tại.
+
 ## v1.0.0 — Release candidate (kiểm thử trước phát hành)
 - Chốt mã nguồn 29 đường dẫn và toàn bộ module đã triển khai. Chưa xác nhận APK chạy thực tế.
 - Khi tăng phiên bản trên main, tự động kiểm thử, build, ký và phát hành APK nếu đã có đủ bốn signing secrets. Nếu thiếu, chỉ tạo APK debug và cảnh báo; không công bố APK chưa ký.
