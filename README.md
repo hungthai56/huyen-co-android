@@ -1,5 +1,11 @@
 # Huyền Cơ Android
 Ứng dụng tra cứu huyền học cổ truyền Việt Nam. Kotlin + Jetpack Compose; dữ liệu tính toán tách khỏi lời giải.
+## v0.8.0 — Cá nhân hóa (mã nguồn, chưa build)
+- Hồ sơ ngày giờ sinh dùng chung cho cân xương, lá số và phong thủy; lưu/sửa/xóa sự kiện, lưu ngày từ kết quả chọn ngày.
+- Đánh dấu trang cổ thư, widget lịch âm/can chi/giờ hoàng đạo, ghim qua launcher nếu hỗ trợ.
+- Nhắc sự kiện thông qua lịch Android (người dùng xác nhận và đặt thông báo), không phải báo thức riêng.
+- Xuất/khôi phục JSON 5 nhóm dữ liệu cục bộ, có kiểm tra và xác nhận thay thế; không gồm PDF, không mã hóa.
+- [docs/CA_NHAN_HOA.md](docs/CA_NHAN_HOA.md): phạm vi và checklist kiểm thử. Theme sáng/tối dành cho v0.9.0; chưa thử thiết bị, chưa build APK.
 ## v0.7.0 — Tử vi & Bát tự (mã nguồn, chưa build)
 - Tử Vi Đẩu Số: 12 cung tương tác, Mệnh/Thân, ngũ hành cục, 14 chính tinh, 9 phụ tinh, Tứ Hóa theo dị bản đã ghi, đại hạn và tam hợp/xung chiếu.
 - Tứ trụ Bát tự: năm/tháng theo tiết khí, ngày/giờ, nhật chủ, tàng can, thập thần, nạp âm, đếm ngũ hành bề mặt, 10 đại vận và tra lưu niên.
