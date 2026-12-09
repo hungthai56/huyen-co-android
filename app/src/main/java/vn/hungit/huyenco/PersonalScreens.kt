@@ -1,8 +1,5 @@
 package vn.hungit.huyenco
 
-import android.content.Context
-import android.content.Intent
-import android.provider.CalendarContract
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -17,7 +14,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
-import java.time.ZoneOffset
 
 @Composable internal fun ProfilePicker(onPick:(BirthProfile)->Unit){
     val context=LocalContext.current
@@ -30,42 +26,24 @@ import java.time.ZoneOffset
         }
     }
 }
-@Composable internal fun PersonalScreen(openSource:(SourceBook,Int)->Unit,openChart:(BirthProfile)->Unit,openWeight:(BirthProfile)->Unit,openDay:(Long)->Unit){
-    Header("Cá nhân","Hồ sơ, sự kiện và thư viện của bạn")
+@Composable internal fun PersonalScreen(openWeight:(BirthProfile)->Unit,openDay:(Long)->Unit){
+    Header("Cá nhân","Hồ sơ, sự kiện và sao lưu cá nhân")
     var tab by rememberSaveable{mutableIntStateOf(0)}
     val context=LocalContext.current
     val store=remember(context){PersonalStore(context)}
-    listOf(listOf("Hồ sơ","Sự kiện"),listOf("Yêu thích","Sao lưu")).forEachIndexed{r,row->
-        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-            row.forEachIndexed{i,label->val n=r*2+i;FilterChip(tab==n,{tab=n},{Text(label)},modifier=Modifier.weight(1f))}
+    if(tab==2)tab=0
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+        listOf(0 to "Hồ sơ",1 to "Sự kiện",3 to "Sao lưu").forEach{(n,label)->
+            FilterChip(tab==n,{tab=n},{Text(label)},modifier=Modifier.weight(1f))
         }
     }
     when(tab){
-        0->Profiles(store,openChart,openWeight)
         1->Events(store,openDay)
-        2->Bookmarks(store,openSource)
         3->Backup(store)
-    }
-    if(tab==0){
-        WidgetSetup()
+        else->Profiles(store,openWeight)
     }
 }
-@Composable private fun WidgetSetup(){
-    val context=LocalContext.current
-    val manager=android.appwidget.AppWidgetManager.getInstance(context)
-    var message by remember{mutableStateOf("")}
-    Panel{
-        Text("Widget lịch âm",color=Gold,fontSize=20.sp)
-        Text("Xem lịch âm, can chi và giờ hoàng đạo ngay trên màn hình chính.",color=Muted)
-        if(manager.isRequestPinAppWidgetSupported)OutlinedButton(onClick={
-            val ok=runCatching{manager.requestPinAppWidget(android.content.ComponentName(context,LunarWidget::class.java),null,null)}.getOrDefault(false)
-            message=if(ok)"Xác nhận thêm widget trên màn hình điện thoại." else "Hãy thêm widget từ menu màn hình chính."
-        },modifier=Modifier.fillMaxWidth()){Text("Thêm widget")}
-        else Text("Nhấn giữ màn hình chính → Widget → Huyền Cơ.",color=Muted)
-        if(message.isNotBlank())Text(message,color=Muted,fontSize=12.sp)
-    }
-}
-@Composable private fun Profiles(store:PersonalStore,openChart:(BirthProfile)->Unit,openWeight:(BirthProfile)->Unit){
+@Composable private fun Profiles(store:PersonalStore,openWeight:(BirthProfile)->Unit){
     var rev by remember{mutableIntStateOf(0)}
     val loaded=remember(rev){runCatching{store.profiles()}}
     if(loaded.isFailure){Text("Không đọc được hồ sơ. Dữ liệu không bị ghi đè.");return}
@@ -98,22 +76,12 @@ import java.time.ZoneOffset
     profiles.forEach{p->Panel{
         Text(p.name,color=Gold,fontSize=20.sp)
         Text(LocalDate.ofEpochDay(p.day).toString()+" · "+"%02d:%02d".format(p.hour,p.minute)+" · "+if(p.male)"Nam" else "Nữ",color=Muted)
-        Row{TextButton(onClick={openChart(p)}){Text("Lá số")};TextButton(onClick={openWeight(p)}){Text("Cân xương")}}
+        TextButton(onClick={openWeight(p)}){Text("Cân xương")}
         Row{TextButton(onClick={edit(p)}){Text("Sửa")};TextButton(onClick={remove=p.id}){Text("Xóa")}}
     }}
     if(remove!=null)AlertDialog(onDismissRequest={remove=null},title={Text("Xóa hồ sơ?")},text={Text("Chỉ xóa hồ sơ đã lưu.")},confirmButton={TextButton(onClick={
         runCatching{store.removeProfile(remove!!)}.onSuccess{rev++}.onFailure{error=it.message?:"Không xóa được"};remove=null
     }){Text("Xóa")}},dismissButton={TextButton(onClick={remove=null}){Text("Hủy")}})
-}
-internal fun addToDeviceCalendar(context:Context,e:SavedEvent){
-    val start=LocalDate.ofEpochDay(e.day).atStartOfDay().toInstant(ZoneOffset.UTC).toEpochMilli()
-    val intent=Intent(Intent.ACTION_INSERT,CalendarContract.Events.CONTENT_URI)
-        .putExtra(CalendarContract.Events.TITLE,e.title)
-        .putExtra(CalendarContract.Events.DESCRIPTION,e.note)
-        .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY,true)
-        .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME,start)
-        .putExtra(CalendarContract.EXTRA_EVENT_END_TIME,start+86400000L)
-    context.startActivity(intent)
 }
 @Composable private fun Events(store:PersonalStore,openDay:(Long)->Unit){
     val context=LocalContext.current
@@ -148,27 +116,11 @@ internal fun addToDeviceCalendar(context:Context,e:SavedEvent){
         Text(LocalDate.ofEpochDay(e.day).toString(),color=Muted)
         if(e.note.isNotBlank())Text(e.note)
         TextButton(onClick={openDay(e.day)}){Text("Xem ngày giờ")}
-        OutlinedButton(onClick={runCatching{addToDeviceCalendar(context,e)}.onFailure{error="Không mở được ứng dụng lịch."}},modifier=Modifier.fillMaxWidth()){Text("Thêm vào lịch điện thoại / nhắc lịch")}
         Row{TextButton(onClick={edit(e)}){Text("Sửa")};TextButton(onClick={remove=e.id}){Text("Xóa")}}
     }}
-    Text("Đặt thời gian nhắc trong ứng dụng Lịch của điện thoại và xác nhận lưu. Xóa trong Huyền Cơ không xóa bản sao bên Lịch.",fontSize=12.sp,color=Muted)
     if(remove!=null)AlertDialog(onDismissRequest={remove=null},title={Text("Xóa sự kiện?")},confirmButton={TextButton(onClick={
         runCatching{store.removeEvent(remove!!)}.onSuccess{rev++}.onFailure{error=it.message?:"Không xóa được"};remove=null
     }){Text("Xóa")}},dismissButton={TextButton(onClick={remove=null}){Text("Hủy")}})
-}
-@Composable private fun Bookmarks(store:PersonalStore,openSource:(SourceBook,Int)->Unit){
-    var rev by remember{mutableIntStateOf(0)}
-    val result=remember(rev){runCatching{store.favorites()}}
-    var error by remember{mutableStateOf("")}
-    if(result.isFailure){Text("Không đọc được yêu thích.");return}
-    val entries=result.getOrThrow()
-    if(entries.isEmpty())Text("Đánh dấu trang trong trình đọc cổ thư để lưu tại đây.",color=Muted)
-    entries.forEach{f->Panel{
-        Text(f.book.title,color=Gold)
-        Text("Trang PDF "+f.page,color=Muted)
-        Row{TextButton(onClick={openSource(f.book,f.page)}){Text("Đọc")};TextButton(onClick={runCatching{store.toggleFavorite(f.book,f.page)}.onSuccess{rev++}.onFailure{error=it.message?:"Không xóa được"}}){Text("Bỏ lưu")}}
-    }}
-    if(error.isNotBlank())Text(error,color=MaterialTheme.colorScheme.error)
 }
 @Composable private fun Backup(store:PersonalStore){
     val context=LocalContext.current
@@ -194,14 +146,14 @@ internal fun addToDeviceCalendar(context:Context,e:SavedEvent){
                     }?:error("Không đọc được tệp")
                 }
                 val counts=withContext(Dispatchers.IO){store.inspect(raw)}
-                summary="Hồ sơ: "+counts["profiles"]+" · Sự kiện: "+counts["events"]+" · Nhật ký: "+counts["dream"]+" · Quẻ: "+counts["oracle"]+" · Trang yêu thích: "+counts["favorites"]
+                summary="Hồ sơ: "+counts["profiles"]+" · Sự kiện: "+counts["events"]+" · Nhật ký: "+counts["dream"]+" · Quẻ: "+counts["oracle"]+" · Dấu trang cũ: "+counts["favorites"]
                 pending=raw
             }catch(e:Exception){message=e.message?:"Tệp sao lưu không hợp lệ"}finally{busy=false}
         }}
     }
     Panel{
         Text("Sao lưu dữ liệu cá nhân",color=Gold,fontSize=20.sp)
-        Text("Bao gồm hồ sơ, sự kiện, nhật ký, quẻ và trang yêu thích. Không gồm PDF gốc. JSON không mã hóa; chỉ lưu ở nơi tin cậy.",color=Muted)
+        Text("Bao gồm hồ sơ, sự kiện, nhật ký, quẻ và dấu trang cũ để tương thích bản sao lưu. JSON không mã hóa; chỉ lưu ở nơi tin cậy.",color=Muted)
         Button(enabled=!busy,onClick={export.launch("HuyenCo-"+todayVN()+".json")},modifier=Modifier.fillMaxWidth()){Text("Xuất bản sao lưu")}
         OutlinedButton(enabled=!busy,onClick={import.launch(arrayOf("application/json","text/plain"))},modifier=Modifier.fillMaxWidth()){Text("Khôi phục từ tệp")}
         if(message.isNotBlank())Text(message)
