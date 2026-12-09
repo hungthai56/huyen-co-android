@@ -266,7 +266,12 @@ private fun cm(mm:BigDecimal)=mm.movePointLeft(1).stripTrailingZeros().toPlainSt
         if(y2!=null)PalaceSummary(y2,sb)
     }
     if(y1!=null&&y2!=null)Panel{
-        Text("Đối chiếu can chi & nạp âm",fontSize=20.sp,color=Gold)
+        Text("Đối chiếu theo Sách Coi Bói · tr.179",fontSize=20.sp,color=Gold)
+        val original=ClassicalRelations.compare(VietCalendar.yearIndex(y1),VietCalendar.yearIndex(y2))
+        if(original.isEmpty())Text("Không có cặp được ghi nhận trong các bảng đã nhập.",color=Muted)
+        original.forEach{Text(it)}
+        HorizontalDivider()
+        Text("Phương pháp bổ sung: can chi & nạp âm",fontSize=18.sp,color=Gold)
         FengShuiEngine.compare(VietCalendar.yearIndex(y1),VietCalendar.yearIndex(y2)).forEach{r->
             Text(r.label,color=Muted,fontSize=12.sp);Text(r.detail)
         }
