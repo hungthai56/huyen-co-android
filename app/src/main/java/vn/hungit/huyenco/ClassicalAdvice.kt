@@ -39,7 +39,20 @@ object ClassicalAdvice {
         35 to Advice("Sách nói đến tu niệm, ăn chay và sống có nhân đức; lời ghi theo tín ngưỡng cổ, không phải điều bắt buộc.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 47"),
         37 to Advice("Sách nêu không có lòng độc ác hại người; lưu ý chuyện vay tiền cho người khác rồi bị quỵt.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 48"),
         39 to Advice("Đoạn luận mô tả cách dùng lời êm dịu khi gặp người lấn thế; nhắc việc cho bạn mượn tiền dễ gặp phụ ơn.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 49"),
-        41 to Advice("Giữ trung nghĩa, phước đức; tránh tham tài và ác đức.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 50")
+        41 to Advice("Giữ trung nghĩa, phước đức; tránh tham tài và ác đức.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 50"),
+        42 to Advice("Đoạn luận mô tả cách dung tha khi người khác biết lỗi; đây là lời nhắc về cách hành xử.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 51"),
+        43 to Advice("Sách khuyên giữ cho cần kiệm để thường đủ ăn.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 52"),
+        44 to Advice("Giữ lòng nhân đức để an thân; tránh hung dữ và hại người.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 52"),
+        47 to Advice("Đoạn luận nhắc không nuôi lòng độc ác hại người dù có lúc nóng giận.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 54"),
+        48 to Advice("Sách dặn đề phòng việc tù tội; cuối đoạn nhắc tính nóng nảy là điều chẳng hay.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 55"),
+        49 to Advice("Đoạn luận mô tả việc giận rồi bỏ qua khi người khác biết lỗi, không tham và giúp đỡ anh em nghèo.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 55"),
+        51 to Advice("Đoạn cuối đề cao biết điều quấy phải, ít giận ghét và giúp anh em lúc thiếu sức.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 56"),
+        52 to Advice("Đoạn luận mô tả không có lòng độc ác, giận rồi bỏ qua; nhắc đề phòng bệnh tật, không phải chẩn đoán.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 57"),
+        53 to Advice("Sách dặn ở ngay thẳng.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 58"),
+        56 to Advice("Ráng ở ngay thẳng, tu tâm, tránh gian xảo; đoạn cuối nói đến chia sẻ vật thực.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 59"),
+        57 to Advice("Sách dặn phòng tai nạn, té ngã; đoạn luận mô tả nhịn lời dữ.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 60"),
+        58 to Advice("Sách dặn lớn lên phải giữ gìn, kiêng dè; đoạn này nhắc đề phòng té ngã.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 60"),
+        59 to Advice("Thường xuyên thi ân tích đức theo lời cuối bài luận.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 61")
     )
     fun star(name:String)=starAdvice[name]
     fun limit(name:String)=limitAdvice[name]
