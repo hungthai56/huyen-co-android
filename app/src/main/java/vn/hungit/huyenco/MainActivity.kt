@@ -82,6 +82,7 @@ class MainActivity:ComponentActivity(){
                 "calendar"->CalendarScreen{d->auspiciousDay=d.toEpochDay();auspiciousBack="calendar";page="auspicious"}
                 "auspicious"->key(auspiciousDay){AuspiciousScreen(auspiciousDay)}
                 "elements"->ElementsScreen()
+                "destiny"->DestinyScreen()
                 "fengshui"->FengShuiScreen{openSource(SourceBook.BOI,it,"fengshui")}
                 "physiognomy"->PhysiognomyScreen{openSource(SourceBook.TUONG,it,"physiognomy")}
                 "index"->WeightIndexScreen{openSource(SourceBook.SO,it,"index")}
@@ -126,6 +127,12 @@ class MainActivity:ComponentActivity(){
         Text("Cân xương luận số",fontSize=21.sp)
         Text("Tính theo năm, tháng, ngày và giờ sinh âm lịch.",color=Muted)
         Button(onClick={go("weight")},modifier=Modifier.fillMaxWidth()){Text("Xem cân xương")}
+    }
+    Panel{
+        Text("紫 微 · 八 字",color=Gold,fontSize=27.sp)
+        Text("Tử vi & Bát tự",fontSize=21.sp)
+        Text("Lập lá số 12 cung, tứ trụ, thập thần và đại vận.",color=Muted)
+        Button(onClick={go("destiny")},modifier=Modifier.fillMaxWidth()){Text("Lập lá số")}
     }
     Panel{
         Text("相 法",color=Gold,fontSize=27.sp)
