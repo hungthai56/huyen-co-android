@@ -44,6 +44,10 @@ class MainActivity:ComponentActivity(){
 }
 @Composable private fun HuyenCo(){
     var page by rememberSaveable{mutableStateOf("home")}
+    var profileId by rememberSaveable{mutableStateOf<String?>(null)}
+    var profileLaunch by rememberSaveable{mutableIntStateOf(0)}
+    val context=LocalContext.current
+    val profile=remember(profileId,profileLaunch){runCatching{PersonalStore(context).profiles().firstOrNull{it.id==profileId}}.getOrNull()}
     var auspiciousDay by rememberSaveable{mutableStateOf<Long?>(null)}
     var auspiciousBack by rememberSaveable{mutableStateOf("home")}
     var bookName by rememberSaveable{mutableStateOf(SourceBook.SO.name)}
@@ -69,7 +73,7 @@ class MainActivity:ComponentActivity(){
     BackHandler(page!="home"){page=if(page=="source")sourceBack else if(page=="index")"library" else if(page=="auspicious")auspiciousBack else "home"}
     Scaffold(containerColor=Ink,bottomBar={
         NavigationBar(containerColor=Jade){
-            listOf(Triple("home","⌂","Trang chủ"),Triple("calendar","▦","Lịch"),Triple("library","冊","Cổ thư"),Triple("settings","⚙","Cài đặt")).forEach{(id,symbol,label)->
+            listOf(Triple("home","⌂","Trang chủ"),Triple("calendar","▦","Lịch"),Triple("library","冊","Cổ thư"),Triple("personal","♙","Cá nhân"),Triple("settings","⚙","Cài đặt")).forEach{(id,symbol,label)->
                 NavigationBarItem(selected=page==id,onClick={page=id},icon={Text(symbol,fontSize=22.sp)},label={Text(label)})
             }
         }
@@ -77,12 +81,12 @@ class MainActivity:ComponentActivity(){
         stateHolder.SaveableStateProvider(page){ Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal=20.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
             if(page!="home")TextButton(onClick={page=if(page=="source")sourceBack else if(page=="index")"library" else if(page=="auspicious")auspiciousBack else "home"}){Text("‹ Quay lại")}
             when(page){
-                "home"->Home{if(it=="auspicious"){auspiciousDay=null;auspiciousBack="home"};page=it}
-                "weight"->WeightScreen{openSource(SourceBook.SO,it,"weight")}
+                "home"->Home{if(it=="auspicious"){auspiciousDay=null;auspiciousBack="home"};if(it=="weight"||it=="destiny"){profileId=null;profileLaunch++};page=it}
+                "weight"->key(profileLaunch){WeightScreen(profile){openSource(SourceBook.SO,it,"weight")}}
                 "calendar"->CalendarScreen{d->auspiciousDay=d.toEpochDay();auspiciousBack="calendar";page="auspicious"}
                 "auspicious"->key(auspiciousDay){AuspiciousScreen(auspiciousDay)}
                 "elements"->ElementsScreen()
-                "destiny"->DestinyScreen()
+                "destiny"->key(profileLaunch){DestinyScreen(profile)}
                 "fengshui"->FengShuiScreen{openSource(SourceBook.BOI,it,"fengshui")}
                 "physiognomy"->PhysiognomyScreen{openSource(SourceBook.TUONG,it,"physiognomy")}
                 "index"->WeightIndexScreen{openSource(SourceBook.SO,it,"index")}
@@ -90,6 +94,7 @@ class MainActivity:ComponentActivity(){
                 "cast"->OracleScreen{openSource(SourceBook.BOI,it,"cast")}
                 "dream"->DreamScreen{openSource(SourceBook.MONG,it,"dream")}
                 "library"->LibraryScreen({b->openSource(b,1,"library")},{page="index"},{page="physiognomy"},{page="dream"},{page="cast"})
+                "personal"->PersonalScreen({b,p->openSource(b,p,"personal")},{p->profileId=p.id;profileLaunch++;page="destiny"},{p->profileId=p.id;profileLaunch++;page="weight"},{d->auspiciousDay=d;auspiciousBack="personal";page="auspicious"})
                 "settings"->SettingsScreen(offeredRelease)
             }
         } }
@@ -176,7 +181,7 @@ class MainActivity:ComponentActivity(){
         }
     }
 }
-@Composable private fun WeightScreen(openSource:(Int)->Unit){
+@Composable private fun WeightScreen(initial:BirthProfile?,openSource:(Int)->Unit){
     Header("Cân xương luận số","Sách Coi Số · trang in 7–17")
     var year by rememberSaveable{mutableIntStateOf(0)}
     var month by rememberSaveable{mutableIntStateOf(0)}
@@ -185,9 +190,9 @@ class MainActivity:ComponentActivity(){
     var leap by rememberSaveable{mutableStateOf(false)}
     var result by rememberSaveable{mutableStateOf(false)}
     var solarMode by rememberSaveable{mutableStateOf(true)}
-    var birthDay by rememberSaveable{mutableStateOf(LocalDate.of(1990,1,1).toEpochDay())}
-    var hh by rememberSaveable{mutableIntStateOf(12)}
-    var mm by rememberSaveable{mutableIntStateOf(0)}
+    var birthDay by rememberSaveable{mutableStateOf(initial?.day?:LocalDate.of(1990,1,1).toEpochDay())}
+    var hh by rememberSaveable{mutableIntStateOf(initial?.hour?:12)}
+    var mm by rememberSaveable{mutableIntStateOf(initial?.minute?:0)}
     var useLapXuan by rememberSaveable{mutableStateOf(true)}
     val birth=LocalDate.ofEpochDay(birthDay)
     val birthTime=java.time.LocalTime.of(hh,mm)
@@ -203,6 +208,7 @@ class MainActivity:ComponentActivity(){
             FilterChip(selected=!solarMode,onClick={solarMode=false;result=false},label={Text("Nhập âm lịch")})
         }
         if(solarMode){
+            ProfilePicker{p->birthDay=p.day;hh=p.hour;mm=p.minute;result=false}
             Text("Ngày sinh dương lịch",color=Muted)
             SolarPicker(birth){birthDay=it.toEpochDay();result=false}
             Text("Giờ sinh (giờ Việt Nam)",color=Muted)
