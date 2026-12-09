@@ -17,12 +17,12 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
-private val pillarColors=mapOf("Mộc" to Color(0xFFA9D7AA),"Hỏa" to Color(0xFFF0A19A),"Thổ" to Gold,"Kim" to Paper,"Thủy" to Color(0xFFA8C8EA))
+private val pillarColors get()=mapOf("Mộc" to UiPalette.good,"Hỏa" to UiPalette.bad,"Thổ" to Gold,"Kim" to Paper,"Thủy" to UiPalette.water)
 private val dateTimeFmt=DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
 
-@Composable internal fun DestinyScreen(initial:BirthProfile?=null){
+@Composable internal fun DestinyScreen(initial:BirthProfile?=null,initialTab:Int=0){
     Header("Tử vi & Bát tự","Hai phương pháp lập lá số độc lập")
-    var tab by rememberSaveable{mutableIntStateOf(0)}
+    var tab by rememberSaveable{mutableIntStateOf(initialTab.coerceIn(0,1))}
     var birthDay by rememberSaveable{mutableStateOf(initial?.day?:LocalDate.of(1990,1,1).toEpochDay())}
     var hh by rememberSaveable{mutableIntStateOf(initial?.hour?:12)}
     var mm by rememberSaveable{mutableIntStateOf(initial?.minute?:0)}
