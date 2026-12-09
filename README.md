@@ -1,5 +1,11 @@
 # Huyền Cơ Android
 Ứng dụng tra cứu huyền học cổ truyền Việt Nam. Kotlin + Jetpack Compose; dữ liệu tính toán tách khỏi lời giải.
+## v0.4.0 — Nhân tướng học (mã nguồn, chưa build)
+- Atlas tương tác 13 bộ vị, 12 cung, Ngũ nhạc, Tam đình; chạm vào điểm hoặc chọn danh sách để tra vị trí và mở trang sách gốc.
+- Chỉ mục nốt ruồi theo 10 vùng; hình bàn tay minh họa, 72 mục vân theo số và trang in; tìm kiếm tiếng Việt bỏ dấu.
+- Danh mục chủ đề chọn lọc theo nhóm khuôn mặt, bàn tay, hình thể, cương yếu. Có liên kết đến bản scan Sách Coi Tướng đã nhập cục bộ.
+- Giữ nguyên bản gốc, không đánh giá người thật qua ảnh. Không gán các đường chỉ tay hiện đại cho 72 vân của sách.
+- Nguồn và phạm vi đối chiếu: [docs/NHAN_TUONG.md](docs/NHAN_TUONG.md). Chưa chép toàn văn và chưa chạy bộ kiểm thử mới. APK tiếp tục hoãn.
 ## v0.3.0 — Vạn sự cát hung (mã nguồn, chưa build)
 - Chọn ngày theo 8 nhóm việc: cưới hỏi, động thổ, nhập trạch, khai trương, xuất hành, nhận xe, ký kết và việc khác.
 - Lọc ngày trong tháng hoặc xem một ngày; đối chiếu tối đa hai tuổi can chi, lục xung, tùy chọn cuối tuần, hoàng đạo, ngày kỵ.
