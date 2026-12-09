@@ -103,13 +103,55 @@ import java.time.LocalDate
 @Composable private fun DaiDiecStarPanel(){
     var star by rememberSaveable{mutableIntStateOf(-1)}
     var limit by rememberSaveable{mutableIntStateOf(-1)}
+    var automatic by rememberSaveable{mutableStateOf(true)}
+    var birthYear by rememberSaveable{mutableStateOf("")}
+    var year by rememberSaveable{mutableStateOf(VietCalendar.fromSolar(todayVN()).year.toString())}
+    var ageText by rememberSaveable{mutableStateOf("")}
+    var byYear by rememberSaveable{mutableStateOf(true)}
+    var male by rememberSaveable{mutableStateOf(true)}
+    val age=if(byYear){
+        val b=birthYear.toIntOrNull();val y=year.toIntOrNull()
+        if(b!=null&&y!=null&&b in 1800..2099&&y in b..2099)y-b+1 else null
+    }else ageText.toIntOrNull()
+    val autoStar=age?.let{TamNguonAnnual.star(it,male)}
+    val autoLimit=age?.let{TamNguonAnnual.limit(it,male)}
     Panel{
-        Text("Tra sao hạn đã biết",color=Gold,fontSize=20.sp)
-        Text("Chọn tên sao và hạn. Chưa có bảng an sao/hạn theo năm tuổi được kiểm chứng từ bộ sách.",color=Muted,fontSize=13.sp)
-        DaiDiecChoice("Sao",DaiDiecDestiny.stars.map{it.name},star){star=it}
-        DaiDiecChoice("Hạn",DaiDiecDestiny.limits.map{it.name},limit){limit=it}
+        Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+            FilterChip(automatic,{automatic=true},{Text("Theo tuổi")})
+            FilterChip(!automatic,{automatic=false},{Text("Tra tên")})
+        }
+        if(automatic){
+            Text("Bảng coi sao, coi hạn",color=Gold,fontSize=20.sp)
+            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                FilterChip(byYear,{byYear=true},{Text("Theo năm")})
+                FilterChip(!byYear,{byYear=false},{Text("Nhập tuổi")})
+            }
+            if(byYear){
+                ProfilePicker{p->
+                    birthYear=VietCalendar.fromSolar(LocalDate.ofEpochDay(p.day)).year.toString()
+                    male=p.male
+                }
+                OutlinedTextField(birthYear,{birthYear=it.filter{c->c.isDigit()}.take(4)},label={Text("Năm sinh âm lịch")},singleLine=true,modifier=Modifier.fillMaxWidth())
+                OutlinedTextField(year,{year=it.filter{c->c.isDigit()}.take(4)},label={Text("Năm âm lịch cần xem")},singleLine=true,modifier=Modifier.fillMaxWidth())
+                Text("Quy ước nhập liệu: tuổi mụ = năm xem − năm sinh + 1. Bài 25 không ghi riêng cách đổi từ năm; có thể nhập tuổi trực tiếp.",color=Muted,fontSize=12.sp)
+            }else OutlinedTextField(ageText,{ageText=it.filter{c->c.isDigit()}.take(3)},label={Text("Tuổi theo bảng")},singleLine=true,modifier=Modifier.fillMaxWidth())
+            Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                FilterChip(male,{male=true},{Text("Nam")})
+                FilterChip(!male,{male=false},{Text("Nữ")})
+            }
+            if(age!=null){
+                Text("Tuổi "+age,color=Gold,fontSize=20.sp)
+                Text("Sao: "+(autoStar?:"Ngoài bảng 10–90 tuổi"))
+                Text("Hạn: "+(autoLimit?:"Ngoài bảng 10–88 tuổi"))
+                Text("Tam Ngươn Tiểu Lược · bài 25 · tr. in 47 (PDF 48)",color=Muted,fontSize=12.sp)
+            }else Text("Nhập năm hoặc tuổi hợp lệ.",color=Muted)
+        }else{
+            DaiDiecChoice("Sao",DaiDiecDestiny.stars.map{it.name},star){star=it}
+            DaiDiecChoice("Hạn",DaiDiecDestiny.limits.map{it.name},limit){limit=it}
+        }
     }
-    DaiDiecDestiny.stars.getOrNull(star)?.let{s->
+    val selectedStar=if(automatic)DaiDiecDestiny.stars.firstOrNull{it.name==autoStar}else DaiDiecDestiny.stars.getOrNull(star)
+    selectedStar?.let{s->
         Panel{
             Text(s.name,color=Gold,fontSize=26.sp)
             Text(s.summary)
@@ -118,13 +160,18 @@ import java.time.LocalDate
             var showRitual by rememberSaveable(s.name){mutableStateOf(false)}
             TextButton(onClick={showRitual=!showRitual}){Text(if(showRitual)"Thu gọn nghi thức" else "Xem nghi thức dân gian trong sách")}
             if(showRitual){
+                Text("Theo Đại Diệc Toàn Bộ · bài 8",color=Gold)
                 Text("Ngày "+s.ritualDay+" âm lịch mỗi tháng · "+s.lamps+" ngọn đèn · hướng "+s.direction+" · bài vị giấy "+s.paper.lowercase()+".")
+                TamNguonAnnual.variant(s.name)?.let{v->
+                    Text("Dị bản Tam Ngươn Tiểu Lược · bài 26 · tr. in 48: "+v.description,color=Gold)
+                }
                 Text("Sách ghi cúng hạn dùng 2 ngọn đèn. Đây là ghi chép phong tục tự nguyện, không có bằng chứng bảo đảm giải hạn. Không cần mua lễ vật hay thực hiện nghi thức để sử dụng ứng dụng.",color=Muted,fontSize=13.sp)
             }
             Text("Đại Diệc Toàn Bộ · Bài 8 · tr. in "+s.pages,color=Muted,fontSize=12.sp)
         }
     }
-    DaiDiecDestiny.limits.getOrNull(limit)?.let{h->
+    val selectedLimit=if(automatic)DaiDiecDestiny.limits.firstOrNull{it.name==autoLimit}else DaiDiecDestiny.limits.getOrNull(limit)
+    selectedLimit?.let{h->
         Panel{
             Text(h.name,color=Gold,fontSize=26.sp)
             Text(h.summary)
