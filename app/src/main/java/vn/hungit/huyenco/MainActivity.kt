@@ -153,7 +153,7 @@ class MainActivity:ComponentActivity(){
     }
 }
 @Composable private fun WeightScreen(initial:BirthProfile?,openSource:(Int)->Unit){
-    Header("Cân xương luận số","Sách Coi Số · trang in 7–17")
+    Header("Cân xương luận số","Đối chiếu Sách Coi Số và Đại Diệc Toàn Bộ")
     var year by rememberSaveable{mutableIntStateOf(0)}
     var month by rememberSaveable{mutableIntStateOf(0)}
     var day by rememberSaveable{mutableIntStateOf(0)}
@@ -187,9 +187,10 @@ class MainActivity:ComponentActivity(){
             Text("Âm lịch: "+lunar.label(),color=Gold)
             Row(verticalAlignment=Alignment.CenterVertically){
                 Checkbox(useLapXuan,{useLapXuan=it;result=false})
-                Text("Lấy năm can chi theo Lập Xuân (cổ thư)")
+                Text("Lấy năm Can Chi theo Lập Xuân (quy ước nhập liệu)")
             }
-            Text("Năm dùng để tính: "+ClassicEngine.years[selectedYear],color=Muted,fontSize=13.sp)
+            Text("Năm dùng để tính: "+ClassicEngine.years[selectedYear]+" · Giờ "+ClassicEngine.branches[selectedHour],color=Muted,fontSize=13.sp)
+            Text("Hai sách dùng cùng Can Chi, tháng, ngày và chi giờ đã chọn để đối chiếu. Nếu giờ cổ thư khác giờ đồng hồ, hãy chọn Nhập âm lịch và nhập chi giờ theo sách.",color=Muted,fontSize=12.sp)
             Text("Nếu sinh sát thời điểm giao tiết hoặc trước 1976, cần đối chiếu và nhập âm lịch thủ công.",color=Muted,fontSize=12.sp)
         }else{
             Choice("Năm sinh (can chi)",ClassicEngine.years,year){year=it;result=false}
@@ -203,7 +204,7 @@ class MainActivity:ComponentActivity(){
     if(result){
         val w=ClassicEngine.weight(selectedYear,selectedMonth,selectedDay,selectedHour,selectedLeap)
         Panel{
-            Text("TỔNG TRỌNG LƯỢNG",color=Muted,fontSize=12.sp)
+            Text("SÁCH COI SỐ · tr. 7–17",color=Muted,fontSize=12.sp)
             Text(ClassicEngine.display(w.total),fontSize=32.sp,color=Gold,fontWeight=FontWeight.Bold)
             listOf("Năm" to w.year,"Tháng" to w.month,"Ngày" to w.day,"Giờ" to w.hour).forEach{(label,n)->
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text(label);Text(ClassicEngine.display(n),color=Gold)}
@@ -220,6 +221,33 @@ class MainActivity:ComponentActivity(){
                 Text("Lời tổng đoán · trang in ${entry.printedPage}",color=Gold)
                 OutlinedButton(onClick={openSource(entry.pdfPage)},modifier=Modifier.fillMaxWidth()){Text("Xem nguyên văn cổ thư")}
             }else Text("Tổng này không có mục tương ứng trong ấn bản.",color=Muted)
+        }
+        val other=DaiDiecWeight.weight(selectedYear,selectedMonth,selectedDay,selectedHour,selectedLeap)
+        Panel{
+            Text("ĐẠI DIỆC TOÀN BỘ · BÀI 7",color=Muted,fontSize=12.sp)
+            if(other==null){
+                Text("Chưa áp dụng cho tháng nhuận",color=Gold,fontSize=20.sp)
+                Text("Bài 7 không ghi cách xử lý tháng nhuận. Không lấy quy tắc của Sách Coi Số để thay thế.",color=Muted)
+            }else{
+                Text(ClassicEngine.display(other.total),fontSize=32.sp,color=Gold,fontWeight=FontWeight.Bold)
+                listOf(Triple("Năm",w.year,other.year),Triple("Tháng",w.month,other.month),Triple("Ngày",w.day,other.day),Triple("Giờ",w.hour,other.hour)).forEach{(label,first,second)->
+                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
+                        Text(label)
+                        Text(ClassicEngine.display(second)+if(first!=second)" (khác Sách Coi Số: "+ClassicEngine.display(first)+")" else "",color=Gold,fontSize=13.sp)
+                    }
+                }
+                HorizontalDivider()
+                val reading=DaiDiecWeight.reading(other.total)
+                if(reading!=null){
+                    Text("Lời tổng đoán theo Đại Diệc Toàn Bộ",color=Gold,fontSize=20.sp)
+                    Text(reading.summary,style=MaterialTheme.typography.bodyLarge)
+                    Text("Lược giải Bài 7 · Số "+reading.total+" chỉ · tr. in "+reading.printedPage+" (PDF "+reading.pdfPage+").",color=Muted,fontSize=12.sp)
+                }else Text("Tổng này nằm ngoài khoảng 22–71 chỉ có lời đoán trong sách.",color=Muted)
+                Text("Bảng lượng chỉ: tr. in 14–15 (PDF 15–16).",color=Muted,fontSize=12.sp)
+            }
+        }
+        DetailDisclosure("Vì sao hai sách có thể khác nhau?"){
+            Text("Hai ấn bản có bảng trọng lượng và lời tổng đoán riêng. Không lấy tổng trung bình, không trộn lời giải. Cùng số chỉ vẫn có thể có lời đoán khác nhau. Đây là các lời luận cổ truyền, không phải dự báo được kiểm chứng.",color=Muted)
         }
     }
 }
