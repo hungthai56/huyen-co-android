@@ -19,6 +19,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -60,7 +62,7 @@ class MainActivity:ComponentActivity(){
     var featureBack by rememberSaveable{mutableStateOf("home")}
     val roots=listOf("home","calendar","explore","library","personal")
     val base=page.substringBefore(":")
-    val sub=page.substringAfter(":","").ifEmpty{null}
+    val sub=page.substringAfter(":","").takeIf{it.isNotEmpty()}
     fun go(route:String){
         if(page in roots)featureBack=page
         if(route.substringBefore(":")=="auspicious"){auspiciousDay=null;auspiciousBack=featureBack}
@@ -95,9 +97,10 @@ class MainActivity:ComponentActivity(){
     Scaffold(containerColor=Ink,bottomBar={
         NavigationBar(containerColor=Jade,tonalElevation=0.dp){
             listOf(Triple("home","home","Trang chủ"),Triple("calendar","calendar","Lịch"),Triple("explore","grid","Khám phá"),Triple("library","book","Cổ thư"),Triple("personal","person","Cá nhân")).forEach{(id,symbol,label)->
-                val active=if(page in roots)page==id else if(base=="source")sourceBack.substringBefore(":")==id else featureBack==id
+                val active=if(page in roots)page==id else if(base=="source"&&sourceBack in roots)sourceBack==id else featureBack==id
+                val iconColor by androidx.compose.animation.animateColorAsState(if(active)Gold else Muted,label="navigationTint")
                 NavigationBarItem(selected=active,onClick={page=id;featureBack=id},
-                    icon={AppIcon(symbol,color=if(active)Gold else Muted)},label={Text(label,fontSize=10.sp)},
+                    icon={AppIcon(symbol,color=iconColor)},label={Text(label,fontSize=10.sp)},
                     colors=NavigationBarItemDefaults.colors(indicatorColor=Gold.copy(alpha=.13f),selectedTextColor=Gold,unselectedTextColor=Muted))
             }
         }
@@ -105,7 +108,7 @@ class MainActivity:ComponentActivity(){
         stateHolder.SaveableStateProvider(page){
             Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal=16.dp,vertical=14.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
                 if(page !in roots)Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
-                    IconButton(onClick={back()}){AppIcon("back")}
+                    IconButton(onClick={back()},modifier=Modifier.semantics{contentDescription="Quay lại"}){AppIcon("back")}
                     Text("Quay lại",color=Muted,style=MaterialTheme.typography.labelLarge)
                 }
                 when(base){
