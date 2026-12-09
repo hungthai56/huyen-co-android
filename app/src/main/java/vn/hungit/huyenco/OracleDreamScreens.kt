@@ -45,7 +45,7 @@ private class ReflectionStore(context:Context){
             Column(horizontalAlignment=Alignment.CenterHorizontally,verticalArrangement=Arrangement.spacedBy(6.dp)){
                 Surface(color=v?.let{oracleColors[it]}?:Ink,shape=RoundedCornerShape(28.dp),modifier=Modifier.size(68.dp)){
                     Box(contentAlignment=Alignment.Center){
-                        Text(v?.let{ClassicEngine.colors[it]}?:"?",color=if(v==1||v==3)Ink else Paper,fontWeight=FontWeight.Medium)
+                        Text(v?.let{ClassicEngine.colors[it]}?:"?",color=if(v==null)Paper else if(v==1||v==3)Color(0xFF10241F) else Color(0xFFF4E8D2),fontWeight=FontWeight.Medium)
                     }
                 }
                 Text("Lần ${i+1}",color=Muted,fontSize=12.sp)
