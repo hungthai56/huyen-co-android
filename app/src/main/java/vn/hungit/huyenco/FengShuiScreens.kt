@@ -50,7 +50,7 @@ private enum class FengTab(val title:String){ HOUSE("Hướng nhà"), COMPASS("L
             FengTab.COMPASS->CompassScreen()
             FengTab.RULER->RulerScreen()
             FengTab.AGE->HouseAgeScreen()
-            FengTab.PAIR->PairScreen(openSource)
+            FengTab.PAIR->ClassicalMarriagePanel()
             FengTab.NAP->NapAmScreen()
         }
     }
