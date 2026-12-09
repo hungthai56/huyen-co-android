@@ -93,8 +93,8 @@ object PhysiognomyCatalog {
         p("nam","Hành-sơn (Nam-nhạc)",.50f,.20f,"Trán",57),
         p("bac","Hằng-sơn (Bắc-nhạc)",.50f,.88f,"Cằm",57),
         p("trung","Tung-sơn (Trung-nhạc)",.50f,.60f,"Mũi",57),
-        p("dong","Thái-sơn (Đông-nhạc)",.32f,.58f,"Gò má trái của người trong hình",57),
-        p("tay","Hoa-sơn (Tây-nhạc)",.68f,.58f,"Gò má còn lại",57)
+        p("dong","Thái-sơn (Đông-nhạc)",.68f,.58f,"Gò má bên trái của người được vẽ (bên phải hình)",57),
+        p("tay","Hoa-sơn (Tây-nhạc)",.32f,.58f,"Gò má bên phải của người được vẽ (bên trái hình)",57)
     )
     private val divisions=listOf(
         p("thuong","Thượng-đình",.50f,.22f,"Từ chân tóc tới Ấn-đường",58),
