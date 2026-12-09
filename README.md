@@ -88,3 +88,6 @@ Giữ bản sao khóa và mật khẩu riêng. Trong Settings → Secrets and va
 - ANDROID_KEY_PASSWORD
 Không gửi khóa hoặc mật khẩu trong chat hoặc commit. Chạy workflow thủ công với publish=true sau khi cấu hình.
 Mỗi lần nâng cấp tăng APP_VERSION_CODE và APP_VERSION_NAME trong gradle.properties. Workflow dùng GITHUB_TOKEN contents:write, phát hành APK ký cố định vào Releases, không cần PAT. APK debug chỉ để thử nghiệm, không cập nhật đè sang release nếu khác chữ ký; nên cài release lần đầu.
+
+## Hiệu chỉnh theo bộ 10 cổ thư (chưa phát hành)
+- [Đợt Tam Ngươn 2](docs/TAM_NGUON_SOURCE_2.md): tra 180 năm in trong Tam Ngươn Đồ Hình (1864–2043), 8 cung biến/điều kỵ cưới gả và đủ 60 ngày xuất hành Bát-môn Tiểu-độn. Kết quả văn bản trực tiếp, nguồn trang rõ ràng. Chưa chạy Android CI và chưa phát hành.
