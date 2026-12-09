@@ -1,5 +1,10 @@
 # Huyền Cơ Android
 Ứng dụng tra cứu huyền học cổ truyền Việt Nam. Kotlin + Jetpack Compose; dữ liệu tính toán tách khỏi lời giải.
+## v0.7.0 — Tử vi & Bát tự (mã nguồn, chưa build)
+- Tử Vi Đẩu Số: 12 cung tương tác, Mệnh/Thân, ngũ hành cục, 14 chính tinh, 9 phụ tinh, Tứ Hóa theo dị bản đã ghi, đại hạn và tam hợp/xung chiếu.
+- Tứ trụ Bát tự: năm/tháng theo tiết khí, ngày/giờ, nhật chủ, tàng can, thập thần, nạp âm, đếm ngũ hành bề mặt, 10 đại vận và tra lưu niên.
+- Tùy chọn tháng nhuận và giờ Tý đầu; dùng múi giờ UTC+7, lịch thiên văn gần đúng. Chưa luận toàn diện cách cục, dụng thần, vận hạn.
+- [docs/TU_VI_BAT_TU.md](docs/TU_VI_BAT_TU.md): nguồn bổ sung và quy ước. Đã kiểm tĩnh bảng an Tử Vi 150/150; chưa chạy Android CI hay build APK.
 ## v0.6.0 — Phong thủy & Hợp tuổi (mã nguồn, chưa build)
 - Sáu màn hình: hướng nhà Bát trạch, la bàn Bắc từ/có nhập góc, ba thước Lỗ Ban, tuổi làm nhà, đối chiếu tuổi và tra nạp âm.
 - 60 hoa giáp/30 nạp âm; cung phi 1900–2099 theo năm âm lịch; tám hướng và tám du niên; can chi và ngũ hành, không chấm điểm hợp tuổi.
