@@ -2,6 +2,8 @@ package vn.hungit.huyenco
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -125,7 +127,15 @@ import java.util.Locale
     var q by rememberSaveable{mutableStateOf("")}
     OutlinedTextField(q,{q=it.take(150)},singleLine=true,modifier=Modifier.fillMaxWidth(),
         leadingIcon={AppIcon("search")},label={Text("Tìm chức năng hoặc chủ đề")},trailingIcon={if(q.isNotEmpty())TextButton(onClick={q=""}){Text("Xóa")}})
-    val found=remember(q){FeatureCatalog.search(q)}
+    var category by rememberSaveable{mutableStateOf("Tất cả")}
+    if(q.isBlank()){
+        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+            (listOf("Tất cả")+FeatureCatalog.features.map{it.group}.distinct()).forEach{group->
+                FilterChip(selected=category==group,onClick={category=group},label={Text(group)})
+            }
+        }
+    }
+    val found=remember(q,category){FeatureCatalog.search(q).filter{q.isNotBlank()||category=="Tất cả"||it.group==category}}
     found.groupBy{it.group}.forEach{(group,items)->
         SectionHeading(group)
         items.chunked(2).forEach{row->
