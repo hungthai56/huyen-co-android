@@ -27,7 +27,7 @@ internal object FeatureCatalog {
         Feature("fengshui:HOUSE","Hướng nhà","Cung phi Bát trạch","house","Phong thủy","đông tứ tây tứ mệnh"),
         Feature("fengshui:COMPASS","La bàn","Phương vị Bắc từ","compass","Phong thủy","đo hướng"),
         Feature("fengshui:RULER","Thước Lỗ Ban","Thông thủy, phủ bì, âm phần","ruler","Phong thủy","kích thước 52 42 38"),
-        Feature("fengshui:AGE","Tuổi làm nhà","Kim Lâu, Hoang Ốc, Tam Tai","house","Phong thủy","tuổi xây nhà"),
+        Feature("fengshui:AGE","Tuổi làm nhà","Bảng tuổi cất nhà, Trực sanh khắc","house","Phong thủy","tuổi xây nhà kim lâu hoang ốc hoan ốc tam tai đòn dông đòn tay"),
         Feature("fengshui:PAIR","Hợp tuổi","Can chi, nạp âm, du niên","heart","Phong thủy","vợ chồng làm ăn"),
         Feature("library","Thư viện cổ thư","Bốn bản sách gốc","book","Thư viện","sách coi số coi tướng đoán mộng coi bói"),
         Feature("index","Lời tổng đoán","50 mục cân xương","book","Thư viện","lượng chỉ cổ thư"),
