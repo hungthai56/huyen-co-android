@@ -1,5 +1,11 @@
 # Huyền Cơ Android
 Ứng dụng tra cứu huyền học cổ truyền Việt Nam. Kotlin + Jetpack Compose; dữ liệu tính toán tách khỏi lời giải.
+## v0.6.0 — Phong thủy & Hợp tuổi (mã nguồn, chưa build)
+- Sáu màn hình: hướng nhà Bát trạch, la bàn Bắc từ/có nhập góc, ba thước Lỗ Ban, tuổi làm nhà, đối chiếu tuổi và tra nạp âm.
+- 60 hoa giáp/30 nạp âm; cung phi 1900–2099 theo năm âm lịch; tám hướng và tám du niên; can chi và ngũ hành, không chấm điểm hợp tuổi.
+- Kim Lâu, Hoang Ốc, Tam Tai và tra 12 năm; Lỗ Ban tính chính xác cung lớn bằng BigDecimal, 52,2/42,9/38,8 cm.
+- Cảm biến Android cần kiểm tra thực tế, không dùng GPS hay xác định Bắc thực.
+- [docs/PHONG_THUY.md](docs/PHONG_THUY.md): tách quy tắc nguyên bản và nguồn bổ sung, ghi dị bản. Chưa chạy test và chưa build APK.
 ## v0.5.0 — Ngũ sắc chiêm vận và Giải mộng (mã nguồn, chưa build)
 - Gieo ngũ sắc mô phỏng hoặc nhập tay, xác định đủ 125 quẻ theo thứ tự mục lục cổ thư, tìm theo số/tổ hợp màu, mở thơ, lời giải và lời đoán trong PDF gốc.
 - Lịch sử quẻ lưu theo yêu cầu; 27 nhóm giấc mộng, tìm theo từ khóa/câu kể, nhật ký thêm/sửa/xóa, gợi ý nhóm liên quan.
