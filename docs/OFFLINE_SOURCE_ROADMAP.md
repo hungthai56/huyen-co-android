@@ -1,7 +1,7 @@
 # Huyền Cơ — đợt tinh gọn ngoại tuyến, sau Ngũ sắc 5
 
-## Quy định triển khai hiện tại
-- Không build APK, không tăng version, không phát hành trong đợt này. Android CI chỉ chạy khi chủ dự án chủ động yêu cầu (workflow_dispatch). Giữ nguyên khóa ký, package ID và cơ chế cập nhật bản phát hành để dùng ở đợt phát hành sau.
+## Quy định triển khai (đợt tinh gọn)
+- Không build APK, không tăng version, không phát hành trong đợt tinh gọn; bản thử 1.0.2 được yêu cầu riêng. Android CI chỉ chạy khi chủ dự án chủ động yêu cầu (workflow_dispatch). Giữ nguyên khóa ký, package ID và cơ chế cập nhật bản phát hành để dùng ở đợt phát hành sau.
 - Chỉ hiển thị chức năng có dữ liệu xử lý/luận giải trực tiếp trong ứng dụng. Không chuyển người dùng sang bản scan, trình đọc PDF hay trang web để xem kết quả. Chức năng chưa có chuyển sang Nội dung & tiến độ → Chưa có / 10 tài liệu.
 - Không tự suy diễn từ kiến thức phổ thông để lấp các mục chưa số hóa. Khi đọc tiếp một cuốn, lưu điều kiện, phép tính, tượng, lời giải, lời đoán, lời dặn, ngoại lệ và nguồn trang in; ghi rõ dị bản. Không rút cụt ý. Không khẳng định hiệu quả giải hạn thực tế. Không công khai bản scan/toàn văn khi chưa xác minh quyền phân phối.
 
@@ -20,7 +20,7 @@
 | Sách Coi Số | Phép đo tay; đầy đủ lời cân lượng và ngoại lệ nhập liệu/giao tiết. |
 | Sách Coi Tướng | Bộ vị, ngũ nhạc, tam đình, 12 cung, từng hình tướng, nốt ruồi, 72 mục vân bàn tay/vân lưng tay. |
 | Sách Đoán Mộng | Lời luận từng tình huống thuộc 27 nhóm, điều kiện, lời dặn và khảo nghĩa mộng. Nhật ký đã có. |
-| Sách Coi Bói | 20 quẻ 106–125, kiểm lại 105 lời luận và các phép hợp/xung/hại/hình, phương pháp gieo, lời dặn cuối sách. |
+| Sách Coi Bói | Đã nhập 125/125; kiểm lại lời luận và các phép hợp/xung/hại/hình, phương pháp gieo, lời dặn cuối sách. |
 | Đại Diệc Toàn Bộ | Mở rộng lời luận cân lượng, tuổi, nam/nữ, mùa sanh, sao/hạn, điều kiện, nghi thức, Trực và đếm đòn tay. |
 | Tam Ngươn Đại Lược | Bảng chọn ngày còn thiếu, bất tương, hung niên, tháng nhuận và điều kỵ riêng. |
 | Tam Ngươn Tiểu Lược | Các bài chưa nhập, lời luận sao/hạn, điều kiện xuất hành và dựng nhà, nghi thức và dị bản. |
@@ -29,7 +29,7 @@
 | Tam Ngươn Đồ Hình | Kiểm lại đồ hình, bảng cung, phương vị, điều kiện, nạp âm và phép phối hợp. |
 
 ## Ưu tiên
-1. Hoàn thiện quẻ 106–125, rà soát dữ liệu quẻ cũ theo bản in.
+1. Đã nhập quẻ 106–125; tiếp tục rà soát dữ liệu quẻ cũ theo bản in.
 2. Giải mộng và nhân tướng: chỉ mở chức năng khi có dữ liệu lời luận tương ứng, không dùng lại nút PDF.
 3. Hoàn thiện chọn ngày và phép xây dựng theo từng bảng, rồi các phần Dịch/Đại Độn và mục khác xác minh được. Không áp đặt kiến thức ngoài 10 tài liệu cho Tử vi, Bát tự hoặc Lỗ Ban nếu nguồn không hỗ trợ.
 
