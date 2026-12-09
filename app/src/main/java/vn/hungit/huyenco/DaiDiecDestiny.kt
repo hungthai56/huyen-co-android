@@ -45,7 +45,7 @@ object DaiDiecDestiny {
         Limit("Tán Tận","Sách nhắc tai bay, văn thơ khẩu thiệt, tán tài và ốm đau."),
         Limit("Thiên La","Sách luận lao đao; dù khỏi tật bệnh vẫn phải đề phòng họa trao."),
         Limit("Địa Võng","Sách luận hạn không xong, ví như cá mắc lưới giữa dòng."),
-        Limit("Diêm Vương","Sách nhắc thưa kiện, văn thơ; khuyên phòng ngừa và giữ động rày.")
+        Limit("Diêm Vương","Sách nhắc thưa kiện, văn thơ; khuyên phòng ngừa.")
     )
     data class AgeReading(val index:Int,val palace:String,val element:String,val truc:String,val summary:String,val pages:String)
     // Bài 11: only six sections already read in full, no placeholder predictions.
