@@ -44,6 +44,19 @@ class MainActivity:ComponentActivity(){
 }
 @Composable private fun HuyenCo(){
     var page by rememberSaveable{mutableStateOf("home")}
+    var offeredRelease by remember { mutableStateOf<Release?>(null) }
+    var showUpdate by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        try { offeredRelease=Updater.check(); showUpdate=offeredRelease!=null }
+        catch(e:Exception) { /* offline startup remains available */ }
+    }
+    if(showUpdate) {
+        AlertDialog(onDismissRequest={showUpdate=false},
+            title={Text("Đã có phiên bản mới")},
+            text={Text("Huyền Cơ "+offeredRelease?.tag)},
+            confirmButton={TextButton(onClick={showUpdate=false;page="settings"}){Text("Cập nhật")}},
+            dismissButton={TextButton(onClick={showUpdate=false}){Text("Để sau")}})
+    }
     BackHandler(page!="home"){page="home"}
     Scaffold(containerColor=Ink,bottomBar={
         NavigationBar(containerColor=Jade){
@@ -59,7 +72,7 @@ class MainActivity:ComponentActivity(){
                 "weight"->WeightScreen()
                 "cast"->CastScreen()
                 "library"->LibraryScreen()
-                "settings"->SettingsScreen()
+                "settings"->SettingsScreen(offeredRelease)
             }
         }
     }
@@ -183,18 +196,18 @@ class MainActivity:ComponentActivity(){
     ).forEach{(title,description)->Panel{Text(title,color=Gold,fontSize=19.sp);Text(description);Text("Huyền Mặc Đạo Nhân · Tín Đức Thư Xã",color=Muted,fontSize=12.sp)}}
     Text("Giữ nguyên lời cổ thư khi số hóa; chú giải (nếu có) được ghi riêng. Các lời đoán phản ánh quan niệm cổ truyền, không phải kết luận khoa học.",color=Muted,fontSize=13.sp)
 }
-@Composable private fun SettingsScreen(){
+@Composable private fun SettingsScreen(initialRelease:Release?){
     Header("Cài đặt","Huyền Cơ v"+BuildConfig.VERSION_NAME)
     val context=LocalContext.current
     val scope=rememberCoroutineScope()
     var busy by remember{mutableStateOf(false)}
     var message by remember{mutableStateOf("")}
-    var release by remember{mutableStateOf<Release?>(null)}
+    var release by remember(initialRelease){mutableStateOf(initialRelease)}
     Panel{
         Text("Cập nhật ứng dụng",color=Gold,fontSize=20.sp)
         Text("Kiểm tra phiên bản chính thức từ GitHub.",color=Muted)
         Button(enabled=!busy,onClick={
-            busy=true;message="";scope.launch{
+            busy=true;message="";release=null;scope.launch{
                 try{release=Updater.check();message=if(release==null)"Không có bản phát hành mới." else "Đã tìm thấy "+release!!.tag}
                 catch(e:Exception){message=e.message?:"Không thể kiểm tra"}
                 finally{busy=false}
