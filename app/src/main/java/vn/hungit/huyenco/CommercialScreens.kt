@@ -89,7 +89,7 @@ import java.util.Locale
     }
     Surface(onClick={go("explore")},shape=RoundedCornerShape(16.dp),color=Jade,border=androidx.compose.foundation.BorderStroke(1.dp,UiPalette.outline)){
         Row(Modifier.fillMaxWidth().padding(14.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(12.dp)){
-            AppIcon("search");Text("Tìm ngày cưới, tử vi, thước Lỗ Ban…",color=Muted,style=MaterialTheme.typography.bodyMedium)
+            AppIcon("search");Text("Tìm ngày cưới, cân xương, ngũ sắc…",color=Muted,style=MaterialTheme.typography.bodyMedium)
         }
     }
     Surface(onClick={go("calendar")},shape=RoundedCornerShape(24.dp),color=Color(0xFF17352B)){
