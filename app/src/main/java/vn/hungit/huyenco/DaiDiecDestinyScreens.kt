@@ -1,0 +1,128 @@
+package vn.hungit.huyenco
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import java.time.LocalDate
+
+@Composable private fun DaiDiecChoice(label:String,items:List<String>,selected:Int,select:(Int)->Unit){
+    var expanded by remember{mutableStateOf(false)}
+    Text(label,color=Muted,fontSize=13.sp)
+    Box{
+        OutlinedButton(onClick={expanded=true},modifier=Modifier.fillMaxWidth()){
+            Text(items.getOrNull(selected)?:"Chọn "+label)
+        }
+        DropdownMenu(expanded,{expanded=false},modifier=Modifier.heightIn(max=340.dp)){
+            items.forEachIndexed{i,title->
+                DropdownMenuItem(text={Text(title)},onClick={select(i);expanded=false})
+            }
+        }
+    }
+}
+@Composable internal fun DaiDiecDestinyScreen(){
+    Header("Luận mạng cổ thư","Đại Diệc Toàn Bộ · Bài 8–11")
+    var tab by rememberSaveable{mutableIntStateOf(0)}
+    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp)){
+        listOf("Vận mạng","Mùa sanh","Sao & hạn").forEachIndexed{i,label->
+            FilterChip(selected=tab==i,onClick={tab=i},label={Text(label,fontSize=12.sp)})
+        }
+    }
+    when(tab){
+        0->DaiDiecAgePanel()
+        1->DaiDiecSeasonPanel()
+        2->DaiDiecStarPanel()
+    }
+    Text("Tra cứu quan niệm cổ truyền, không phải dự báo được kiểm chứng. Nội dung sức khỏe trong sách không phải chẩn đoán y khoa.",color=Muted,fontSize=12.sp)
+}
+@Composable private fun DaiDiecAgePanel(){
+    var yearIndex by rememberSaveable{mutableIntStateOf(-1)}
+    Panel{
+        ProfilePicker{p->yearIndex=VietCalendar.yearIndex(VietCalendar.fromSolar(LocalDate.ofEpochDay(p.day)).year)}
+        DaiDiecChoice("Tuổi Can Chi",ClassicEngine.years,yearIndex){yearIndex=it}
+    }
+    val reading=DaiDiecDestiny.age(yearIndex)
+    if(reading!=null)Panel{
+        Text(ClassicEngine.years[reading.index],color=Gold,fontSize=27.sp)
+        Text("Cung "+reading.palace+" · Mạng "+reading.element+" · Trực "+reading.truc)
+        HorizontalDivider()
+        Text("Đoán vận mạng",color=Gold,fontSize=20.sp)
+        Text(reading.summary,style=MaterialTheme.typography.bodyLarge)
+        Text("Đại Diệc Toàn Bộ · Bài 11 · tr. in "+reading.pages+" · Lược giải",color=Muted,fontSize=12.sp)
+    }else if(yearIndex>=0)Panel{
+        Text("Chưa nhập lời luận tuổi này",color=Gold,fontSize=18.sp)
+        Text("Bài 11 đang được số hóa từng mục. Không dùng lời đoán của tuổi khác để thay thế.",color=Muted)
+    }
+    DetailDisclosure("Phạm vi dữ liệu"){
+        Text("Đã nhập sáu mục đầu: Giáp Tý, Ất Sửu, Bính Dần, Đinh Mẹo, Mậu Thìn, Kỷ Tỵ (tr. in 26–29, PDF 27–30). Lời luận theo tuổi Can Chi, không phải lá số Tử Vi Đẩu Số. Các mục khác chưa có lời luận trực tiếp.")
+    }
+}
+@Composable private fun DaiDiecSeasonPanel(){
+    var month by rememberSaveable{mutableIntStateOf(-1)}
+    var element by rememberSaveable{mutableIntStateOf(-1)}
+    var leap by rememberSaveable{mutableStateOf(false)}
+    Panel{
+        DaiDiecChoice("Tháng sanh âm lịch",List(12){"Tháng "+(it+1)},month){month=it}
+        Row{Checkbox(checked=leap,onCheckedChange={leap=it});Text("Tháng nhuận",modifier=Modifier.padding(top=12.dp))}
+        DaiDiecChoice("Mạng ngũ hành theo sách",DaiDiecDestiny.elements,element){element=it}
+    }
+    if(month>=0&&element>=0){
+        if(leap)Panel{Text("Chưa có quy ước tháng nhuận trong bài 10.",color=Muted)}
+        else{
+            val r=DaiDiecDestiny.season(month+1,DaiDiecDestiny.elements[element])
+            Panel{
+                Text("Mùa "+r.season+" · Tháng thuộc "+r.monthElement,color=Gold)
+                Text(r.status+" · "+r.explanation,color=if(r.explanation=="Tốt")UiPalette.good else UiPalette.bad,fontSize=26.sp)
+                Text("Mạng "+DaiDiecDestiny.elements[element]+" gặp mùa "+r.season+" theo bảng Bốn mùa sanh.")
+                Text("Đại Diệc Toàn Bộ · Bài 10 · tr. in 25–26 (PDF 26–27)",color=Muted,fontSize=12.sp)
+                HorizontalDivider()
+                DaiDiecDestiny.elements.forEach{e->
+                    val other=DaiDiecDestiny.season(month+1,e)
+                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
+                        Text(e);Text(other.status+" · "+other.explanation,color=if(other.explanation=="Tốt")UiPalette.good else UiPalette.bad)
+                    }
+                }
+            }
+        }
+    }
+    Text("Bảng mùa và lời riêng của từng tuổi ở bài 11 là hai phép đối chiếu riêng. Không tự trộn thành kết luận tổng hợp.",color=Muted,fontSize=12.sp)
+}
+@Composable private fun DaiDiecStarPanel(){
+    var star by rememberSaveable{mutableIntStateOf(-1)}
+    var limit by rememberSaveable{mutableIntStateOf(-1)}
+    Panel{
+        Text("Tra sao hạn đã biết",color=Gold,fontSize=20.sp)
+        Text("Chọn tên sao và hạn. Chưa có bảng an sao/hạn theo năm tuổi được kiểm chứng từ bộ sách.",color=Muted,fontSize=13.sp)
+        DaiDiecChoice("Sao",DaiDiecDestiny.stars.map{it.name},star){star=it}
+        DaiDiecChoice("Hạn",DaiDiecDestiny.limits.map{it.name},limit){limit=it}
+    }
+    DaiDiecDestiny.stars.getOrNull(star)?.let{s->
+        Panel{
+            Text(s.name,color=Gold,fontSize=26.sp)
+            Text(s.summary)
+            HorizontalDivider()
+            Text("Nghi thức ghi trong cổ thư",color=Gold,fontSize=18.sp)
+            Text("Ngày "+s.ritualDay+" âm lịch mỗi tháng · "+s.lamps+" ngọn đèn · hướng "+s.direction+" · bài vị giấy "+s.paper.lowercase()+".")
+            Text("Sách ghi cúng hạn dùng 2 ngọn đèn. Đây là ghi chép phong tục, không bảo đảm giải hạn.")
+            Text("Đại Diệc Toàn Bộ · Bài 8 · tr. in "+s.pages,color=Muted,fontSize=12.sp)
+        }
+    }
+    DaiDiecDestiny.limits.getOrNull(limit)?.let{h->
+        Panel{
+            Text(h.name,color=Gold,fontSize=26.sp)
+            Text(h.summary)
+            Text("Đại Diệc Toàn Bộ · Bài 9 · tr. in 25 (PDF 26)",color=Muted,fontSize=12.sp)
+        }
+    }
+}
+@Composable internal fun UnverifiedChartScreen(goClassical:()->Unit){
+    Header("Tử vi & Bát tự","Chưa xác minh đủ nguồn")
+    Panel{
+        Text("Chưa cung cấp kết quả lá số",color=Gold,fontSize=20.sp)
+        Text("Phép an sao của phiên bản cũ chưa được xác minh đầy đủ trong mười sách đã cung cấp. Tạm ngừng hiển thị kết quả để không gán nhầm nguồn.")
+        Button(onClick=goClassical,modifier=Modifier.fillMaxWidth()){Text("Tra luận mạng theo Đại Diệc Toàn Bộ")}
+    }
+}
