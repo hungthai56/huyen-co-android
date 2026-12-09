@@ -12,11 +12,11 @@ class SourceReadingsTest {
         assertTrue(WeightReadings.find(39)!!.contains("chiêm bao"))
     }
     @Test fun oracleVerifiedCoverage(){
-        assertEquals(33,OracleReadings.count)
+        assertEquals(50,OracleReadings.count)
         assertEquals("183–184",OracleReadings.find(1)!!.pages)
         assertTrue(OracleReadings.find(3)!!.explanation.contains("từ trên xuống"))
-        val grades=listOf("Thượng thượng","Thượng thượng","Thượng trung","Trung hạ","Trung bình","Thượng thượng","Thượng thượng","Thượng trung","Thượng thượng","Trung hạ","Thượng thượng","Hạ hạ","Thượng trung","Trung bình","Trung bình","Hạ hạ","Trung hạ","Hạ hạ","Trung bình","Thượng trung","Hạ hạ","Trung hạ","Thượng trung","Trung bình","Trung bình","Thượng thượng","Thượng trung","Trung bình","Thượng thượng","Hạ hạ","Thượng thượng","Thượng trung","Trung bình")
-        for(i in 1..33){
+        val grades=listOf("Thượng thượng","Thượng thượng","Thượng trung","Trung hạ","Trung bình","Thượng thượng","Thượng thượng","Thượng trung","Thượng thượng","Trung hạ","Thượng thượng","Hạ hạ","Thượng trung","Trung bình","Trung bình","Hạ hạ","Trung hạ","Hạ hạ","Trung bình","Thượng trung","Hạ hạ","Trung hạ","Thượng trung","Trung bình","Trung bình","Thượng thượng","Thượng trung","Trung bình","Thượng thượng","Hạ hạ","Thượng thượng","Thượng trung","Trung bình","Hạ hạ","Trung bình","Hạ hạ","Thượng thượng","Thượng trung","Trung hạ","Trung bình","Thượng thượng","Thượng trung","Trung hạ","Thượng thượng","Thượng thượng","Hạ hạ","Hạ hạ","Thượng trung","Trung hạ","Hạ hạ")
+        for(i in 1..50){
             val reading=OracleReadings.find(i)!!
             val entry=OracleCatalog.byNumber(i)!!
             assertEquals(grades[i-1],reading.grade)
@@ -44,7 +44,18 @@ class SourceReadingsTest {
         assertEquals(listOf(1,0,1),OracleCatalog.byNumber(31)!!.colors)
         assertTrue(OracleReadings.find(31)!!.conditions!!.contains("Đông Nam"))
         assertTrue(OracleReadings.find(32)!!.conditions!!.contains("không có phương hướng",ignoreCase=true))
-        assertNull(OracleReadings.find(34))
+        assertTrue(OracleReadings.find(34)!!.explanation.contains("Tô Tần"))
+        assertTrue(OracleReadings.find(38)!!.conditions!!.contains("phương Đông"))
+        assertTrue(OracleReadings.find(38)!!.explanation.contains("Kiến Dần"))
+        assertNull(OracleReadings.find(40)!!.conditions)
+        assertTrue(OracleReadings.find(42)!!.advice!!.contains("danh dự"))
+        assertTrue(OracleReadings.find(43)!!.explanation.contains("Tái Ông"))
+        assertTrue(OracleReadings.find(46)!!.advice!!.contains("điều thiện"))
+        assertTrue(OracleReadings.find(48)!!.conditions!!.contains("Chạp"))
+        assertTrue(OracleReadings.find(50)!!.advice!!.contains("chuyển họa thành phước"))
+        assertEquals(listOf(1,0,3),OracleCatalog.byNumber(34)!!.colors)
+        assertEquals(listOf(1,4,4),OracleCatalog.byNumber(50)!!.colors)
+        assertNull(OracleReadings.find(51))
         assertNull(OracleReadings.find(125))
         assertNull(OracleReadings.find(0))
     }
