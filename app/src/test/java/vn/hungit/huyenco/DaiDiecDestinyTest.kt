@@ -34,10 +34,14 @@ class DaiDiecDestinyTest {
         assertEquals(27,duong.ritualDay)
     }
     @Test fun onlyReadSections(){
-        assertEquals((0..5).toList(),DaiDiecDestiny.ages.map{it.index})
+        assertEquals((0..14).toList(),DaiDiecDestiny.ages.map{it.index})
         assertEquals("Bế",DaiDiecDestiny.age(0)!!.truc)
         assertEquals("Chấn",DaiDiecDestiny.age(0)!!.palace)
         assertEquals("28–29",DaiDiecDestiny.age(4)!!.pages)
-        for(i in 6..59)assertNull(DaiDiecDestiny.age(i))
+        assertEquals("Ly",DaiDiecDestiny.age(6)!!.palace)
+        assertEquals("Nguy",DaiDiecDestiny.age(8)!!.truc)
+        assertEquals("Cấn",DaiDiecDestiny.age(12)!!.palace)
+        assertEquals("34",DaiDiecDestiny.age(14)!!.pages)
+        for(i in 15..59)assertNull(DaiDiecDestiny.age(i))
     }
 }
