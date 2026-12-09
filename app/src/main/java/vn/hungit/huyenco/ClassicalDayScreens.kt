@@ -13,7 +13,7 @@ import java.time.format.DateTimeFormatter
 
 @Composable internal fun ClassicalDayScreen(initialDay:Long?,initialEvent:String?){
     Header("Chọn ngày theo cổ thư","Tam Ngươn Đại Lược & Tiểu Lược")
-    var event by rememberSaveable{mutableStateOf(initialEvent?:"GENERAL")}
+    var event by rememberSaveable{mutableStateOf(initialEvent?.takeIf{it in listOf("WEDDING","GROUND","TRAVEL")}?:"WEDDING")}
     var selected by rememberSaveable(initialDay){mutableStateOf(initialDay?:todayVN().toEpochDay())}
     var bride by rememberSaveable{mutableIntStateOf(-1)}
     var monthMode by rememberSaveable{mutableStateOf(initialDay==null)}
@@ -31,7 +31,7 @@ import java.time.format.DateTimeFormatter
                 Text(AuspiciousEngine.Event.entries.firstOrNull{it.name==event}?.title?:"Xem ngày")
             }
             DropdownMenu(showEvent,{showEvent=false}){
-                AuspiciousEngine.Event.entries.forEach{e->DropdownMenuItem(text={Text(e.title)},onClick={event=e.name;showEvent=false})}
+                AuspiciousEngine.Event.entries.filter{it.name in listOf("WEDDING","GROUND","TRAVEL")}.forEach{e->DropdownMenuItem(text={Text(e.title)},onClick={event=e.name;showEvent=false})}
             }
         }
         if(supported){
