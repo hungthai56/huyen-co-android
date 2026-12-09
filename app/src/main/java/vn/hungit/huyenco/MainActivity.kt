@@ -55,30 +55,24 @@ class MainActivity:ComponentActivity(){
     val profile=remember(profileId,profileLaunch){runCatching{PersonalStore(context).profiles().firstOrNull{it.id==profileId}}.getOrNull()}
     var auspiciousDay by rememberSaveable{mutableStateOf<Long?>(null)}
     var auspiciousBack by rememberSaveable{mutableStateOf("home")}
-    var bookName by rememberSaveable{mutableStateOf(SourceBook.SO.name)}
-    var sourcePage by rememberSaveable{mutableIntStateOf(1)}
-    var sourceBack by rememberSaveable{mutableStateOf("library")}
     val stateHolder=androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     var featureBack by rememberSaveable{mutableStateOf("home")}
     val roots=listOf("home","calendar","explore","library","personal")
+    LaunchedEffect(page){if(page !in roots&&FeatureCatalog.find(page)==null)page="library"}
     val base=page.substringBefore(":")
     val sub=page.substringAfter(":","").takeIf{it.isNotEmpty()}
     fun go(route:String){
         if(page in roots)featureBack=page
         if(route.substringBefore(":")=="auspicious"){auspiciousDay=null;auspiciousBack=featureBack}
-        if(route.substringBefore(":") in listOf("weight","destiny")){profileId=null;profileLaunch++}
-        page=route
+        if(route.substringBefore(":")=="weight"){profileId=null;profileLaunch++}
+        page=if(route in roots||FeatureCatalog.find(route)!=null)route else "library"
     }
     fun back(){
         page=when(base){
-            "source"->sourceBack
             "index"->if(featureBack=="explore")"explore" else "library"
             "auspicious"->auspiciousBack
             else->if(page in roots)"home" else featureBack
         }
-    }
-    fun openSource(book:SourceBook,p:Int,back:String){
-        bookName=book.name;sourcePage=p;sourceBack=back;page="source"
     }
     var offeredRelease by remember { mutableStateOf<Release?>(null) }
     var showUpdate by remember { mutableStateOf(false) }
@@ -96,8 +90,8 @@ class MainActivity:ComponentActivity(){
     BackHandler(page!="home"){back()}
     Scaffold(containerColor=Ink,bottomBar={
         NavigationBar(containerColor=Jade,tonalElevation=0.dp){
-            listOf(Triple("home","home","Trang chủ"),Triple("calendar","calendar","Lịch"),Triple("explore","grid","Khám phá"),Triple("library","book","Cổ thư"),Triple("personal","person","Cá nhân")).forEach{(id,symbol,label)->
-                val active=if(page in roots)page==id else if(base=="source"&&sourceBack in roots)sourceBack==id else featureBack==id
+            listOf(Triple("home","home","Trang chủ"),Triple("calendar","calendar","Lịch"),Triple("explore","grid","Khám phá"),Triple("library","book","Nội dung"),Triple("personal","person","Cá nhân")).forEach{(id,symbol,label)->
+                val active=if(page in roots)page==id else featureBack==id
                 val iconColor by androidx.compose.animation.animateColorAsState(if(active)Gold else Muted,label="navigationTint")
                 NavigationBarItem(selected=active,onClick={page=id;featureBack=id},
                     icon={AppIcon(symbol,color=iconColor)},label={Text(label,fontSize=10.sp)},
@@ -113,22 +107,20 @@ class MainActivity:ComponentActivity(){
                 }
                 when(base){
                     "home"->CommercialHome(::go)
-                    "explore"->ExploreScreen(::go){b,p->openSource(b,p,"explore")}
-                    "weight"->key(profileLaunch){WeightScreen(profile){openSource(SourceBook.SO,it,page)}}
-                    "calendar"->CalendarScreen{d->auspiciousDay=d.toEpochDay();auspiciousBack="calendar";page="auspicious:GENERAL"}
+                    "explore"->ExploreScreen(::go)
+                    "weight"->key(profileLaunch){WeightScreen(profile)}
+                    "calendar"->CalendarScreen{d->auspiciousDay=d.toEpochDay();auspiciousBack="calendar";page="auspicious:WEDDING"}
                     "auspicious"->key(auspiciousDay){ClassicalDayScreen(auspiciousDay,sub)}
                     "elements"->ElementsScreen()
-                    "destiny"->UnverifiedChartScreen{go("classicaldestiny")}
                     "classicaldestiny"->DaiDiecDestinyScreen()
-                    "fengshui"->FengShuiScreen(sub){openSource(SourceBook.BOI,it,page)}
-                    "physiognomy"->PhysiognomyScreen(sub){openSource(SourceBook.TUONG,it,page)}
-                    "index"->WeightIndexScreen{openSource(SourceBook.SO,it,page)}
-                    "source"->key(bookName,sourcePage){SourceReader(SourceBook.valueOf(bookName),sourcePage)}
-                    "cast"->OracleScreen{openSource(SourceBook.BOI,it,page)}
-                    "dream"->DreamScreen{openSource(SourceBook.MONG,it,page)}
-                    "library"->LibraryScreen({b->openSource(b,1,"library")},{go("index")},{go("physiognomy:FACE")},{go("dream")},{go("cast")})
-                    "personal"->PersonalScreen({b,p->openSource(b,p,"personal")},{p->profileId=p.id;profileLaunch++;featureBack="personal";page="destiny:0"},{p->profileId=p.id;profileLaunch++;featureBack="personal";page="weight"},{d->auspiciousDay=d;auspiciousBack="personal";page="auspicious:GENERAL"})
+                    "fengshui"->FengShuiScreen(sub)
+                    "index"->WeightIndexScreen()
+                    "cast"->OracleScreen()
+                    "dream"->DreamScreen()
+                    "library"->CoverageScreen(::go)
+                    "personal"->PersonalScreen({p->profileId=p.id;profileLaunch++;featureBack="personal";page="weight"},{d->auspiciousDay=d;auspiciousBack="personal";page="auspicious:WEDDING"})
                     "settings"->SettingsScreen(offeredRelease)
+                    else->UnavailableFeature("Nội dung đang phát triển")
                 }
             }
         }
@@ -153,7 +145,7 @@ class MainActivity:ComponentActivity(){
         }
     }
 }
-@Composable private fun WeightScreen(initial:BirthProfile?,openSource:(Int)->Unit){
+@Composable private fun WeightScreen(initial:BirthProfile?){
     Header("Cân xương luận số","Đối chiếu Sách Coi Số và Đại Diệc Toàn Bộ")
     var year by rememberSaveable{mutableIntStateOf(0)}
     var month by rememberSaveable{mutableIntStateOf(0)}
@@ -220,7 +212,6 @@ class MainActivity:ComponentActivity(){
             val entry=WeightSource.find(w.total)
             if(entry!=null){
                 Text("Lời tổng đoán · trang in ${entry.printedPage}",color=Gold)
-                OutlinedButton(onClick={openSource(entry.pdfPage)},modifier=Modifier.fillMaxWidth()){Text("Xem nguyên văn cổ thư")}
             }else Text("Tổng này không có mục tương ứng trong ấn bản.",color=Muted)
         }
         val other=DaiDiecWeight.weight(selectedYear,selectedMonth,selectedDay,selectedHour,selectedLeap)
@@ -251,24 +242,6 @@ class MainActivity:ComponentActivity(){
             Text("Hai ấn bản có bảng trọng lượng và lời tổng đoán riêng. Không lấy tổng trung bình, không trộn lời giải. Cùng số chỉ vẫn có thể có lời đoán khác nhau. Đây là các lời luận cổ truyền, không phải dự báo được kiểm chứng.",color=Muted)
         }
     }
-}
-@Composable private fun LibraryScreen(open:(SourceBook)->Unit,openIndex:()->Unit,openAtlas:()->Unit,openDream:()->Unit,openOracle:()->Unit){
-    Header("Thư viện cổ thư","Tướng Mạng Mộng Bốc – Yếu Pháp Lập Thành")
-    listOf(
-        "01  ·  Sách Coi Số" to "56 trang PDF. Can chi, tiết khí, cân xương, phép đo tay.",
-        "02  ·  Sách Coi Tướng" to "76 trang PDF. Bộ vị, tam đình, ngũ nhạc, 12 cung, nốt ruồi và vân tay.",
-        "03  ·  Sách Đoán Mộng" to "58 trang PDF. 27 nhóm mộng; lời dặn và khảo về nghĩa mộng.",
-        "04  ·  Sách Coi Bói" to "98 trang PDF. Phép cầu tài chiêm vận và 125 quẻ ngũ sắc."
-    ).forEachIndexed{i,(title,description)->Panel{
-        Text(title,color=Gold,fontSize=19.sp);Text(description)
-        Text("Huyền Mặc Đạo Nhân · Tín Đức Thư Xã",color=Muted,fontSize=12.sp)
-        OutlinedButton(onClick={open(SourceBook.entries[i])},modifier=Modifier.fillMaxWidth()){Text("Đọc bản gốc")}
-        if(i==0)TextButton(onClick=openIndex){Text("50 mục lời tổng đoán ›")}
-        if(i==1)TextButton(onClick=openAtlas){Text("Bản đồ & tra cứu nhân tướng ›")}
-        if(i==2)TextButton(onClick=openDream){Text("27 nhóm giải mộng ›")}
-        if(i==3)TextButton(onClick=openOracle){Text("125 quẻ ngũ sắc ›")}
-    }}
-    Text("Giữ nguyên lời cổ thư khi số hóa; chú giải (nếu có) được ghi riêng. Các lời đoán phản ánh quan niệm cổ truyền, không phải kết luận khoa học.",color=Muted,fontSize=13.sp)
 }
 @Composable private fun SettingsScreen(initialRelease:Release?){
     Header("Cài đặt","Huyền Cơ v"+BuildConfig.VERSION_NAME)
@@ -305,5 +278,26 @@ class MainActivity:ComponentActivity(){
             },modifier=Modifier.fillMaxWidth()){Text("Tải và cài "+r.tag)}
         }
     }
-    Panel{Text("Thông tin");Text("Ứng dụng tra cứu ngoại tuyến. Kết nối mạng chỉ cần cho chức năng kiểm tra và tải bản cập nhật.",color=Muted)}
+    LegacyStoragePanel()
+    Panel{Text("Thông tin");Text("Nội dung tra cứu nằm trong ứng dụng. Kết nối mạng chỉ dùng để kiểm tra và tải bản cập nhật.",color=Muted)}
+}
+
+@Composable private fun LegacyStoragePanel(){
+    val context=LocalContext.current
+    val dir=java.io.File(context.filesDir,"sources")
+    var revision by remember{mutableIntStateOf(0)}
+    val old=remember(revision){dir.listFiles()?.filter{it.isFile&&it.extension.equals("pdf",ignoreCase=true)}.orEmpty()}
+    if(old.isNotEmpty()){
+        var confirm by remember{mutableStateOf(false)}
+        var error by remember{mutableStateOf("")}
+        Panel{
+            Text("Dọn bản sao tài liệu cũ",color=Gold)
+            Text("Có ${old.size} bản sao trong bộ nhớ riêng của ứng dụng. Có thể xóa để giải phóng dung lượng; không ảnh hưởng hồ sơ, nhật ký hoặc tài liệu gốc bên ngoài.",color=Muted)
+            OutlinedButton(onClick={confirm=true},modifier=Modifier.fillMaxWidth()){Text("Dọn bản sao cũ")}
+            if(error.isNotBlank())Text(error,color=Muted)
+        }
+        if(confirm)AlertDialog(onDismissRequest={confirm=false},title={Text("Xóa bản sao cũ?")},text={Text("Chỉ xóa các bản sao đã nhập trong Huyền Cơ. Hãy chắc chắn bạn còn bản gốc nếu cần.")},confirmButton={TextButton(onClick={
+            val failed=old.count{!it.delete()};error=if(failed>0)"Không xóa được ${failed} tệp." else "";revision++;confirm=false
+        }){Text("Xóa bản sao")}},dismissButton={TextButton(onClick={confirm=false}){Text("Hủy")}})
+    }
 }
