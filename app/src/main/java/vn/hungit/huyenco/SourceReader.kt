@@ -21,21 +21,50 @@ object WeightSource {
     val entries=groups.flatMapIndexed{i,range->range.map{Entry(it,i+9)}}
     fun find(total:Int)=entries.firstOrNull{it.total==total}
 }
+@Composable internal fun WeightReadingContent(total:Int,secondBook:Boolean){
+    val source=if(secondBook)"Đại Diệc Toàn Bộ · Bài 7" else "Sách Coi Số"
+    val summary=if(secondBook)DaiDiecWeight.reading(total)?.summary else WeightReadings.find(total)
+    val page=if(secondBook)DaiDiecWeight.reading(total)?.printedPage else WeightSource.find(total)?.printedPage
+    Text(source,color=Gold,fontSize=20.sp)
+    Text(ClassicEngine.display(total),fontSize=30.sp,color=Gold)
+    if(summary==null){
+        Text("Tổng này không có lời tổng đoán tương ứng trong sách. Không tự tạo lời luận.",color=Muted)
+        return
+    }
+    Text("Lời tổng đoán",color=Gold,fontSize=18.sp)
+    Text(summary,style=MaterialTheme.typography.bodyLarge)
+    val d=WeightDetails.find(total,secondBook)
+    if(d!=null){
+        HorizontalDivider()
+        listOf("Diễn biến & mốc thời vận" to d.trajectory,"Công danh, sinh kế & tài lộc" to d.livelihood,"Gia đạo & thân tộc" to d.family).forEach{(title,value)->
+            Text(title,color=Gold,fontSize=17.sp)
+            Text(value?:"Đoạn lời đoán không nêu riêng khía cạnh này.",color=if(value==null)Muted else Paper)
+        }
+        HorizontalDivider()
+        Text("Lời dặn · Dưỡng cát, tránh hung",color=Gold,fontSize=17.sp)
+        Text(d.counsel?:"Mục này không ghi lời khuyên hay phép hóa giải riêng. Không suy ra nghi lễ, vật phẩm hoặc cách giải hạn từ lượng chỉ.")
+    }
+    Text(source+" · "+(if(secondBook)"Số "+total+" chỉ" else "Mục "+(total-21))+" · trang in "+page,color=Muted,fontSize=12.sp)
+    Text("Diễn ý lời sách, không phải nguyên văn hay dự báo được kiểm chứng. Những nhận định về thân tộc, sức khỏe và phúc họa là quan niệm cổ truyền, không dùng thay cho quyết định thực tế.",color=Muted,fontSize=12.sp)
+}
+
 @Composable internal fun WeightIndexScreen(){
-    Header("Lời tổng đoán","Sách Coi Số · 50 mục đọc trực tiếp")
+    Header("Lời tổng đoán","100 mục từ hai sách, đọc trực tiếp")
     var filter by rememberSaveable{mutableStateOf("")}
     var selected by rememberSaveable{mutableIntStateOf(-1)}
+    var second by rememberSaveable{mutableStateOf(false)}
+    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+        FilterChip(!second,{second=false;selected=-1},{Text("Coi Số")})
+        FilterChip(second,{second=true;selected=-1},{Text("Đại Diệc")})
+    }
     OutlinedTextField(filter,{filter=it;selected=-1},label={Text("Tìm lượng, chỉ")},singleLine=true,modifier=Modifier.fillMaxWidth())
-    WeightSource.entries.filter{filter.isBlank()||it.label.contains(filter,ignoreCase=true)||it.total.toString()==filter}.forEach{entry->
+    WeightSource.entries.filter{filter.isBlank()||it.label.contains(filter,ignoreCase=true)||it.total.toString()==filter.trim()}.forEach{entry->
         Panel{
             Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
                 Text(entry.label,color=Gold)
                 TextButton(onClick={selected=if(selected==entry.total)-1 else entry.total}){Text(if(selected==entry.total)"Thu gọn" else "Xem lời luận")}
             }
-            if(selected==entry.total){
-                Text(WeightReadings.find(entry.total)?:"Chức năng chưa có lời luận đã xác minh.")
-                Text("Sách Coi Số · trang in "+entry.printedPage,color=Muted,fontSize=12.sp)
-            }
+            if(selected==entry.total)WeightReadingContent(entry.total,second)
         }
     }
 }
