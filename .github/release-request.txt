@@ -1,0 +1,2 @@
+v1.0.3
+Requested test update: weight meaning, auspicious/adverse readings and glossary; release permission retry.
