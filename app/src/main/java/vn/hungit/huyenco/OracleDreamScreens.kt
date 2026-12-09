@@ -117,9 +117,9 @@ private class ReflectionStore(context:Context){
 @Composable private fun OracleResult(e:OracleCatalog.Entry,openSource:(Int)->Unit){
     Text("QUẺ SỐ ${e.number}",color=Gold,fontSize=12.sp)
     Text(e.title,fontSize=25.sp,color=Gold,fontWeight=FontWeight.SemiBold)
-    e.grade?.let{Text("Quẻ "+it,color=Paper)}
-    Text("Sách Coi Bói · trang in ${e.printedPage}",fontSize=12.sp,color=Muted)
     val reading=OracleReadings.find(e.number)
+    (reading?.grade?:e.grade)?.let{Text("Quẻ "+it,color=Paper)}
+    Text("Sách Coi Bói · trang in "+(reading?.pages?:e.printedPage.toString()),fontSize=12.sp,color=Muted)
     if(reading!=null){
         Text("Tượng quẻ",color=Gold,fontSize=18.sp)
         Text(reading.image)
@@ -127,7 +127,15 @@ private class ReflectionStore(context:Context){
         Text(reading.explanation)
         Text("Lời đoán",color=Gold,fontSize=18.sp)
         Text(reading.prediction)
-        Text("Lược giải theo trang in "+reading.pages+" · quan niệm cổ truyền.",fontSize=12.sp,color=Muted)
+        reading.conditions?.let{conditions->
+            HorizontalDivider()
+            Text("Thời điểm và phương hướng",color=Gold,fontSize=18.sp)
+            Text(conditions)
+        }
+        HorizontalDivider()
+        Text("Dưỡng cát – Tránh hung",color=Gold,fontSize=18.sp)
+        Text(reading.advice?:"Sách không nêu lời khuyên hoặc nghi thức riêng cho quẻ này trong đoạn đã nhập.")
+        Text("Lời diễn giải đầy đủ ý theo trang in "+reading.pages+" · không phải nguyên văn thơ. Đây là quan niệm cổ truyền, không bảo đảm kết quả thực tế.",fontSize=12.sp,color=Muted)
     }else{
         Text("Đã xác định số quẻ theo mục lục cổ thư. Chưa số hóa lời giải của quẻ này thành văn bản.",color=Muted)
     }
@@ -145,10 +153,13 @@ private class ReflectionStore(context:Context){
     if(chunks.isEmpty())Text("Không tìm thấy quẻ.",color=Muted)
     else{
         val p=page.coerceIn(0,chunks.lastIndex)
-        Text("${entries.size} quẻ · Trang ${p+1}/${chunks.size}",color=Muted,fontSize=12.sp)
+        Text("${entries.size} quẻ · Trang ${p+1}/${chunks.size} · ${OracleReadings.count}/125 có luận giải trực tiếp",color=Muted,fontSize=12.sp)
         chunks[p].forEach{e->Panel{
             Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
-                Text("#${e.number}  ${e.title}",color=Gold,modifier=Modifier.weight(1f))
+                Column(Modifier.weight(1f)){
+                    Text("#${e.number}  ${e.title}",color=Gold)
+                    Text(if(OracleReadings.find(e.number)!=null)"Có luận giải" else "Chưa nhập lời luận",color=Muted,fontSize=12.sp)
+                }
                 TextButton(onClick={selected=if(selected==e.number)0 else e.number}){Text(if(selected==e.number)"Ẩn" else "Xem")}
             }
             if(selected==e.number)OracleResult(e,openSource)
@@ -198,6 +209,7 @@ private class ReflectionStore(context:Context){
     var deleteId by rememberSaveable{mutableStateOf<String?>(null)}
     var filter by rememberSaveable{mutableStateOf("")}
     val dream=key=="dream"
+    var expandedOracle by rememberSaveable{mutableStateOf<String?>(null)}
     if(loaded.isFailure){Text("Không đọc được dữ liệu cục bộ. Không ghi đè dữ liệu.",color=MaterialTheme.colorScheme.error);return}
     if(dream){
         Button(onClick={editing="";title="";body="";message=""},modifier=Modifier.fillMaxWidth()){Text("Ghi lại giấc mơ")}
@@ -229,9 +241,10 @@ private class ReflectionStore(context:Context){
         if(n.body.isNotBlank())Text(n.body)
         Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
             if(dream)TextButton(onClick={editing=n.id;title=n.title;body=n.body}){Text("Sửa")}
-            else OracleCatalog.byNumber(n.oracle)?.let{e->TextButton(onClick={openSource(e.pdfPage)}){Text("Đọc quẻ")}}
+            else OracleCatalog.byNumber(n.oracle)?.let{TextButton(onClick={expandedOracle=if(expandedOracle==n.id)null else n.id}){Text(if(expandedOracle==n.id)"Thu gọn" else "Đọc quẻ")}}
             TextButton(onClick={deleteId=n.id}){Text("Xóa",color=MaterialTheme.colorScheme.error)}
         }
+        if(!dream&&expandedOracle==n.id)OracleCatalog.byNumber(n.oracle)?.let{e->OracleResult(e,openSource)}
         if(dream){
             val suggestions=DreamCatalog.search(n.title+" "+n.body).take(3)
             if(suggestions.isNotEmpty()){
