@@ -82,10 +82,11 @@ class MainActivity:ComponentActivity(){
                 "calendar"->CalendarScreen{d->auspiciousDay=d.toEpochDay();auspiciousBack="calendar";page="auspicious"}
                 "auspicious"->key(auspiciousDay){AuspiciousScreen(auspiciousDay)}
                 "elements"->ElementsScreen()
+                "physiognomy"->PhysiognomyScreen{openSource(SourceBook.TUONG,it,"physiognomy")}
                 "index"->WeightIndexScreen{openSource(SourceBook.SO,it,"index")}
                 "source"->key(bookName,sourcePage){SourceReader(SourceBook.valueOf(bookName),sourcePage)}
                 "cast"->CastScreen()
-                "library"->LibraryScreen({b->openSource(b,1,"library")},{page="index"})
+                "library"->LibraryScreen({b->openSource(b,1,"library")},{page="index"},{page="physiognomy"})
                 "settings"->SettingsScreen(offeredRelease)
             }
         } }
@@ -123,6 +124,12 @@ class MainActivity:ComponentActivity(){
         Text("Cân xương luận số",fontSize=21.sp)
         Text("Tính theo năm, tháng, ngày và giờ sinh âm lịch.",color=Muted)
         Button(onClick={go("weight")},modifier=Modifier.fillMaxWidth()){Text("Xem cân xương")}
+    }
+    Panel{
+        Text("相 法",color=Gold,fontSize=27.sp)
+        Text("Nhân tướng học",fontSize=21.sp)
+        Text("Bản đồ bộ vị, 12 cung, nốt ruồi và vân bàn tay.",color=Muted)
+        Button(onClick={go("physiognomy")},modifier=Modifier.fillMaxWidth()){Text("Khám phá nhân tướng")}
     }
     Panel{
         Text("五 色",color=Gold,fontSize=27.sp)
@@ -251,7 +258,7 @@ class MainActivity:ComponentActivity(){
         Text("Mỗi lượt chọn một màu ngẫu nhiên. Ba lượt tạo 125 tổ hợp có thứ tự.",fontSize=12.sp,color=Muted)
     }
 }
-@Composable private fun LibraryScreen(open:(SourceBook)->Unit,openIndex:()->Unit){
+@Composable private fun LibraryScreen(open:(SourceBook)->Unit,openIndex:()->Unit,openAtlas:()->Unit){
     Header("Thư viện cổ thư","Tướng Mạng Mộng Bốc – Yếu Pháp Lập Thành")
     listOf(
         "01  ·  Sách Coi Số" to "56 trang PDF. Can chi, tiết khí, cân xương, phép đo tay.",
@@ -263,6 +270,7 @@ class MainActivity:ComponentActivity(){
         Text("Huyền Mặc Đạo Nhân · Tín Đức Thư Xã",color=Muted,fontSize=12.sp)
         OutlinedButton(onClick={open(SourceBook.entries[i])},modifier=Modifier.fillMaxWidth()){Text("Đọc bản gốc")}
         if(i==0)TextButton(onClick=openIndex){Text("50 mục lời tổng đoán ›")}
+        if(i==1)TextButton(onClick=openAtlas){Text("Bản đồ & tra cứu nhân tướng ›")}
     }}
     Text("Giữ nguyên lời cổ thư khi số hóa; chú giải (nếu có) được ghi riêng. Các lời đoán phản ánh quan niệm cổ truyền, không phải kết luận khoa học.",color=Muted,fontSize=13.sp)
 }
