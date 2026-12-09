@@ -129,8 +129,7 @@ private fun verdictColor(v:AuspiciousEngine.Verdict)=when(v){
             SaveDayButton(result.day.date,event.title)
         }
     }
-    Panel{
-        Text("Phương pháp & phạm vi",color=Gold,fontSize=18.sp)
+    DetailDisclosure("Phương pháp & phạm vi"){
         Text("Bộ lọc sử dụng thần trực ngày, 12 trực theo tiết khí, các ngày kỵ và địa chi lục xung. Không phải phép xác định vận hạn hay bảo đảm kết quả của công việc.",color=Muted,fontSize=13.sp)
         Text("Chưa xét đủ sao Ngọc Hạp, Nhị thập bát tú, Kim Lâu, Hoang Ốc, Tam Tai hoặc Bát tự. Nhận xe và một số trực theo việc là quy ước bộ lọc của ứng dụng.",color=Muted,fontSize=12.sp)
         Text("Nguồn bổ sung: Lịch Vạn Sự, GioHoangDao.vn, Tử Vi Các; tài liệu phương pháp trong repository.",color=Muted,fontSize=12.sp)
