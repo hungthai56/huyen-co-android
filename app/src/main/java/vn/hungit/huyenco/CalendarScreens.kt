@@ -35,7 +35,7 @@ internal fun todayVN()=LocalDate.now(ZoneOffset.ofHours(7))
         Text("%02d:%02d".format(hour,minute)+"  ·  Giờ "+ClassicEngine.branches[VietCalendar.hourBranch(LocalTime.of(hour,minute))])
     }
 }
-@Composable internal fun CalendarScreen(){
+@Composable internal fun CalendarScreen(openDay:(LocalDate)->Unit){
     Header("Lịch âm dương","Lịch Việt Nam · UTC+7")
     var day by rememberSaveable{mutableStateOf(todayVN().toEpochDay())}
     val date=LocalDate.ofEpochDay(day)
@@ -109,6 +109,12 @@ internal fun todayVN()=LocalDate.now(ZoneOffset.ofHours(7))
         Text("Tiết khí lúc 12:00: "+VietCalendar.term(date.atTime(12,0)))
         Text("Can chi theo tiết lệnh: "+VietCalendar.solarMonthCanChi(date.atTime(12,0)),color=Muted)
         Text("Tháng âm có ${lunar.length} ngày. Tiết khí tính gần đúng tại giờ Việt Nam.",fontSize=12.sp,color=Muted)
+        val facts=remember(date){AuspiciousEngine.day(date)}
+        HorizontalDivider()
+        Text((if(facts.isGood)"Hoàng đạo" else "Hắc đạo")+" · "+AuspiciousEngine.gods[facts.god],color=Gold)
+        Text("Trực "+AuspiciousEngine.officers[facts.officer])
+        if(facts.taboos.isNotEmpty())Text(facts.taboos.joinToString(" · "),color=MaterialTheme.colorScheme.error)
+        OutlinedButton(onClick={openDay(date)},modifier=Modifier.fillMaxWidth()){Text("Xem ngày giờ chi tiết")}
     }
     Text("Phạm vi dương lịch 1976–2099. Các ngày sát thời điểm sóc hoặc giao tiết cần đối chiếu lịch thiên văn chính xác.",fontSize=12.sp,color=Muted)
 }
