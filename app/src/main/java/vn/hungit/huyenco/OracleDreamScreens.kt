@@ -110,6 +110,10 @@ private class ReflectionStore(context:Context){
         1->OracleIndex()
         2->NoteList(store,"oracle")
     }
+    DetailDisclosure("Lời dặn cuối sách · tr. 262"){
+        Text("Tác giả đề cao lòng thành, không xem đùa hoặc cầu việc trái đạo. Khi luận phải xét địa vị, hoàn cảnh, việc đang hỏi và thời thế; không dựa vào vài chữ của tượng quẻ để định chắc một kết cục.")
+        Text("Diễn ý lời dặn của dịch giả; đây là quan niệm tín ngưỡng, không phải cơ chế kiểm chứng dự báo.",color=Muted,fontSize=12.sp)
+    }
     Text("Luận giải theo cổ thư, dùng để chiêm nghiệm; không bảo đảm kết quả thực tế.",color=Muted,fontSize=12.sp)
 }
 @Composable private fun OracleResult(e:OracleCatalog.Entry){
