@@ -1,5 +1,11 @@
 # Huyền Cơ Android
 Ứng dụng tra cứu huyền học cổ truyền Việt Nam. Kotlin + Jetpack Compose; dữ liệu tính toán tách khỏi lời giải.
+## v0.3.0 — Vạn sự cát hung (mã nguồn, chưa build)
+- Chọn ngày theo 8 nhóm việc: cưới hỏi, động thổ, nhập trạch, khai trương, xuất hành, nhận xe, ký kết và việc khác.
+- Lọc ngày trong tháng hoặc xem một ngày; đối chiếu tối đa hai tuổi can chi, lục xung, tùy chọn cuối tuần, hoàng đạo, ngày kỵ.
+- Tra 12 thần, 12 trực, 12 giờ, Tam nương, Nguyệt kỵ, Dương Công kỵ nhật; hiển thị từng điều thuận, kỵ và trung tính.
+- Quy tắc bổ sung và dị bản được ghi trong [docs/CHON_NGAY.md](docs/CHON_NGAY.md); không gán cho cổ thư. Bộ lọc chưa thay thế phép chọn ngày đầy đủ.
+- Tích hợp vào trang chủ và lịch. Đã viết test, chưa chạy. Không build APK theo push.
 ## v0.2.0 — Cổ thư số hóa (đang phát triển, chưa build)
 - Lịch Việt UTC+7, chuyển đổi âm ↔ dương, tháng nhuận, lịch tháng, can chi ngày/tháng/năm và tiết khí gần đúng.
 - Phạm vi ngày dương 1976–2099; phép tính thiên văn gần đúng dựa trên công thức Meeus và quy tắc âm lịch Hồ Ngọc Đức (https://lyso.vn/co-ban/thuat-toan-tinh-am-lich-ho-ngoc-duc-t2093/). Nguồn tính lịch bổ sung độc lập, không gán cho cổ thư. Cần đối chiếu ngày sóc sát nửa đêm/giao tiết; không dùng để quyết định giờ chính xác tuyệt đối.
