@@ -1,5 +1,10 @@
 # Huyền Cơ Android
 Ứng dụng tra cứu huyền học cổ truyền Việt Nam. Kotlin + Jetpack Compose; dữ liệu tính toán tách khỏi lời giải.
+## v0.5.0 — Ngũ sắc chiêm vận và Giải mộng (mã nguồn, chưa build)
+- Gieo ngũ sắc mô phỏng hoặc nhập tay, xác định đủ 125 quẻ theo thứ tự mục lục cổ thư, tìm theo số/tổ hợp màu, mở thơ, lời giải và lời đoán trong PDF gốc.
+- Lịch sử quẻ lưu theo yêu cầu; 27 nhóm giấc mộng, tìm theo từ khóa/câu kể, nhật ký thêm/sửa/xóa, gợi ý nhóm liên quan.
+- Dữ liệu riêng trên thiết bị, không tải lên server; không mã hóa riêng và chưa có sao lưu. Chưa nhập đầy đủ văn bản luận đoán hoặc phân hạng.
+- Đối chiếu trang và dị bản in: [docs/NGU_SAC_GIAI_MONG.md](docs/NGU_SAC_GIAI_MONG.md). Bộ test mới chưa chạy, APK tiếp tục hoãn.
 ## v0.4.0 — Nhân tướng học (mã nguồn, chưa build)
 - Atlas tương tác 13 bộ vị, 12 cung, Ngũ nhạc, Tam đình; chạm vào điểm hoặc chọn danh sách để tra vị trí và mở trang sách gốc.
 - Chỉ mục nốt ruồi theo 10 vùng; hình bàn tay minh họa, 72 mục vân theo số và trang in; tìm kiếm tiếng Việt bỏ dấu.
