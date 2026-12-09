@@ -1,0 +1,21 @@
+package vn.hungit.huyenco
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class ClassicalAdviceTest {
+    @Test fun sourceCoverage(){
+        for(star in DaiDiecDestiny.stars){
+            val a=ClassicalAdvice.star(star.name)!!
+            assertTrue(a.text.isNotBlank())
+            assertTrue(a.source.contains("bài 8"))
+        }
+        assertTrue(ClassicalAdvice.star("Thái Dương")!!.text.contains("không ỷ"))
+        assertTrue(ClassicalAdvice.star("Thổ Tú")!!.text.contains("thi ân tích đức"))
+        assertNull(ClassicalAdvice.star("Không có"))
+        assertNull(ClassicalAdvice.limit("Tam Kheo"))
+        assertTrue(ClassicalAdvice.limit("Thiên La")!!.source.contains("25"))
+        assertTrue(ClassicalAdvice.age(14)!!.text.contains("nhân đức"))
+        assertNull(ClassicalAdvice.age(59))
+    }
+}
