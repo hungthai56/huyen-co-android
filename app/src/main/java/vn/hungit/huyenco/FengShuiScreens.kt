@@ -30,13 +30,13 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 import kotlin.math.*
 
-private val Good=Color(0xFFA9D7AA)
-private val Bad=Color(0xFFF0A19A)
+private val Good get()=UiPalette.good
+private val Bad get()=UiPalette.bad
 private enum class FengTab(val title:String){ HOUSE("Hướng nhà"), COMPASS("La bàn"), RULER("Lỗ Ban"), AGE("Tuổi làm nhà"), PAIR("Hợp tuổi"), NAP("Nạp âm") }
 
-@Composable internal fun FengShuiScreen(openSource:(Int)->Unit){
+@Composable internal fun FengShuiScreen(initialTab:String?=null,openSource:(Int)->Unit){
     Header("Phong thủy & Hợp tuổi","Tra cứu theo từng phương pháp cổ truyền")
-    var name by rememberSaveable{mutableStateOf(FengTab.HOUSE.name)}
+    var name by rememberSaveable{mutableStateOf(FengTab.entries.firstOrNull{it.name==initialTab}?.name?:FengTab.HOUSE.name)}
     val tab=FengTab.valueOf(name)
     FengTab.entries.chunked(2).forEach{row->
         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(8.dp)){
