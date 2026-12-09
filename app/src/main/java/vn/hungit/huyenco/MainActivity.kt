@@ -209,11 +209,11 @@ class MainActivity:ComponentActivity(){
                 Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text(label);Text(ClassicEngine.display(n),color=Gold)}
             }
             HorizontalDivider()
-            val excerpt=ClassicEngine.excerpts[w.total]
-            if(excerpt!=null){
-                Text("Trích nguyên văn cổ thư",color=Gold)
-                Text("“"+excerpt.text+"…”")
-                Text("Sách Coi Số, trang in ${excerpt.page}. Trích đoạn, chưa phải toàn văn.",fontSize=12.sp,color=Muted)
+            val reading=WeightReadings.find(w.total)
+            if(reading!=null){
+                Text("Lời tổng đoán theo cổ thư",color=Gold,fontSize=20.sp)
+                Text(reading,style=MaterialTheme.typography.bodyLarge)
+                Text("Lược giải theo Sách Coi Số, mục "+(w.total-21)+". Ý cát hung của sách được giữ lại; đây là quan niệm truyền thống.",fontSize=12.sp,color=Muted)
             }
             val entry=WeightSource.find(w.total)
             if(entry!=null){
