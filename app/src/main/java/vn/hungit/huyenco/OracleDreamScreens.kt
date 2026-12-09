@@ -53,7 +53,7 @@ private class ReflectionStore(context:Context){
         }
     }
 }
-@Composable internal fun OracleScreen(openSource:(Int)->Unit){
+@Composable internal fun OracleScreen(){
     Header("Ngũ sắc chiêm vận","Sách Coi Bói · Phép cầu tài chiêm vận")
     var tab by rememberSaveable{mutableIntStateOf(0)}
     var castText by rememberSaveable{mutableStateOf("")}
@@ -90,12 +90,11 @@ private class ReflectionStore(context:Context){
                     }else Button(onClick={castText+=ClassicEngine.cast().toString()},modifier=Modifier.fillMaxWidth()){Text("Gieo lần ${cast.size+1}")}
                 }
                 if(cast.isNotEmpty())TextButton(onClick={castText="";saved=false;message=""}){Text("Bắt đầu lại")}
-                Text("Mỗi lượt mô phỏng một trong năm màu; nhập tay nếu đã gieo bằng dụng cụ thật.",color=Muted,fontSize=12.sp)
-                OutlinedButton(onClick={openSource(OracleCatalog.METHOD_PAGE)},modifier=Modifier.fillMaxWidth()){Text("Đọc phép xem nguyên bản")}
+                Text("Mỗi lượt mô phỏng một trong năm màu; nhập tay nếu đã gieo bằng dụng cụ thật. "+OracleReadings.count+"/125 quẻ có lời luận.",color=Muted,fontSize=12.sp)
             }
             OracleCatalog.find(cast)?.let{e->
                 Panel{
-                    OracleResult(e,openSource)
+                    OracleResult(e)
                     OutlinedButton(enabled=!saved,onClick={
                         try{
                             val notes=store.read("oracle")
@@ -108,13 +107,12 @@ private class ReflectionStore(context:Context){
                 }
             }
         }
-        1->OracleIndex(openSource)
-        2->NoteList(store,"oracle",openSource)
+        1->OracleIndex()
+        2->NoteList(store,"oracle")
     }
-    TextButton(onClick={openSource(OracleCatalog.ADVICE_PAGE)}){Text("Lời dặn cuối sách")}
     Text("Luận giải theo cổ thư, dùng để chiêm nghiệm; không bảo đảm kết quả thực tế.",color=Muted,fontSize=12.sp)
 }
-@Composable private fun OracleResult(e:OracleCatalog.Entry,openSource:(Int)->Unit){
+@Composable private fun OracleResult(e:OracleCatalog.Entry){
     Text("QUẺ SỐ ${e.number}",color=Gold,fontSize=12.sp)
     Text(e.title,fontSize=25.sp,color=Gold,fontWeight=FontWeight.SemiBold)
     val reading=OracleReadings.find(e.number)
@@ -137,11 +135,10 @@ private class ReflectionStore(context:Context){
         Text(reading.advice?:"Sách không nêu lời khuyên hoặc nghi thức riêng cho quẻ này trong đoạn đã nhập.")
         Text("Lời diễn giải đầy đủ ý theo trang in "+reading.pages+" · không phải nguyên văn thơ. Đây là quan niệm cổ truyền, không bảo đảm kết quả thực tế.",fontSize=12.sp,color=Muted)
     }else{
-        Text("Đã xác định số quẻ theo mục lục cổ thư. Chưa số hóa lời giải của quẻ này thành văn bản.",color=Muted)
+        Text("Chức năng luận giải quẻ này chưa có dữ liệu. Nội dung sẽ được bổ sung từ cổ thư; hiện chỉ xác định được số và tổ hợp màu.",color=Muted)
     }
-    OutlinedButton(onClick={openSource(e.pdfPage)},modifier=Modifier.fillMaxWidth()){Text("Đối chiếu nguyên văn cổ thư")}
 }
-@Composable private fun OracleIndex(openSource:(Int)->Unit){
+@Composable private fun OracleIndex(){
     var query by rememberSaveable{mutableStateOf("")}
     var page by rememberSaveable{mutableIntStateOf(0)}
     var selected by rememberSaveable{mutableIntStateOf(0)}
@@ -162,7 +159,7 @@ private class ReflectionStore(context:Context){
                 }
                 TextButton(onClick={selected=if(selected==e.number)0 else e.number}){Text(if(selected==e.number)"Ẩn" else "Xem")}
             }
-            if(selected==e.number)OracleResult(e,openSource)
+            if(selected==e.number)OracleResult(e)
         }}
         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
             TextButton(enabled=p>0,onClick={page=p-1;selected=0}){Text("‹ Trước")}
@@ -170,35 +167,17 @@ private class ReflectionStore(context:Context){
         }
     }
 }
-@Composable internal fun DreamScreen(openSource:(Int)->Unit){
-    Header("Giải mã giấc mơ","Sách Đoán Mộng · 27 nhóm chủ đề")
-    var tab by rememberSaveable{mutableIntStateOf(0)}
+@Composable internal fun DreamScreen(){
+    Header("Nhật ký giấc mơ","Ghi lại giấc mơ và tra cứu lại nhật ký đã lưu")
+    Panel{
+        Text("Giải mộng theo cổ thư: chưa có",color=Gold)
+        Text("Đã có chỉ mục 27 nhóm trong Sách Đoán Mộng nhưng chưa nhập lời đoán cho từng tình huống. Chưa đưa ra kết quả giải mộng.",color=Muted)
+    }
     val context=LocalContext.current
     val store=remember(context){ReflectionStore(context)}
-    Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
-        listOf("Tra cứu","Nhật ký").forEachIndexed{i,t->FilterChip(tab==i,{tab=i},{Text(t)})}
-    }
-    if(tab==0){
-        var query by rememberSaveable{mutableStateOf("")}
-        OutlinedTextField(query,{query=it.take(500)},label={Text("Ví dụ: mơ thấy rắn, mưa, rụng răng")},modifier=Modifier.fillMaxWidth(),maxLines=3)
-        val topics=remember(query){DreamCatalog.search(query)}
-        Text("${topics.size} nhóm liên quan",color=Gold,fontSize=17.sp)
-        if(topics.isEmpty())Text("Chưa tìm thấy. Thử từ khóa ngắn hơn.",color=Muted)
-        topics.forEach{t->Panel{
-            Text("Nº ${t.number}",color=Muted,fontSize=12.sp)
-            Text(t.title,color=Gold,fontSize=18.sp)
-            Text("Trang in ${t.printedPage}",color=Muted,fontSize=12.sp)
-            OutlinedButton(onClick={openSource(t.pdfPage)},modifier=Modifier.fillMaxWidth()){Text("Đọc nguyên văn")}
-        }}
-        Panel{
-            Text("Lời dặn và khảo về nghĩa mộng",color=Gold,fontSize=18.sp)
-            Text("Đối chiếu cả bối cảnh sinh hoạt và suy nghĩ hằng ngày theo lời dặn của tác giả.",color=Muted)
-            OutlinedButton(onClick={openSource(DreamCatalog.ADVICE_PAGE)},modifier=Modifier.fillMaxWidth()){Text("Lời dặn · trang 148")}
-            OutlinedButton(onClick={openSource(DreamCatalog.THEORY_PAGE)},modifier=Modifier.fillMaxWidth()){Text("Khảo về nghĩa mộng · đọc tiếp trang 149")}
-        }
-    }else NoteList(store,"dream",openSource)
+    NoteList(store,"dream")
 }
-@Composable private fun NoteList(store:ReflectionStore,key:String,openSource:(Int)->Unit){
+@Composable private fun NoteList(store:ReflectionStore,key:String){
     var refresh by remember{mutableIntStateOf(0)}
     val loaded=remember(refresh,key){runCatching{store.read(key)}}
     val notes=loaded.getOrDefault(emptyList())
@@ -244,14 +223,7 @@ private class ReflectionStore(context:Context){
             else OracleCatalog.byNumber(n.oracle)?.let{TextButton(onClick={expandedOracle=if(expandedOracle==n.id)null else n.id}){Text(if(expandedOracle==n.id)"Thu gọn" else "Đọc quẻ")}}
             TextButton(onClick={deleteId=n.id}){Text("Xóa",color=MaterialTheme.colorScheme.error)}
         }
-        if(!dream&&expandedOracle==n.id)OracleCatalog.byNumber(n.oracle)?.let{e->OracleResult(e,openSource)}
-        if(dream){
-            val suggestions=DreamCatalog.search(n.title+" "+n.body).take(3)
-            if(suggestions.isNotEmpty()){
-                Text("Nhóm tra cứu liên quan",color=Muted,fontSize=12.sp)
-                suggestions.forEach{t->TextButton(onClick={openSource(t.pdfPage)}){Text("Nº ${t.number} · ${t.title}")}}
-            }
-        }
+        if(!dream&&expandedOracle==n.id)OracleCatalog.byNumber(n.oracle)?.let{e->OracleResult(e)}
     }}
     if(deleteId!=null)AlertDialog(onDismissRequest={deleteId=null},title={Text("Xóa mục đã lưu?")},text={Text("Không thể khôi phục từ ứng dụng.")},confirmButton={TextButton(onClick={
         try{store.write(key,notes.filter{it.id!=deleteId});refresh++;message="Đã xóa."}
