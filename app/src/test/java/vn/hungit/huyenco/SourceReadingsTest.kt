@@ -12,11 +12,11 @@ class SourceReadingsTest {
         assertTrue(WeightReadings.find(39)!!.contains("chiêm bao"))
     }
     @Test fun oracleVerifiedCoverage(){
-        assertEquals(16,OracleReadings.count)
+        assertEquals(33,OracleReadings.count)
         assertEquals("183–184",OracleReadings.find(1)!!.pages)
         assertTrue(OracleReadings.find(3)!!.explanation.contains("từ trên xuống"))
-        val grades=listOf("Thượng thượng","Thượng thượng","Thượng trung","Trung hạ","Trung bình","Thượng thượng","Thượng thượng","Thượng trung","Thượng thượng","Trung hạ","Thượng thượng","Hạ hạ","Thượng trung","Trung bình","Trung bình","Hạ hạ")
-        for(i in 1..16){
+        val grades=listOf("Thượng thượng","Thượng thượng","Thượng trung","Trung hạ","Trung bình","Thượng thượng","Thượng thượng","Thượng trung","Thượng thượng","Trung hạ","Thượng thượng","Hạ hạ","Thượng trung","Trung bình","Trung bình","Hạ hạ","Trung hạ","Hạ hạ","Trung bình","Thượng trung","Hạ hạ","Trung hạ","Thượng trung","Trung bình","Trung bình","Thượng thượng","Thượng trung","Trung bình","Thượng thượng","Hạ hạ","Thượng thượng","Thượng trung","Trung bình")
+        for(i in 1..33){
             val reading=OracleReadings.find(i)!!
             val entry=OracleCatalog.byNumber(i)!!
             assertEquals(grades[i-1],reading.grade)
@@ -33,7 +33,18 @@ class SourceReadingsTest {
         assertTrue(OracleReadings.find(10)!!.advice!!.contains("Sửa lại đức"))
         assertTrue(OracleReadings.find(12)!!.explanation.contains("tiêu vĩ"))
         assertTrue(OracleReadings.find(15)!!.explanation.contains("Đào Uyên Minh"))
-        assertNull(OracleReadings.find(17))
+        assertTrue(OracleReadings.find(17)!!.explanation.contains("Đào hoa"))
+        assertTrue(OracleReadings.find(19)!!.advice!!.contains("không vì",ignoreCase=true))
+        assertTrue(OracleReadings.find(20)!!.prediction.contains("hung hóa kiết"))
+        assertEquals(198,OracleCatalog.byNumber(23)!!.printedPage)
+        assertEquals(listOf(0,4,2),OracleCatalog.byNumber(23)!!.colors)
+        assertEquals(listOf(1,1,1),OracleCatalog.byNumber(26)!!.colors)
+        assertEquals(listOf(1,1,0),OracleCatalog.byNumber(27)!!.colors)
+        assertTrue(OracleReadings.find(28)!!.explanation.contains("Luận Ngữ"))
+        assertEquals(listOf(1,0,1),OracleCatalog.byNumber(31)!!.colors)
+        assertTrue(OracleReadings.find(31)!!.conditions!!.contains("Đông Nam"))
+        assertTrue(OracleReadings.find(32)!!.conditions!!.contains("không có phương hướng",ignoreCase=true))
+        assertNull(OracleReadings.find(34))
         assertNull(OracleReadings.find(125))
         assertNull(OracleReadings.find(0))
     }
