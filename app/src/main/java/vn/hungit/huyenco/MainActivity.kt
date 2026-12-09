@@ -44,6 +44,8 @@ class MainActivity:ComponentActivity(){
 }
 @Composable private fun HuyenCo(){
     var page by rememberSaveable{mutableStateOf("home")}
+    var auspiciousDay by rememberSaveable{mutableStateOf<Long?>(null)}
+    var auspiciousBack by rememberSaveable{mutableStateOf("home")}
     var bookName by rememberSaveable{mutableStateOf(SourceBook.SO.name)}
     var sourcePage by rememberSaveable{mutableIntStateOf(1)}
     var sourceBack by rememberSaveable{mutableStateOf("library")}
@@ -64,7 +66,7 @@ class MainActivity:ComponentActivity(){
             confirmButton={TextButton(onClick={showUpdate=false;page="settings"}){Text("Cập nhật")}},
             dismissButton={TextButton(onClick={showUpdate=false}){Text("Để sau")}})
     }
-    BackHandler(page!="home"){page=if(page=="source")sourceBack else if(page=="index")"library" else "home"}
+    BackHandler(page!="home"){page=if(page=="source")sourceBack else if(page=="index")"library" else if(page=="auspicious")auspiciousBack else "home"}
     Scaffold(containerColor=Ink,bottomBar={
         NavigationBar(containerColor=Jade){
             listOf(Triple("home","⌂","Trang chủ"),Triple("calendar","▦","Lịch"),Triple("library","冊","Cổ thư"),Triple("settings","⚙","Cài đặt")).forEach{(id,symbol,label)->
@@ -73,11 +75,12 @@ class MainActivity:ComponentActivity(){
         }
     }){padding->
         stateHolder.SaveableStateProvider(page){ Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal=20.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
-            if(page!="home")TextButton(onClick={page=if(page=="source")sourceBack else if(page=="index")"library" else "home"}){Text("‹ Quay lại")}
+            if(page!="home")TextButton(onClick={page=if(page=="source")sourceBack else if(page=="index")"library" else if(page=="auspicious")auspiciousBack else "home"}){Text("‹ Quay lại")}
             when(page){
-                "home"->Home{page=it}
+                "home"->Home{if(it=="auspicious"){auspiciousDay=null;auspiciousBack="home"};page=it}
                 "weight"->WeightScreen{openSource(SourceBook.SO,it,"weight")}
-                "calendar"->CalendarScreen()
+                "calendar"->CalendarScreen{d->auspiciousDay=d.toEpochDay();auspiciousBack="calendar";page="auspicious"}
+                "auspicious"->key(auspiciousDay){AuspiciousScreen(auspiciousDay)}
                 "elements"->ElementsScreen()
                 "index"->WeightIndexScreen{openSource(SourceBook.SO,it,"index")}
                 "source"->key(bookName,sourcePage){SourceReader(SourceBook.valueOf(bookName),sourcePage)}
@@ -109,6 +112,12 @@ class MainActivity:ComponentActivity(){
         OutlinedButton(onClick={go("calendar")},modifier=Modifier.fillMaxWidth()){Text("Xem lịch âm dương")}
     }
     Text("Khám phá",fontSize=21.sp,fontWeight=FontWeight.Medium)
+    Panel{
+        Text("吉 日",color=Gold,fontSize=27.sp)
+        Text("Vạn sự cát hung",fontSize=21.sp)
+        Text("Chọn ngày cưới hỏi, động thổ, nhập trạch và việc lớn.",color=Muted)
+        Button(onClick={go("auspicious")},modifier=Modifier.fillMaxWidth()){Text("Tìm ngày tốt")}
+    }
     Panel{
         Text("秤 骨",color=Gold,fontSize=27.sp)
         Text("Cân xương luận số",fontSize=21.sp)
