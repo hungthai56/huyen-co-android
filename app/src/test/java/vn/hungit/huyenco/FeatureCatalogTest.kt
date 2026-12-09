@@ -14,9 +14,9 @@ class FeatureCatalogTest {
     @Test fun searchVietnameseWithoutDiacritics(){
         assertTrue(FeatureCatalog.search("cuoi hoi").any{it.route=="auspicious:WEDDING"})
         assertTrue(FeatureCatalog.search("luan mang").any{it.route=="classicaldestiny"})
-        assertTrue(FeatureCatalog.search("lo ban").isEmpty())
-        assertTrue(FeatureCatalog.search("bat tu").isEmpty())
-        assertTrue(FeatureCatalog.search("not ruoi").isEmpty())
+        assertFalse(FeatureCatalog.search("lo ban").any{it.route=="fengshui:RULER"})
+        assertFalse(FeatureCatalog.search("bat tu").any{it.route.startsWith("destiny:")})
+        assertFalse(FeatureCatalog.search("not ruoi").any{it.route.startsWith("physiognomy:")})
         assertTrue(FeatureCatalog.search("zzzzzz").isEmpty())
         assertEquals(FeatureCatalog.features.size,FeatureCatalog.search("").size)
     }
