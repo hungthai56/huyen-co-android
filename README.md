@@ -97,3 +97,4 @@ Mỗi lần nâng cấp tăng APP_VERSION_CODE và APP_VERSION_NAME trong gradle
 - [Đợt Đại Diệc 4](docs/DAI_DIEC_SOURCE_4.md): 28/60 tuổi, 12 tuổi có lời khuyên riêng; đối chiếu bài 11 trang in 35–42. Chưa build hoặc phát hành.
 - [Đợt Đại Diệc 5](docs/DAI_DIEC_SOURCE_5.md): 42/60 tuổi, 21 tuổi có lời khuyên riêng; đối chiếu bài 11 trang in 42–50. Chưa build hoặc phát hành.
 - [Đợt Đại Diệc 6](docs/DAI_DIEC_SOURCE_6.md): hoàn thành 60/60 lời lược giải tuổi Can Chi, 34 tuổi có lời khuyên riêng; đối chiếu bài 11 trang in 51–61. Chưa build hoặc phát hành.
+- [Đợt Đại Diệc 7 / Tam Ngươn](docs/DAI_DIEC_SOURCE_7.md): tự tra sao hạn theo bảng, tuổi cất nhà, Tam Tai, 12 Trực sanh khắc; giữ riêng dị bản. Chưa build hoặc phát hành.
