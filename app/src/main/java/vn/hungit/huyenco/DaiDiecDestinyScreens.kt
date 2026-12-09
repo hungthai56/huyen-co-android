@@ -65,9 +65,17 @@ import java.time.LocalDate
     var element by rememberSaveable{mutableIntStateOf(-1)}
     var leap by rememberSaveable{mutableStateOf(false)}
     Panel{
+        ProfilePicker{p->
+            val lunar=VietCalendar.fromSolar(LocalDate.ofEpochDay(p.day))
+            month=lunar.month-1
+            leap=lunar.leap
+            val printed=TamNguonBirthCatalog.find(lunar.year)
+            element=DaiDiecDestiny.elements.indexOf(printed?.element?:"")
+        }
         DaiDiecChoice("Tháng sanh âm lịch",List(12){"Tháng "+(it+1)},month){month=it}
         Row{Checkbox(checked=leap,onCheckedChange={leap=it});Text("Tháng nhuận",modifier=Modifier.padding(top=12.dp))}
         DaiDiecChoice("Mạng ngũ hành theo sách",DaiDiecDestiny.elements,element){element=it}
+        Text("Nếu chọn hồ sơ, mạng được tra từ Tam Ngươn Đồ Hình tr. 6–14; ngoài phạm vi bảng phải chọn mạng đã biết.",color=Muted,fontSize=12.sp)
     }
     if(month>=0&&element>=0){
         if(leap)Panel{Text("Chưa có quy ước tháng nhuận trong bài 10.",color=Muted)}
