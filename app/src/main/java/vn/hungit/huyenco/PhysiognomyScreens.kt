@@ -12,10 +12,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -82,10 +80,6 @@ private enum class AtlasTab(val title:String){ FACE("Khuôn mặt"), PALM("Bàn 
     Text("Sách Coi Tướng · trang in ${p.printedPage}",fontSize=12.sp,color=Muted)
     Button(onClick={openSource(p.pdfPage)},modifier=Modifier.fillMaxWidth()){Text("Đọc nguyên văn cổ thư")}
 }
-private fun DrawScope.linePath(vararg points:Pair<Float,Float>):Path=Path().apply{
-    moveTo(points.first().first*size.width,points.first().second*size.height)
-    points.drop(1).forEach{lineTo(it.first*size.width,it.second*size.height)}
-}
 @Composable private fun FaceMap(points:List<PhysiognomyCatalog.Point>,selected:String,change:(String)->Unit){
     BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(.86f).background(Ink,RoundedCornerShape(18.dp)).padding(5.dp)){
         Canvas(Modifier.fillMaxSize()){
@@ -101,7 +95,7 @@ private fun DrawScope.linePath(vararg points:Pair<Float,Float>):Path=Path().appl
             drawPath(outline,Gold.copy(alpha=.08f))
             drawPath(outline,Gold.copy(alpha=.70f),style=Stroke(1.8.dp.toPx()))
             fun curve(x1:Float,y1:Float,cx:Float,cy:Float,x2:Float,y2:Float){
-                val p=Path().apply{moveTo(x1*w,y1*h);quadraticTo(cx*w,cy*h,x2*w,y2*h)}
+                val p=Path().apply{moveTo(x1*w,y1*h);quadraticBezierTo(cx*w,cy*h,x2*w,y2*h)}
                 drawPath(p,Gold.copy(alpha=.66f),style=Stroke(1.6.dp.toPx()))
             }
             curve(.24f,.35f,.33f,.29f,.43f,.35f)
@@ -196,24 +190,24 @@ private fun DrawScope.linePath(vararg points:Pair<Float,Float>):Path=Path().appl
             cubicTo(.26f*w,.70f*h,.11f*w,.58f*h,.12f*w,.49f*h)
             cubicTo(.13f*w,.43f*h,.18f*w,.44f*h,.23f*w,.48f*h)
             lineTo(.33f*w,.58f*h);lineTo(.29f*w,.22f*h)
-            quadraticTo(.29f*w,.13f*h,.34f*w,.14f*h)
-            quadraticTo(.40f*w,.14f*h,.41f*w,.23f*h)
+            quadraticBezierTo(.29f*w,.13f*h,.34f*w,.14f*h)
+            quadraticBezierTo(.40f*w,.14f*h,.41f*w,.23f*h)
             lineTo(.43f*w,.43f*h);lineTo(.43f*w,.09f*h)
-            quadraticTo(.44f*w,.03f*h,.49f*w,.03f*h)
-            quadraticTo(.55f*w,.04f*h,.55f*w,.11f*h)
+            quadraticBezierTo(.44f*w,.03f*h,.49f*w,.03f*h)
+            quadraticBezierTo(.55f*w,.04f*h,.55f*w,.11f*h)
             lineTo(.56f*w,.42f*h);lineTo(.59f*w,.13f*h)
-            quadraticTo(.60f*w,.08f*h,.65f*w,.09f*h)
-            quadraticTo(.70f*w,.10f*h,.70f*w,.17f*h)
+            quadraticBezierTo(.60f*w,.08f*h,.65f*w,.09f*h)
+            quadraticBezierTo(.70f*w,.10f*h,.70f*w,.17f*h)
             lineTo(.70f*w,.46f*h);lineTo(.75f*w,.25f*h)
-            quadraticTo(.77f*w,.20f*h,.81f*w,.23f*h)
-            quadraticTo(.85f*w,.26f*h,.83f*w,.33f*h)
+            quadraticBezierTo(.77f*w,.20f*h,.81f*w,.23f*h)
+            quadraticBezierTo(.85f*w,.26f*h,.83f*w,.33f*h)
             lineTo(.81f*w,.64f*h)
-            quadraticTo(.79f*w,.80f*h,.68f*w,.87f*h)
+            quadraticBezierTo(.79f*w,.80f*h,.68f*w,.87f*h)
             lineTo(.65f*w,.95f*h);close()
         }
         drawPath(outline,Gold.copy(alpha=.08f));drawPath(outline,Gold,style=Stroke(1.5.dp.toPx()))
         fun line(x1:Float,y1:Float,cx:Float,cy:Float,x2:Float,y2:Float){
-            val p=Path().apply{moveTo(x1*w,y1*h);quadraticTo(cx*w,cy*h,x2*w,y2*h)}
+            val p=Path().apply{moveTo(x1*w,y1*h);quadraticBezierTo(cx*w,cy*h,x2*w,y2*h)}
             drawPath(p,Gold.copy(alpha=.55f),style=Stroke(1.4.dp.toPx()))
         }
         line(.34f,.58f,.60f,.44f,.76f,.53f)
