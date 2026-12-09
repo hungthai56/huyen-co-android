@@ -19,10 +19,15 @@ class ClassicalAdviceTest {
         assertTrue(ClassicalAdvice.age(16)!!.source.contains("36"))
         assertTrue(ClassicalAdvice.age(27)!!.text.contains("nhân nghĩa"))
         assertNull(ClassicalAdvice.age(15))
-        assertEquals(21,(0..59).count{ClassicalAdvice.age(it)!=null})
+        assertEquals(34,(0..59).count{ClassicalAdvice.age(it)!=null})
         assertTrue(ClassicalAdvice.age(34)!!.text.contains("dằn bớt"))
         assertTrue(ClassicalAdvice.age(41)!!.source.endsWith("50"))
         assertNull(ClassicalAdvice.age(29))
-        assertNull(ClassicalAdvice.age(59))
+        assertTrue(ClassicalAdvice.age(43)!!.text.contains("cần kiệm"))
+        assertTrue(ClassicalAdvice.age(56)!!.text.contains("tu tâm"))
+        assertTrue(ClassicalAdvice.age(59)!!.text.contains("thi ân tích đức"))
+        assertTrue(ClassicalAdvice.age(59)!!.source.endsWith("61"))
+        assertNull(ClassicalAdvice.age(46))
+        assertNull(ClassicalAdvice.age(60))
     }
 }
