@@ -58,7 +58,7 @@ import java.time.LocalDate
         Text("Bài 11 đang được số hóa từng mục. Không dùng lời đoán của tuổi khác để thay thế.",color=Muted)
     }
     DetailDisclosure("Phạm vi dữ liệu"){
-        Text("Đã nhập ${DaiDiecDestiny.ages.size} mục đầu, từ Giáp Tý đến Mậu Dần (tr. in 26–34, PDF 27–35). Lời luận theo tuổi Can Chi, không phải lá số Tử Vi Đẩu Số. Các mục khác chưa có lời luận trực tiếp.")
+        Text("Đã nhập ${DaiDiecDestiny.ages.size} mục đầu, từ Giáp Tý đến Tân Mão (tr. in 26–42, PDF 27–43). Lời luận theo tuổi Can Chi, không phải lá số Tử Vi Đẩu Số. Các mục khác chưa có lời luận trực tiếp.")
     }
 }
 @Composable private fun DaiDiecSeasonPanel(){
