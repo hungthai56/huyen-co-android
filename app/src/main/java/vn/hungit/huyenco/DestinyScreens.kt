@@ -21,7 +21,7 @@ private val pillarColors get()=mapOf("Mộc" to UiPalette.good,"Hỏa" to UiPale
 private val dateTimeFmt=DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
 
 @Composable internal fun DestinyScreen(initial:BirthProfile?=null,initialTab:Int=0){
-    Header("Tử vi & Bát tự","Hai phương pháp lập lá số độc lập")
+    Header("Tử vi & Bát tự","Lá số theo nguồn bổ sung ngoài bộ cổ thư")
     var tab by rememberSaveable{mutableIntStateOf(initialTab.coerceIn(0,1))}
     var birthDay by rememberSaveable{mutableStateOf(initial?.day?:LocalDate.of(1990,1,1).toEpochDay())}
     var hh by rememberSaveable{mutableIntStateOf(initial?.hour?:12)}
