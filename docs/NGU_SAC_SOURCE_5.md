@@ -1,0 +1,7 @@
+# Ngũ sắc 5 — chuẩn bị bản thử 1.0.1
+
+Khi kiểm tra nhánh main, OracleReadings.kt đã có 100 bản ghi dù tài liệu và SourceReadingsTest vẫn ghi 67. Giữ nguyên dữ liệu 68–100 có sẵn, không ghi đè. Đối chiếu trực tiếp Sách Coi Bói bản PDF do chủ dự án cung cấp: trang in 226–234 (PDF 50–58) cho quẻ 68–80 và tiêu đề 81; trang in 247–249 (PDF 71–73) cho quẻ 101–105. Quẻ 79 và 81 bắt đầu ở trang 233 và 234, đã sửa danh mục. Chưa đối chiếu toàn văn các bản ghi có sẵn 81–100 trong đợt này.
+
+Bổ sung năm quẻ Hắc 101–105, giữ phân hạng, tượng, sinh khắc theo vị trí, lời đoán, điều kiện, lời khuyên và chú thích. 101: quý đông tháng 12, chính Bắc, cung Khảm. 102: đại hung, ngọn đèn tượng người chỉ dẫn, gió tắt tượng mê muội; cẩn thận tránh tiến hành mạo muội. 103: Đại Vũ trị thủy, chuyên cần thực nghiệp vài năm. 104: Hàn Dũ, Tô Thức, sự nghiệp chính đáng lưu truyền. 105: châu về Hiệp Phố, giữ thiện tâm, mất lại được, hóa hiểm thành bình theo tín ngưỡng cổ. Không tự bổ sung nghi thức.
+
+Kiểm tra tĩnh: 105 bản ghi liên tiếp, phân hạng và trang bắt đầu khớp danh mục 125 mục. Sửa SourceReadingsTest từ phạm vi 67 lên 105. Còn 20 lời luận quẻ 106–125 chưa nhập; các nội dung khác vẫn chưa hoàn thiện. Bản thử 1.0.1, versionCode 11, nhằm kiểm tra trên điện thoại, không phải bản hoàn tất bộ sách. GitHub Actions chạy unit tests và build khi gradle.properties thay đổi; ký bằng secrets hiện có và đối chiếu chứng thư APK trước khi phát hành. Không đổi khóa ký, package name, dữ liệu hồ sơ hoặc cơ chế updater. Trạng thái CI cần kiểm tra riêng.
