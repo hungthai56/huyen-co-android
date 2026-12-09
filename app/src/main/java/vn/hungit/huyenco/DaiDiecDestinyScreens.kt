@@ -51,13 +51,14 @@ import java.time.LocalDate
         HorizontalDivider()
         Text("Đoán vận mạng",color=Gold,fontSize=20.sp)
         Text(reading.summary,style=MaterialTheme.typography.bodyLarge)
+        AdviceSection(ClassicalAdvice.age(reading.index))
         Text("Đại Diệc Toàn Bộ · Bài 11 · tr. in "+reading.pages+" · Lược giải",color=Muted,fontSize=12.sp)
     }else if(yearIndex>=0)Panel{
         Text("Chưa nhập lời luận tuổi này",color=Gold,fontSize=18.sp)
         Text("Bài 11 đang được số hóa từng mục. Không dùng lời đoán của tuổi khác để thay thế.",color=Muted)
     }
     DetailDisclosure("Phạm vi dữ liệu"){
-        Text("Đã nhập sáu mục đầu: Giáp Tý, Ất Sửu, Bính Dần, Đinh Mẹo, Mậu Thìn, Kỷ Tỵ (tr. in 26–29, PDF 27–30). Lời luận theo tuổi Can Chi, không phải lá số Tử Vi Đẩu Số. Các mục khác chưa có lời luận trực tiếp.")
+        Text("Đã nhập ${DaiDiecDestiny.ages.size} mục đầu, từ Giáp Tý đến Mậu Dần (tr. in 26–34, PDF 27–35). Lời luận theo tuổi Can Chi, không phải lá số Tử Vi Đẩu Số. Các mục khác chưa có lời luận trực tiếp.")
     }
 }
 @Composable private fun DaiDiecSeasonPanel(){
@@ -111,10 +112,14 @@ import java.time.LocalDate
         Panel{
             Text(s.name,color=Gold,fontSize=26.sp)
             Text(s.summary)
+            AdviceSection(ClassicalAdvice.star(s.name))
             HorizontalDivider()
-            Text("Nghi thức ghi trong cổ thư",color=Gold,fontSize=18.sp)
-            Text("Ngày "+s.ritualDay+" âm lịch mỗi tháng · "+s.lamps+" ngọn đèn · hướng "+s.direction+" · bài vị giấy "+s.paper.lowercase()+".")
-            Text("Sách ghi cúng hạn dùng 2 ngọn đèn. Đây là ghi chép phong tục, không bảo đảm giải hạn.")
+            var showRitual by rememberSaveable(s.name){mutableStateOf(false)}
+            TextButton(onClick={showRitual=!showRitual}){Text(if(showRitual)"Thu gọn nghi thức" else "Xem nghi thức dân gian trong sách")}
+            if(showRitual){
+                Text("Ngày "+s.ritualDay+" âm lịch mỗi tháng · "+s.lamps+" ngọn đèn · hướng "+s.direction+" · bài vị giấy "+s.paper.lowercase()+".")
+                Text("Sách ghi cúng hạn dùng 2 ngọn đèn. Đây là ghi chép phong tục tự nguyện, không có bằng chứng bảo đảm giải hạn. Không cần mua lễ vật hay thực hiện nghi thức để sử dụng ứng dụng.",color=Muted,fontSize=13.sp)
+            }
             Text("Đại Diệc Toàn Bộ · Bài 8 · tr. in "+s.pages,color=Muted,fontSize=12.sp)
         }
     }
@@ -122,6 +127,7 @@ import java.time.LocalDate
         Panel{
             Text(h.name,color=Gold,fontSize=26.sp)
             Text(h.summary)
+            AdviceSection(ClassicalAdvice.limit(h.name))
             Text("Đại Diệc Toàn Bộ · Bài 9 · tr. in 25 (PDF 26)",color=Muted,fontSize=12.sp)
         }
     }
@@ -133,4 +139,14 @@ import java.time.LocalDate
         Text("Phép an sao của phiên bản cũ chưa được xác minh đầy đủ trong mười sách đã cung cấp. Tạm ngừng hiển thị kết quả để không gán nhầm nguồn.")
         Button(onClick=goClassical,modifier=Modifier.fillMaxWidth()){Text("Tra luận mạng theo Đại Diệc Toàn Bộ")}
     }
+}
+
+@Composable private fun AdviceSection(advice:ClassicalAdvice.Advice?){
+    HorizontalDivider()
+    Text("Lời khuyên · Dưỡng cát, tránh hung",color=Gold,fontSize=18.sp)
+    if(advice!=null){
+        Text(advice.text,style=MaterialTheme.typography.bodyLarge)
+        Text(advice.source+" · Lược giải",color=Muted,fontSize=12.sp)
+    }else Text("Chưa xác minh được lời khuyên hoặc cách hóa giải riêng trong phần sách đã nhập.",color=Muted,fontSize=13.sp)
+    Text("Lời khuyên cổ truyền không bảo đảm thay đổi vận mệnh. Khi có vấn đề thực tế về sức khỏe, pháp lý hoặc tiền bạc, hãy xử lý theo tình trạng thực tế.",color=Muted,fontSize=12.sp)
 }
