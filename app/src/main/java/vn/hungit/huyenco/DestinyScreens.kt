@@ -132,8 +132,7 @@ private val dateTimeFmt=DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")
             Text(q.name+" · "+ClassicEngine.branches[b]+": "+q.stars.filter{it.primary}.joinToString(", "){it.name}.ifEmpty{"Vô chính diệu"},fontSize=13.sp)
         }
     }
-    Panel{
-        Text("Phạm vi an sao",color=Gold,fontSize=18.sp)
+    DetailDisclosure("Phạm vi an sao"){
         Text("12 cung, Mệnh/Thân, ngũ hành cục, 14 chính tinh, 9 phụ tinh và Tứ Hóa năm sinh. Đại hạn theo số cục.",color=Muted)
         Text("Chưa an toàn bộ phụ tinh, Tuần/Triệt, miếu vượng đắc hãm, tiểu hạn hoặc luận cách cục. Tứ Hóa dùng một dị bản cố định, ghi trong tài liệu phương pháp.",color=Muted,fontSize=12.sp)
     }
