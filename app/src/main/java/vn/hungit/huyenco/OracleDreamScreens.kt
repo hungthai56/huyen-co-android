@@ -119,8 +119,19 @@ private class ReflectionStore(context:Context){
     Text(e.title,fontSize=25.sp,color=Gold,fontWeight=FontWeight.SemiBold)
     e.grade?.let{Text("Quẻ "+it,color=Paper)}
     Text("Sách Coi Bói · trang in ${e.printedPage}",fontSize=12.sp,color=Muted)
-    Button(onClick={openSource(e.pdfPage)},modifier=Modifier.fillMaxWidth()){Text("Đọc thơ, lời giải và lời đoán")}
-    Text("Nếu chưa nhập PDF gốc, ứng dụng sẽ cho chọn tài liệu. Có thể đọc tiếp trang sau nếu lời giải kéo dài.",fontSize=12.sp,color=Muted)
+    val reading=OracleReadings.find(e.number)
+    if(reading!=null){
+        Text("Tượng quẻ",color=Gold,fontSize=18.sp)
+        Text(reading.image)
+        Text("Lời giải",color=Gold,fontSize=18.sp)
+        Text(reading.explanation)
+        Text("Lời đoán",color=Gold,fontSize=18.sp)
+        Text(reading.prediction)
+        Text("Lược giải theo trang in "+reading.pages+" · quan niệm cổ truyền.",fontSize=12.sp,color=Muted)
+    }else{
+        Text("Đã xác định số quẻ theo mục lục cổ thư. Chưa số hóa lời giải của quẻ này thành văn bản.",color=Muted)
+    }
+    OutlinedButton(onClick={openSource(e.pdfPage)},modifier=Modifier.fillMaxWidth()){Text("Đối chiếu nguyên văn cổ thư")}
 }
 @Composable private fun OracleIndex(openSource:(Int)->Unit){
     var query by rememberSaveable{mutableStateOf("")}
