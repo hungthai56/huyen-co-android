@@ -193,15 +193,6 @@ import java.time.LocalDate
         }
     }
 }
-@Composable internal fun UnverifiedChartScreen(goClassical:()->Unit){
-    Header("Tử vi & Bát tự","Chưa xác minh đủ nguồn")
-    Panel{
-        Text("Chưa cung cấp kết quả lá số",color=Gold,fontSize=20.sp)
-        Text("Phép an sao của phiên bản cũ chưa được xác minh đầy đủ trong mười sách đã cung cấp. Tạm ngừng hiển thị kết quả để không gán nhầm nguồn.")
-        Button(onClick=goClassical,modifier=Modifier.fillMaxWidth()){Text("Tra luận mạng theo Đại Diệc Toàn Bộ")}
-    }
-}
-
 @Composable private fun AdviceSection(advice:ClassicalAdvice.Advice?){
     HorizontalDivider()
     Text("Lời khuyên · Dưỡng cát, tránh hung",color=Gold,fontSize=18.sp)
