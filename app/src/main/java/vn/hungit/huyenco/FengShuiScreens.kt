@@ -79,6 +79,7 @@ private fun validYear(s:String)=s.toIntOrNull()?.takeIf{it in 1900..2099}
     var sex by rememberSaveable{mutableStateOf(FengShuiEngine.Sex.MALE.name)}
     val y=validYear(year)
     Panel{
+        ProfilePicker{p->year=VietCalendar.fromSolar(java.time.LocalDate.ofEpochDay(p.day)).year.toString();sex=if(p.male)FengShuiEngine.Sex.MALE.name else FengShuiEngine.Sex.FEMALE.name}
         YearField("Năm sinh âm lịch (1900–2099)",year){year=it}
         SexChoice(sex){sex=it}
         Text("Nhập năm âm lịch đã xác định. Nếu sinh trước Tết, dùng năm âm lịch trước; trường phái Lập Xuân có thể khác.",color=Muted,fontSize=12.sp)
@@ -223,6 +224,7 @@ private fun cm(mm:BigDecimal)=mm.movePointLeft(1).stripTrailingZeros().toPlainSt
     val b=validYear(birth);val y=validYear(year)
     val result=if(b!=null&&y!=null&&y-b+1 in 10..150)FengShuiEngine.houseAge(b,y)else null
     Panel{
+        ProfilePicker{p->birth=VietCalendar.fromSolar(java.time.LocalDate.ofEpochDay(p.day)).year.toString()}
         YearField("Năm sinh âm lịch",birth){birth=it}
         YearField("Năm âm lịch dự định làm nhà",year){year=it}
         if(result!=null){
@@ -253,10 +255,14 @@ private fun cm(mm:BigDecimal)=mm.movePointLeft(1).stripTrailingZeros().toPlainSt
     var sb by rememberSaveable{mutableStateOf(FengShuiEngine.Sex.FEMALE.name)}
     val y1=validYear(a);val y2=validYear(b)
     Panel{
-        Text("Người thứ nhất",color=Gold);YearField("Năm sinh âm lịch",a){a=it};SexChoice(sa){sa=it}
+        Text("Người thứ nhất",color=Gold)
+        ProfilePicker{p->a=VietCalendar.fromSolar(java.time.LocalDate.ofEpochDay(p.day)).year.toString();sa=if(p.male)FengShuiEngine.Sex.MALE.name else FengShuiEngine.Sex.FEMALE.name}
+        YearField("Năm sinh âm lịch",a){a=it};SexChoice(sa){sa=it}
         if(y1!=null)PalaceSummary(y1,sa)
         HorizontalDivider()
-        Text("Người thứ hai",color=Gold);YearField("Năm sinh âm lịch",b){b=it};SexChoice(sb){sb=it}
+        Text("Người thứ hai",color=Gold)
+        ProfilePicker{p->b=VietCalendar.fromSolar(java.time.LocalDate.ofEpochDay(p.day)).year.toString();sb=if(p.male)FengShuiEngine.Sex.MALE.name else FengShuiEngine.Sex.FEMALE.name}
+        YearField("Năm sinh âm lịch",b){b=it};SexChoice(sb){sb=it}
         if(y2!=null)PalaceSummary(y2,sb)
     }
     if(y1!=null&&y2!=null)Panel{
