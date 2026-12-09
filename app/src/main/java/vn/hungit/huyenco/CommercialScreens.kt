@@ -77,7 +77,7 @@ import java.util.Locale
 @Composable internal fun CommercialHome(go:(String)->Unit){
     val context=LocalContext.current
     val date=todayVN()
-    val facts=remember(date){runCatching{AuspiciousEngine.day(date)}.getOrNull()}
+    val lunar=remember(date){runCatching{VietCalendar.fromSolar(date)}.getOrNull()}
     val profiles=remember{runCatching{PersonalStore(context).profiles()}.getOrDefault(emptyList())}
     val events=remember{runCatching{PersonalStore(context).events().filter{it.day>=date.toEpochDay()}}.getOrDefault(emptyList())}
     Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
@@ -100,12 +100,12 @@ import java.util.Locale
             }
             Text(date.format(DateTimeFormatter.ofPattern("EEEE · dd/MM/yyyy",Locale("vi","VN"))),color=Color(0xFFDFE5D9),fontSize=14.sp)
             Row(verticalAlignment=Alignment.Bottom,horizontalArrangement=Arrangement.spacedBy(10.dp)){
-                Text(facts?.lunar?.let{"${it.day}/${it.month}"}?:"—",color=Color(0xFFD8B779),fontSize=44.sp,fontWeight=FontWeight.SemiBold)
+                Text(lunar?.let{"${it.day}/${it.month}"}?:"—",color=Color(0xFFD8B779),fontSize=44.sp,fontWeight=FontWeight.SemiBold)
                 Text("Âm lịch",color=Color(0xFFDFE5D9),modifier=Modifier.padding(bottom=8.dp))
             }
-            if(facts!=null){
-                Text(facts.canChi+" · Trực "+AuspiciousEngine.officers[facts.officer],color=Color(0xFFF4E8D2))
-                Text((if(facts.isGood)"Hoàng đạo" else "Hắc đạo")+" · "+VietCalendar.term(date.atTime(12,0)),color=Color(0xFFB2C1AF),fontSize=13.sp)
+            if(lunar!=null){
+                Text(ClassicEngine.years[VietCalendar.dayIndex(date)],color=Color(0xFFF4E8D2))
+                Text(VietCalendar.term(date.atTime(12,0)),color=Color(0xFFB2C1AF),fontSize=13.sp)
             }
         }
     }
@@ -122,7 +122,7 @@ import java.util.Locale
         OutlinedButton(onClick={go("personal")},modifier=Modifier.fillMaxWidth()){Text("Quản lý cá nhân")}
     }
 }
-@Composable internal fun ExploreScreen(go:(String)->Unit,openSource:(SourceBook,Int)->Unit){
+@Composable internal fun ExploreScreen(go:(String)->Unit){
     Header("Khám phá","Tất cả công cụ và nội dung tra cứu")
     var q by rememberSaveable{mutableStateOf("")}
     OutlinedTextField(q,{q=it.take(150)},singleLine=true,modifier=Modifier.fillMaxWidth(),
@@ -145,19 +145,9 @@ import java.util.Locale
             }
         }
     }
-    if(q.isNotBlank()){
-        val topics=remember(q){PhysiognomyCatalog.topics.filter{PhysiognomyCatalog.matches(q,it.title,it.aliases)}.take(8)}
-        val dreams=remember(q){DreamCatalog.search(q).filter{PhysiognomyCatalog.matches(q,it.title,it.keywords)||q.trim().split(" ").size>1}.take(6)}
-        if(topics.isNotEmpty()||dreams.isNotEmpty()){
-            SectionHeading("Chỉ mục cổ thư")
-            Panel{
-                topics.forEach{t->TextButton(onClick={openSource(SourceBook.TUONG,t.pdfPage)}){Text(t.title+" · tr. "+t.printedStart)}}
-                dreams.forEach{t->TextButton(onClick={openSource(SourceBook.MONG,t.pdfPage)}){Text(t.title+" · tr. "+t.printedPage)}}
-            }
-        }
-        if(found.isEmpty()&&topics.isEmpty()&&dreams.isEmpty())Text("Không tìm thấy. Thử từ khóa ngắn hơn.",color=Muted)
-    }
-    Text("Tìm kiếm theo tên, từ khóa và chỉ mục; không tìm toàn văn PDF.",style=MaterialTheme.typography.bodySmall,color=Muted)
+    if(found.isEmpty())Text("Không tìm thấy chức năng đã có.",color=Muted)
+    OutlinedButton(onClick={go("library")},modifier=Modifier.fillMaxWidth()){Text("Danh sách nội dung chưa có")}
+
 }
 
 @Composable internal fun DetailDisclosure(title:String,content:@Composable ColumnScope.()->Unit){
