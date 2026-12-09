@@ -32,7 +32,7 @@ object DaiDiecDestiny {
         Star("Vân Hớn","Sách luận sao tương đối nhẹ, nhưng có khẩu thiệt, hao tài, tranh tụng; kỵ tháng Tư và tháng Tám, khuyên nhịn nóng giận.",29,15,"Nam","Đỏ","23"),
         Star("Thái Dương","Sách luận tháng Sáu và tháng Mười có tiền vào; sao tốt nhưng nếu vận hoặc hạn nặng vẫn phải dè chừng. Bản này ghi Thái Dương thuộc Mộc, mùa Thu bị khắc.",27,12,"Đông","Xanh","23"),
         Star("Kế Đô","Sách luận tháng Ba và tháng Chín nhiều lo buồn; nữ nặng hơn nam, có hao tán và đau ốm. Khuyên phòng ngừa, thi ân bố đức.",18,20,"Tây","Vàng","23–24"),
-        Star("Thái Âm","Bản sách luận nam ít nặng, nữ có khẩu thiệt; nhắc đau mắt, trặc tay, treo giò, hao tài tổn sức, bất hòa và vu oan. Không tự đổi thành sao đại cát.",26,7,"Tây","Vàng","24"),
+        Star("Thái Âm","Bản sách luận nam ít nặng, nữ có khẩu thiệt; nhắc chuyện đau mắt, trặc tay, trẹo giò trong câu ghi tránh khỏi, cùng hao tài tổn sức, bất hòa và vu oan. Không tự đổi thành sao đại cát.",26,7,"Tây","Vàng","24"),
         Star("Mộc Đức","Sách luận tháng Mười và tháng Chạp có tin mừng, được người giúp, làm ăn có đường. Sao tốt nhưng nếu gặp hạn nặng không nên khinh thường.",25,20,"Đông","Xanh","24")
     )
     data class Limit(val name:String,val summary:String)
@@ -48,14 +48,23 @@ object DaiDiecDestiny {
         Limit("Diêm Vương","Sách nhắc thưa kiện, văn thơ; khuyên phòng ngừa.")
     )
     data class AgeReading(val index:Int,val palace:String,val element:String,val truc:String,val summary:String,val pages:String)
-    // Bài 11: only six sections already read in full, no placeholder predictions.
+    // Bài 11: only the fifteen sections read in full, no placeholder predictions.
     val ages=listOf(
         AgeReading(0,"Chấn","Kim","Bế","Sách luận sanh mùa Thu, tháng Ba, Sáu, Chạp thì thuận hơn; các tháng khác dễ lận đận. Biết nhiều nghề, duyên đầu lỡ dở, khó nhờ anh em bạn hữu, có thể xa quê. Tiền vận làm của khó giữ, hậu vận ấm no. Sách khuyên tích đức.","26"),
         AgeReading(1,"Tốn","Kim","Kiến","Sách luận tháng Bảy, Tám, Sáu, Chạp, Ba được mùa. Lỗi sanh có của vẫn cực thân; khó nhờ anh em, được người ngoài giúp. Duyên đầu lỡ dở, hay giúp người nhưng dễ bị phụ ơn. Đặng sanh về sau có đất điền, lỗi sanh vất vả.","27"),
         AgeReading(2,"Khảm","Hỏa","Định","Sách luận mùa Xuân, Hạ ấm no thanh nhàn; Thu, Đông lỗi sanh cực nhọc lo âu. Lời cổ nhắc mưu trí, khó hòa hợp anh em, sống chung dễ xích mích; xa quê có thể lập cơ nghiệp. Có những lời luận riêng nam nữ theo quan niệm thời sách.","27"),
         AgeReading(3,"Càn","Hỏa","Chấp","Sách dùng tượng lửa lư nhang mau nguội, luận nóng giận rồi dịu. Nhắc duyên đầu lỡ dở, giúp người dễ gặp phụ ơn. Đặng sanh trước sang giàu, lỗi sanh có của tiêu hao; tiền vận lao khổ, hậu vận nhờ cháu con, trải nhiều hiểm nguy.","28"),
         AgeReading(4,"Đoài","Mộc","Thâu","Sách luận Đông, Xuân thuận mùa, Thu bị Kim khắc, Hạ chẳng an; có của vẫn cực thân. Khó nhờ họ hàng, người ngoài giúp; nhắc đường hôn phối trắc trở, biết nhiều nghề, phiêu lưu xa quê. Đặng sanh về sau có ruộng vườn, đất điền.","28–29"),
-        AgeReading(5,"Cấn","Mộc","Khai","Sách luận Đông, Xuân thuận mùa, Hạ, Thu lỗi sanh vất vả; nhắc qua nguy nhờ quý nhân. Lời cổ nói sáng láng, thông minh, giúp người, khó hòa với anh em. Tiền vận chưa biết nên hư, hậu vận khá hơn và có của dư; khuyên ngay thẳng.","29")
+        AgeReading(5,"Cấn","Mộc","Khai","Sách luận Đông, Xuân thuận mùa, Hạ, Thu lỗi sanh vất vả; nhắc qua nguy nhờ quý nhân. Lời cổ nói sáng láng, thông minh, giúp người, khó hòa với anh em. Tiền vận chưa biết nên hư, hậu vận khá hơn và có của dư; khuyên ngay thẳng.","29"),
+        AgeReading(6,"Ly","Thổ","Mãn","Sách luận mùa Hạ và các tháng Chạp, Chín, Ba thuận hơn; Xuân, Thu, Đông có lời luận lao đao, đặc biệt tháng Giêng, Hai. Nhắc duyên đầu trắc trở, thuở nhỏ long đong, giúp tiền dễ bị phụ ơn. Đặng sanh có điền sản, lỗi sanh nhiều khổ não; sách cũng nhắc đường công danh.","29–30"),
+        AgeReading(7,"Khảm","Thổ","Bình","Mùa Hạ và các tháng Chạp, Chín, Ba được sách luận thuận; tháng Giêng, Hai bị Mộc khắc Thổ. Nhắc anh em ở gần dễ gây gổ, tình duyên trắc trở, xa quê lập nghiệp. Tiền vận của khó bền, hậu vận mới khá vững; đặng sanh và lỗi sanh có cảnh ngộ khác nhau.","30"),
+        AgeReading(8,"Khôn","Kim","Nguy","Sách luận mùa Thu, tháng Chạp, Sáu, Ba thuận; lỗi sanh vất vả. Duyên tình ban đầu trắc trở, anh em xung khắc; sách nhắc ly hương học tập, khoảng ba mươi phát tài, sau có đất điền. Lời riêng thiên về lập nghiệp xa quê và ở thôn quê.","31"),
+        AgeReading(9,"Chấn","Kim","Thành","Mùa Thu được luận thuận, tháng Tư, Năm Hỏa khắc Kim. Sách nhắc tiền vận làm có rồi tan, hậu vận có của mới an; trung niên có chuyển biến nếu có chí. Nhắc anh em xung khắc và có khi chịu hàm oan; khuyên ở nhân đức.","31–32"),
+        AgeReading(10,"Càn","Hỏa","Kiến","Sách ví Hỏa như lửa đầu núi; Xuân Hạ thuận, Thu Đông lỗi sanh. Thuở nhỏ có lời luận đau ốm, hôn duyên ban đầu lỡ dở, anh em không hòa. Có chí làm nên, công danh vững bền; sách khuyên chứa đức và ngay thẳng.","32"),
+        AgeReading(11,"Đoài","Hỏa","Trừ","Xuân Hạ thuận mùa, Thu Đông lỗi sanh; sách nhắc anh em bất hòa, xa quê học nghề mới nên. Thuở đầu của khó giữ, tình duyên và bạn hữu không bền; về khoảng bốn mươi tuổi trở lên có lời luận làm ăn vững hơn.","32–33"),
+        AgeReading(12,"Cấn","Thủy","Thành","Sách ví mạng Thủy là nước sông; Thu Đông thuận mùa, Xuân Hạ lỗi sanh. Nhắc rộng rãi giúp tiền nhưng dễ gặp phụ ơn, anh em xung khắc, duyên đầu trắc trở. Xa quê học tập mới nên, có đường công danh; lỗi sanh tuy có của vẫn lo lắng.","33"),
+        AgeReading(13,"Ly","Thủy","Thâu","Thu Đông được luận thuận, Xuân Hạ lỗi sanh lao lực. Sách nhắc thuở nhỏ gặp hiểm nguy, anh em hoặc gia đạo trắc trở; tiền vận vài lần có của rồi tan, hậu vận mới giữ được của và lập nhà cửa an nhàn.","33–34"),
+        AgeReading(14,"Khảm","Thổ","Khai","Sách luận Thổ vượng tứ quý, mùa Hạ thuận, Xuân lỗi số. Nhắc hôn duyên lỡ dở, anh em xung khắc, xa quê lập nghiệp; giúp tiền dễ bị phụ ơn, tiền vận khó tụ của, hậu vận mới lập cơ nghiệp. Khuyên ở nhân đức, tránh tàn ác.","34")
     )
     fun age(index:Int)=ages.firstOrNull{it.index==index}
 }
