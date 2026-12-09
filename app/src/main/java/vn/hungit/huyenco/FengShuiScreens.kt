@@ -46,7 +46,7 @@ private enum class FengTab(val title:String){ HOUSE("Hướng nhà"), COMPASS("L
     val holder=androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     holder.SaveableStateProvider(name){
         when(tab){
-            FengTab.HOUSE->HouseDirection()
+            FengTab.HOUSE->ClassicalDirectionPanel()
             FengTab.COMPASS->CompassScreen()
             FengTab.RULER->RulerScreen()
             FengTab.AGE->HouseAgeScreen()
@@ -185,6 +185,7 @@ private fun validYear(s:String)=s.toIntOrNull()?.takeIf{it in 1900..2099}
         if(!manual&&unreliable)Text("Cảm biến có độ tin cậy thấp. Hiệu chỉnh theo hình số 8, tránh kim loại và nam châm.",color=Bad,fontSize=13.sp)
         Text(if(manual)"Chế độ nhập tay, không phải số đo cảm biến." else "Phương vị theo Bắc từ. Đặt điện thoại nằm ngang, hướng cạnh trên về phía cần đo; không dùng làm thiết bị khảo sát xây dựng.",color=Muted,fontSize=12.sp)
     }
+    ClassicalDirectionPanel(bearing)
 }
 private fun cm(mm:BigDecimal)=mm.movePointLeft(1).stripTrailingZeros().toPlainString().replace('.',',')
 @Composable private fun RulerScreen(){
