@@ -118,7 +118,8 @@ class MainActivity:ComponentActivity(){
                     "calendar"->CalendarScreen{d->auspiciousDay=d.toEpochDay();auspiciousBack="calendar";page="auspicious:GENERAL"}
                     "auspicious"->key(auspiciousDay){ClassicalDayScreen(auspiciousDay,sub)}
                     "elements"->ElementsScreen()
-                    "destiny"->key(profileLaunch){DestinyScreen(profile,sub?.toIntOrNull()?:0)}
+                    "destiny"->UnverifiedChartScreen{go("classicaldestiny")}
+                    "classicaldestiny"->DaiDiecDestinyScreen()
                     "fengshui"->FengShuiScreen(sub){openSource(SourceBook.BOI,it,page)}
                     "physiognomy"->PhysiognomyScreen(sub){openSource(SourceBook.TUONG,it,page)}
                     "index"->WeightIndexScreen{openSource(SourceBook.SO,it,page)}
