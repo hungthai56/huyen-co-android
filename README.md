@@ -94,3 +94,4 @@ Mỗi lần nâng cấp tăng APP_VERSION_CODE và APP_VERSION_NAME trong gradle
 - [Đợt Đại Diệc 1](docs/DAI_DIEC_SOURCE_1.md): hai phép cân lượng độc lập, 50 lời lược giải mới, đối chiếu 6 trọng lượng khác nhau; không bắt tải PDF để xem kết quả. Chưa build hay phát hành.
 - [Đợt Đại Diệc 2](docs/DAI_DIEC_SOURCE_2.md): bốn mùa sanh, 9 sao, 8 hạn và 6/60 lời luận tuổi; tạm khóa lá số chưa đủ nguồn. Chưa build hoặc phát hành.
 - [Đợt Đại Diệc 3](docs/DAI_DIEC_SOURCE_3.md): 15/60 tuổi, lời khuyên riêng 9 sao/2 hạn/4 tuổi, nghi thức dân gian tự nguyện. Chưa build hoặc phát hành.
+- [Đợt Đại Diệc 4](docs/DAI_DIEC_SOURCE_4.md): 28/60 tuổi, 12 tuổi có lời khuyên riêng; đối chiếu bài 11 trang in 35–42. Chưa build hoặc phát hành.
