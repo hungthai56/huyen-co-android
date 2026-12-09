@@ -27,16 +27,19 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-internal val Ink=Color(0xFF10241F)
-internal val Jade=Color(0xFF20382F)
-internal val Gold=Color(0xFFD8B779)
-internal val Paper=Color(0xFFF4E8D2)
-internal val Muted=Color(0xFFB2C1AF)
 class MainActivity:ComponentActivity(){
     override fun onCreate(savedInstanceState:Bundle?){
         super.onCreate(savedInstanceState)
+        initPalette(this)
         setContent{
-            MaterialTheme(colorScheme=darkColorScheme(primary=Gold,onPrimary=Ink,background=Ink,onBackground=Paper,surface=Jade,onSurface=Paper,secondary=Muted)){
+            CommercialTheme{
+                val dark=UiPalette.dark
+                SideEffect{
+                    androidx.core.view.WindowCompat.getInsetsController(window,window.decorView).apply{
+                        isAppearanceLightStatusBars=!dark
+                        isAppearanceLightNavigationBars=!dark
+                    }
+                }
                 HuyenCo()
             }
         }
@@ -54,6 +57,24 @@ class MainActivity:ComponentActivity(){
     var sourcePage by rememberSaveable{mutableIntStateOf(1)}
     var sourceBack by rememberSaveable{mutableStateOf("library")}
     val stateHolder=androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    var featureBack by rememberSaveable{mutableStateOf("home")}
+    val roots=listOf("home","calendar","explore","library","personal")
+    val base=page.substringBefore(":")
+    val sub=page.substringAfter(":","").ifEmpty{null}
+    fun go(route:String){
+        if(page in roots)featureBack=page
+        if(route.substringBefore(":")=="auspicious"){auspiciousDay=null;auspiciousBack=featureBack}
+        if(route.substringBefore(":") in listOf("weight","destiny")){profileId=null;profileLaunch++}
+        page=route
+    }
+    fun back(){
+        page=when(base){
+            "source"->sourceBack
+            "index"->if(featureBack=="explore")"explore" else "library"
+            "auspicious"->auspiciousBack
+            else->if(page in roots)"home" else featureBack
+        }
+    }
     fun openSource(book:SourceBook,p:Int,back:String){
         bookName=book.name;sourcePage=p;sourceBack=back;page="source"
     }
@@ -70,106 +91,53 @@ class MainActivity:ComponentActivity(){
             confirmButton={TextButton(onClick={showUpdate=false;page="settings"}){Text("Cập nhật")}},
             dismissButton={TextButton(onClick={showUpdate=false}){Text("Để sau")}})
     }
-    BackHandler(page!="home"){page=if(page=="source")sourceBack else if(page=="index")"library" else if(page=="auspicious")auspiciousBack else "home"}
+    BackHandler(page!="home"){back()}
     Scaffold(containerColor=Ink,bottomBar={
-        NavigationBar(containerColor=Jade){
-            listOf(Triple("home","⌂","Trang chủ"),Triple("calendar","▦","Lịch"),Triple("library","冊","Cổ thư"),Triple("personal","♙","Cá nhân"),Triple("settings","⚙","Cài đặt")).forEach{(id,symbol,label)->
-                NavigationBarItem(selected=page==id,onClick={page=id},icon={Text(symbol,fontSize=22.sp)},label={Text(label)})
+        NavigationBar(containerColor=Jade,tonalElevation=0.dp){
+            listOf(Triple("home","home","Trang chủ"),Triple("calendar","calendar","Lịch"),Triple("explore","grid","Khám phá"),Triple("library","book","Cổ thư"),Triple("personal","person","Cá nhân")).forEach{(id,symbol,label)->
+                val active=if(page in roots)page==id else if(base=="source")sourceBack.substringBefore(":")==id else featureBack==id
+                NavigationBarItem(selected=active,onClick={page=id;featureBack=id},
+                    icon={AppIcon(symbol,color=if(active)Gold else Muted)},label={Text(label,fontSize=10.sp)},
+                    colors=NavigationBarItemDefaults.colors(indicatorColor=Gold.copy(alpha=.13f),selectedTextColor=Gold,unselectedTextColor=Muted))
             }
         }
     }){padding->
-        stateHolder.SaveableStateProvider(page){ Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal=20.dp,vertical=18.dp),verticalArrangement=Arrangement.spacedBy(16.dp)){
-            if(page!="home")TextButton(onClick={page=if(page=="source")sourceBack else if(page=="index")"library" else if(page=="auspicious")auspiciousBack else "home"}){Text("‹ Quay lại")}
-            when(page){
-                "home"->Home{if(it=="auspicious"){auspiciousDay=null;auspiciousBack="home"};if(it=="weight"||it=="destiny"){profileId=null;profileLaunch++};page=it}
-                "weight"->key(profileLaunch){WeightScreen(profile){openSource(SourceBook.SO,it,"weight")}}
-                "calendar"->CalendarScreen{d->auspiciousDay=d.toEpochDay();auspiciousBack="calendar";page="auspicious"}
-                "auspicious"->key(auspiciousDay){AuspiciousScreen(auspiciousDay)}
-                "elements"->ElementsScreen()
-                "destiny"->key(profileLaunch){DestinyScreen(profile)}
-                "fengshui"->FengShuiScreen{openSource(SourceBook.BOI,it,"fengshui")}
-                "physiognomy"->PhysiognomyScreen{openSource(SourceBook.TUONG,it,"physiognomy")}
-                "index"->WeightIndexScreen{openSource(SourceBook.SO,it,"index")}
-                "source"->key(bookName,sourcePage){SourceReader(SourceBook.valueOf(bookName),sourcePage)}
-                "cast"->OracleScreen{openSource(SourceBook.BOI,it,"cast")}
-                "dream"->DreamScreen{openSource(SourceBook.MONG,it,"dream")}
-                "library"->LibraryScreen({b->openSource(b,1,"library")},{page="index"},{page="physiognomy"},{page="dream"},{page="cast"})
-                "personal"->PersonalScreen({b,p->openSource(b,p,"personal")},{p->profileId=p.id;profileLaunch++;page="destiny"},{p->profileId=p.id;profileLaunch++;page="weight"},{d->auspiciousDay=d;auspiciousBack="personal";page="auspicious"})
-                "settings"->SettingsScreen(offeredRelease)
+        stateHolder.SaveableStateProvider(page){
+            Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(horizontal=16.dp,vertical=14.dp),verticalArrangement=Arrangement.spacedBy(12.dp)){
+                if(page !in roots)Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
+                    IconButton(onClick={back()}){AppIcon("back")}
+                    Text("Quay lại",color=Muted,style=MaterialTheme.typography.labelLarge)
+                }
+                when(base){
+                    "home"->CommercialHome(::go)
+                    "explore"->ExploreScreen(::go){b,p->openSource(b,p,"explore")}
+                    "weight"->key(profileLaunch){WeightScreen(profile){openSource(SourceBook.SO,it,page)}}
+                    "calendar"->CalendarScreen{d->auspiciousDay=d.toEpochDay();auspiciousBack="calendar";page="auspicious:GENERAL"}
+                    "auspicious"->key(auspiciousDay){AuspiciousScreen(auspiciousDay,sub)}
+                    "elements"->ElementsScreen()
+                    "destiny"->key(profileLaunch){DestinyScreen(profile,sub?.toIntOrNull()?:0)}
+                    "fengshui"->FengShuiScreen(sub){openSource(SourceBook.BOI,it,page)}
+                    "physiognomy"->PhysiognomyScreen(sub){openSource(SourceBook.TUONG,it,page)}
+                    "index"->WeightIndexScreen{openSource(SourceBook.SO,it,page)}
+                    "source"->key(bookName,sourcePage){SourceReader(SourceBook.valueOf(bookName),sourcePage)}
+                    "cast"->OracleScreen{openSource(SourceBook.BOI,it,page)}
+                    "dream"->DreamScreen{openSource(SourceBook.MONG,it,page)}
+                    "library"->LibraryScreen({b->openSource(b,1,"library")},{go("index")},{go("physiognomy:FACE")},{go("dream")},{go("cast")})
+                    "personal"->PersonalScreen({b,p->openSource(b,p,"personal")},{p->profileId=p.id;profileLaunch++;featureBack="personal";page="destiny:0"},{p->profileId=p.id;profileLaunch++;featureBack="personal";page="weight"},{d->auspiciousDay=d;auspiciousBack="personal";page="auspicious:GENERAL"})
+                    "settings"->SettingsScreen(offeredRelease)
+                }
             }
-        } }
+        }
     }
 }
 @Composable internal fun Panel(content:@Composable ColumnScope.()->Unit){
-    Card(colors=CardDefaults.cardColors(containerColor=Jade),shape=RoundedCornerShape(20.dp),modifier=Modifier.fillMaxWidth()){
-        Column(Modifier.padding(18.dp),verticalArrangement=Arrangement.spacedBy(9.dp),content=content)
+    Card(colors=CardDefaults.cardColors(containerColor=Jade),shape=RoundedCornerShape(18.dp),border=androidx.compose.foundation.BorderStroke(1.dp,UiPalette.outline),modifier=Modifier.fillMaxWidth()){
+        Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(10.dp),content=content)
     }
 }
 @Composable internal fun Header(title:String,subtitle:String){
-    Text(title,color=Gold,fontSize=30.sp,fontWeight=FontWeight.SemiBold)
+    Text(title,color=Paper,style=MaterialTheme.typography.headlineSmall)
     Text(subtitle,color=Muted,fontSize=14.sp)
-}
-@Composable private fun Home(go:(String)->Unit){
-    Header("HUYỀN CƠ","Tinh hoa huyền học phương Đông")
-    Panel{
-        Text("今日   ·   HÔM NAY",color=Gold,fontSize=12.sp)
-        val date=todayVN()
-        val lunar=remember(date){VietCalendar.fromSolar(date)}
-        Text(date.format(DateTimeFormatter.ofPattern("EEEE, dd/MM/yyyy",Locale("vi","VN"))),fontSize=21.sp)
-        Text("Âm lịch: "+lunar.label(),fontSize=18.sp,color=Gold)
-        Text("Ngày "+ClassicEngine.years[VietCalendar.dayIndex(date)]+" · "+VietCalendar.term(date.atTime(12,0)),color=Muted)
-        OutlinedButton(onClick={go("calendar")},modifier=Modifier.fillMaxWidth()){Text("Xem lịch âm dương")}
-    }
-    Text("Khám phá",fontSize=21.sp,fontWeight=FontWeight.Medium)
-    Panel{
-        Text("吉 日",color=Gold,fontSize=27.sp)
-        Text("Vạn sự cát hung",fontSize=21.sp)
-        Text("Chọn ngày cưới hỏi, động thổ, nhập trạch và việc lớn.",color=Muted)
-        Button(onClick={go("auspicious")},modifier=Modifier.fillMaxWidth()){Text("Tìm ngày tốt")}
-    }
-    Panel{
-        Text("秤 骨",color=Gold,fontSize=27.sp)
-        Text("Cân xương luận số",fontSize=21.sp)
-        Text("Tính theo năm, tháng, ngày và giờ sinh âm lịch.",color=Muted)
-        Button(onClick={go("weight")},modifier=Modifier.fillMaxWidth()){Text("Xem cân xương")}
-    }
-    Panel{
-        Text("紫 微 · 八 字",color=Gold,fontSize=27.sp)
-        Text("Tử vi & Bát tự",fontSize=21.sp)
-        Text("Lập lá số 12 cung, tứ trụ, thập thần và đại vận.",color=Muted)
-        Button(onClick={go("destiny")},modifier=Modifier.fillMaxWidth()){Text("Lập lá số")}
-    }
-    Panel{
-        Text("相 法",color=Gold,fontSize=27.sp)
-        Text("Nhân tướng học",fontSize=21.sp)
-        Text("Bản đồ bộ vị, 12 cung, nốt ruồi và vân bàn tay.",color=Muted)
-        Button(onClick={go("physiognomy")},modifier=Modifier.fillMaxWidth()){Text("Khám phá nhân tướng")}
-    }
-    Panel{
-        Text("五 色",color=Gold,fontSize=27.sp)
-        Text("Ngũ sắc chiêm vận",fontSize=21.sp)
-        Text("Gieo ba lượt, tra đủ 125 quẻ theo mục lục cổ thư.",color=Muted)
-        Button(onClick={go("cast")},modifier=Modifier.fillMaxWidth()){Text("Gieo quẻ")}
-    }
-    Panel{
-        Text("夢 占",color=Gold,fontSize=27.sp)
-        Text("Giải mã giấc mơ",fontSize=21.sp)
-        Text("27 nhóm mộng theo cổ thư và nhật ký riêng tư.",color=Muted)
-        Button(onClick={go("dream")},modifier=Modifier.fillMaxWidth()){Text("Tra cứu giấc mơ")}
-    }
-    Panel{
-        Text("風 水",color=Gold,fontSize=27.sp)
-        Text("Phong thủy & Hợp tuổi",fontSize=21.sp)
-        Text("Hướng nhà, la bàn, thước Lỗ Ban, tuổi làm nhà và nạp âm.",color=Muted)
-        Button(onClick={go("fengshui")},modifier=Modifier.fillMaxWidth()){Text("Khám phá phong thủy")}
-    }
-    Panel{
-        Text("Can chi & Ngũ hành",fontSize=21.sp,color=Gold)
-        Text("Tra cứu 10 thiên can, 12 địa chi, âm dương và ngũ hành.",color=Muted)
-        OutlinedButton(onClick={go("elements")},modifier=Modifier.fillMaxWidth()){Text("Tra cứu")}
-    }
-    OutlinedButton(onClick={go("library")},modifier=Modifier.fillMaxWidth()){Text("Khám phá thư viện cổ thư")}
-    Text("Nội dung theo quan niệm cổ truyền, dùng để tham khảo.",fontSize=12.sp,color=Muted)
 }
 @Composable private fun Choice(label:String,options:List<String>,selected:Int,onChange:(Int)->Unit){
     var open by remember{mutableStateOf(false)}
@@ -277,6 +245,7 @@ class MainActivity:ComponentActivity(){
     var busy by remember{mutableStateOf(false)}
     var message by remember{mutableStateOf("")}
     var release by remember(initialRelease){mutableStateOf(initialRelease)}
+    AppearancePanel()
     Panel{
         Text("Cập nhật ứng dụng",color=Gold,fontSize=20.sp)
         Text("Kiểm tra phiên bản chính thức từ GitHub.",color=Muted)
