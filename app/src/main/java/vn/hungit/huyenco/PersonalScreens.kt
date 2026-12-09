@@ -46,6 +46,24 @@ import java.time.ZoneOffset
         2->Bookmarks(store,openSource)
         3->Backup(store)
     }
+    if(tab==0){
+        WidgetSetup()
+    }
+}
+@Composable private fun WidgetSetup(){
+    val context=LocalContext.current
+    val manager=android.appwidget.AppWidgetManager.getInstance(context)
+    var message by remember{mutableStateOf("")}
+    Panel{
+        Text("Widget lịch âm",color=Gold,fontSize=20.sp)
+        Text("Xem lịch âm, can chi và giờ hoàng đạo ngay trên màn hình chính.",color=Muted)
+        if(manager.isRequestPinAppWidgetSupported)OutlinedButton(onClick={
+            val ok=runCatching{manager.requestPinAppWidget(android.content.ComponentName(context,LunarWidget::class.java),null,null)}.getOrDefault(false)
+            message=if(ok)"Xác nhận thêm widget trên màn hình điện thoại." else "Hãy thêm widget từ menu màn hình chính."
+        },modifier=Modifier.fillMaxWidth()){Text("Thêm widget")}
+        else Text("Nhấn giữ màn hình chính → Widget → Huyền Cơ.",color=Muted)
+        if(message.isNotBlank())Text(message,color=Muted,fontSize=12.sp)
+    }
 }
 @Composable private fun Profiles(store:PersonalStore,openChart:(BirthProfile)->Unit,openWeight:(BirthProfile)->Unit){
     var rev by remember{mutableIntStateOf(0)}
