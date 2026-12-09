@@ -32,7 +32,7 @@ object DaiDiecDestiny {
         Star("Vân Hớn","Sách luận sao tương đối nhẹ, nhưng có khẩu thiệt, hao tài, tranh tụng; kỵ tháng Tư và tháng Tám, khuyên nhịn nóng giận.",29,15,"Nam","Đỏ","23"),
         Star("Thái Dương","Sách luận tháng Sáu và tháng Mười có tiền vào; sao tốt nhưng nếu vận hoặc hạn nặng vẫn phải dè chừng. Bản này ghi Thái Dương thuộc Mộc, mùa Thu bị khắc.",27,12,"Đông","Xanh","23"),
         Star("Kế Đô","Sách luận tháng Ba và tháng Chín nhiều lo buồn; nữ nặng hơn nam, có hao tán và đau ốm. Khuyên phòng ngừa, thi ân bố đức.",18,20,"Tây","Vàng","23–24"),
-        Star("Thái Âm","Bản sách luận nam ít nặng, nữ có khẩu thiệt; nhắc chuyện đau mắt, trặc tay, trẹo giò trong câu ghi tránh khỏi, cùng hao tài tổn sức, bất hòa và vu oan. Không tự đổi thành sao đại cát.",26,7,"Tây","Vàng","24"),
+        Star("Thái Âm","Bản sách luận nam ít nặng, nữ có khẩu thiệt; bản in ghi khỏi bị đau mắt, trặc tay, trẹo giò; đồng thời luận hao tài tổn sức, bất hòa và vu oan. Không tự đổi thành sao đại cát.",26,7,"Tây","Vàng","24"),
         Star("Mộc Đức","Sách luận tháng Mười và tháng Chạp có tin mừng, được người giúp, làm ăn có đường. Sao tốt nhưng nếu gặp hạn nặng không nên khinh thường.",25,20,"Đông","Xanh","24")
     )
     data class Limit(val name:String,val summary:String)
