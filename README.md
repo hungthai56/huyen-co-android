@@ -70,7 +70,7 @@ Mở Windows PowerShell bình thường, tải công cụ từ commit cố đị
 
 ```powershell
 $script = Join-Path $env:TEMP 'Setup-AndroidSigning.ps1'
-Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/hungthai56/huyen-co-android/6b286645e80a9d66ef2d3a280f245c0a88632699/tools/Setup-AndroidSigning.ps1' -OutFile $script
+Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/hungthai56/huyen-co-android/7591808bf035417952303cad3aff974c176f6bc7/tools/Setup-AndroidSigning.ps1' -OutFile $script
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script
 ```
 
