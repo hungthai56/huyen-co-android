@@ -15,8 +15,8 @@ import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-private val AuspiciousGreen=Color(0xFFA9D7AA)
-private val AuspiciousRed=Color(0xFFF0A19A)
+private val AuspiciousGreen get()=UiPalette.good
+private val AuspiciousRed get()=UiPalette.bad
 private val dateFormat=DateTimeFormatter.ofPattern("dd/MM/yyyy",Locale("vi","VN"))
 private fun verdictColor(v:AuspiciousEngine.Verdict)=when(v){
     AuspiciousEngine.Verdict.MATCH->AuspiciousGreen
@@ -42,10 +42,10 @@ private fun verdictColor(v:AuspiciousEngine.Verdict)=when(v){
     }
     if(expanded)Text("Giờ Tý hiển thị hai khoảng thuộc ngày dân sự đang xem; một số trường phái đổi ngày từ 23:00.",fontSize=12.sp,color=Muted)
 }
-@Composable internal fun AuspiciousScreen(initialDay:Long?=null){
+@Composable internal fun AuspiciousScreen(initialDay:Long?=null,initialEvent:String?=null){
     Header("Vạn sự cát hung","Chọn ngày giờ theo phong tục")
     var mode by rememberSaveable{mutableStateOf(initialDay==null)}
-    var eventName by rememberSaveable{mutableStateOf(AuspiciousEngine.Event.WEDDING.name)}
+    var eventName by rememberSaveable{mutableStateOf(AuspiciousEngine.Event.entries.firstOrNull{it.name==initialEvent}?.name?:AuspiciousEngine.Event.WEDDING.name)}
     val event=AuspiciousEngine.Event.valueOf(eventName)
     var selectedDay by rememberSaveable(initialDay){mutableStateOf(initialDay?:todayVN().toEpochDay())}
     val date=LocalDate.ofEpochDay(selectedDay)
