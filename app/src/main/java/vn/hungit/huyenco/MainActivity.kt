@@ -116,7 +116,7 @@ class MainActivity:ComponentActivity(){
                     "explore"->ExploreScreen(::go){b,p->openSource(b,p,"explore")}
                     "weight"->key(profileLaunch){WeightScreen(profile){openSource(SourceBook.SO,it,page)}}
                     "calendar"->CalendarScreen{d->auspiciousDay=d.toEpochDay();auspiciousBack="calendar";page="auspicious:GENERAL"}
-                    "auspicious"->key(auspiciousDay){AuspiciousScreen(auspiciousDay,sub)}
+                    "auspicious"->key(auspiciousDay){ClassicalDayScreen(auspiciousDay,sub)}
                     "elements"->ElementsScreen()
                     "destiny"->key(profileLaunch){DestinyScreen(profile,sub?.toIntOrNull()?:0)}
                     "fengshui"->FengShuiScreen(sub){openSource(SourceBook.BOI,it,page)}
