@@ -101,3 +101,4 @@ Mỗi lần nâng cấp tăng APP_VERSION_CODE và APP_VERSION_NAME trong gradle
 - [Đợt Đại Độn 1](docs/DAI_DON_SOURCE_1.md): Kim Lâu/Khoan Ốc theo sách, ngoại lệ và mâu thuẫn tuổi 56, bổ sung chi tiết Tam Tai và chín sao theo Tam Ngươn; tiêu chuẩn diễn giải đầy đủ ý. Chưa build hoặc phát hành.
 - [Đợt Ngũ sắc 1](docs/NGU_SAC_SOURCE_1.md): 16/125 lời luận chi tiết theo Sách Coi Bói, mở trực tiếp cả từ lịch sử; không bịa kết quả khi chưa có dữ liệu. Chưa build hoặc phát hành.
 - [Đợt Ngũ sắc 2](docs/NGU_SAC_SOURCE_2.md): 33/125 lời luận chi tiết; bổ sung quẻ 17–33, giữ nguyên điển tích và điều kiện, sửa nguồn trang quẻ 23. Chưa build hoặc phát hành.
+- [Đợt Ngũ sắc 3](docs/NGU_SAC_SOURCE_3.md): 50/125 quẻ có diễn giải chi tiết, hoàn thành hai nhóm Hồng và Hoàng; giữ điều kiện, điển tích và lời khuyên theo nguồn. Chưa build hoặc phát hành.
