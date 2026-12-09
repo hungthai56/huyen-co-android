@@ -1,5 +1,9 @@
 name: Android CI
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'gradle.properties'
   workflow_dispatch:
     inputs:
       publish:
@@ -43,7 +47,7 @@ jobs:
           name: HuyenCo-debug
           path: app/build/outputs/apk/debug/app-debug.apk
       - name: Prepare release signing
-        if: inputs.publish
+        if: github.event_name == 'push' || inputs.publish
         id: signing
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
