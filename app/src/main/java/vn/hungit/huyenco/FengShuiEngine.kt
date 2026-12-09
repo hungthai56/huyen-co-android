@@ -84,10 +84,17 @@ object FengShuiEngine {
                 val name=listOf("Thổ","Kim","Thủy","Mộc","Hỏa")[minOf(sa,sb)]
                 add(Relationship("Ngũ hợp thiên can","Hợp hóa "+name+" theo bảng; không xác định điều kiện hóa khí"))
             }
-            if(hasPair(ca,cb,sixHops))add(Relationship("Địa chi","Lục hợp"))
-            if(ca!=cb&&tamHop.any{ca in it&&cb in it})add(Relationship("Địa chi","Cùng nhóm Tam hợp (hai chi, chưa đủ bộ ba)"))
+            if(hasPair(ca,cb,sixHops)){
+                val i=sixHops.indexOfFirst{(x,y)->(ca==x&&cb==y)||(ca==y&&cb==x)}
+                val label=listOf("Thổ","Mộc","Hỏa","Kim","Thủy","Thái dương / Thái âm")[i]
+                add(Relationship("Địa chi","Lục hợp · "+label+" (bảng cổ thư)"))
+            }
+            if(ca!=cb&&tamHop.any{ca in it&&cb in it}){
+                val i=tamHop.indexOfFirst{ca in it&&cb in it}
+                add(Relationship("Địa chi","Cùng nhóm Tam hợp "+listOf("Thủy","Mộc","Hỏa","Kim")[i]+" (hai chi, chưa đủ bộ ba)"))
+            }
             if(Math.floorMod(ca-cb,12)==6)add(Relationship("Địa chi","Lục xung"))
-            if(hasPair(ca,cb,sixHarms))add(Relationship("Địa chi","Lục hại"))
+            if(hasPair(ca,cb,sixHarms))add(Relationship("Địa chi","Lục hại (bảng bổ sung đủ sáu cặp)"))
             if(ca==cb)add(Relationship("Địa chi","Đồng chi"))
             val punish=(ca==cb&&ca in setOf(4,6,9,11))||hasPair(ca,cb,listOf(0 to 3,2 to 5,5 to 8,8 to 2,1 to 10,10 to 7,7 to 1))
             if(punish)add(Relationship("Địa chi","Có quan hệ hình theo bảng cổ"))
