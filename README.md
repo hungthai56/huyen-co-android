@@ -99,3 +99,4 @@ Mỗi lần nâng cấp tăng APP_VERSION_CODE và APP_VERSION_NAME trong gradle
 - [Đợt Đại Diệc 6](docs/DAI_DIEC_SOURCE_6.md): hoàn thành 60/60 lời lược giải tuổi Can Chi, 34 tuổi có lời khuyên riêng; đối chiếu bài 11 trang in 51–61. Chưa build hoặc phát hành.
 - [Đợt Đại Diệc 7 / Tam Ngươn](docs/DAI_DIEC_SOURCE_7.md): tự tra sao hạn theo bảng, tuổi cất nhà, Tam Tai, 12 Trực sanh khắc; giữ riêng dị bản. Chưa build hoặc phát hành.
 - [Đợt Đại Độn 1](docs/DAI_DON_SOURCE_1.md): Kim Lâu/Khoan Ốc theo sách, ngoại lệ và mâu thuẫn tuổi 56, bổ sung chi tiết Tam Tai và chín sao theo Tam Ngươn; tiêu chuẩn diễn giải đầy đủ ý. Chưa build hoặc phát hành.
+- [Đợt Ngũ sắc 1](docs/NGU_SAC_SOURCE_1.md): 16/125 lời luận chi tiết theo Sách Coi Bói, mở trực tiếp cả từ lịch sử; không bịa kết quả khi chưa có dữ liệu. Chưa build hoặc phát hành.
