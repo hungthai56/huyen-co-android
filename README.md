@@ -8,7 +8,23 @@
 - Các chức năng xem ngày, tướng, giải mộng đầy đủ sẽ cần dữ liệu đã kiểm chứng; không hiển thị tính năng giả.
 ## Build
 Actions → Android CI → Artifacts (APK debug dùng thử). Chỉ phát hành APK release khi đã cài đặt khóa ký ổn định.
-## Ký APK một lần
+## Thiết lập phát hành lần đầu trên Windows (khuyến nghị)
+
+Sau khi CI build debug thành công, dùng [công cụ Setup-AndroidSigning.ps1](tools/Setup-AndroidSigning.ps1). Công cụ kiểm tra đúng tài khoản hungthai56, cài GitHub CLI/JDK nếu thiếu và được đồng ý, tạo hoặc tái sử dụng khóa ký cục bộ, lưu 4 GitHub Actions Secrets qua GitHub CLI rồi kích hoạt Android CI. Không thay khóa nếu đã có release. Không cần PAT.
+
+Mở Windows PowerShell bình thường, tải công cụ từ commit cố định rồi chạy:
+
+```powershell
+$script = Join-Path $env:TEMP 'Setup-AndroidSigning.ps1'
+Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/hungthai56/huyen-co-android/6b286645e80a9d66ef2d3a280f245c0a88632699/tools/Setup-AndroidSigning.ps1' -OutFile $script
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File $script
+```
+
+Đăng nhập GitHub trong trình duyệt nếu được yêu cầu. Tạo mật khẩu ký ngẫu nhiên tối thiểu 16 ký tự chữ/số và lưu ở trình quản lý mật khẩu. Bản sao khóa tại `%LOCALAPPDATA%\HuyenCo\Signing\huyen-co-release.jks` cần sao lưu an toàn. Không gửi khóa, mật khẩu hoặc mã xác thực cho người khác. Nếu công cụ báo đã có release hoặc thiếu khóa gốc, không tạo khóa thay thế.
+
+Khi workflow ký và phát hành thành công, tải APK lần đầu tại https://github.com/hungthai56/huyen-co-android/releases/latest. Không cài bản debug nếu muốn cập nhật lên bản release mà không phải gỡ app.
+
+## Ký APK thủ công (phương án dự phòng)
 Tạo keystore trên máy tin cậy bằng keytool (JDK 17):
 `keytool -genkeypair -v -keystore huyen-co-release.jks -alias huyenco -keyalg RSA -keysize 2048 -validity 10000`
 Giữ bản sao khóa và mật khẩu riêng. Trong Settings → Secrets and variables → Actions, tạo 4 repository secrets:
