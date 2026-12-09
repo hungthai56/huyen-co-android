@@ -1,5 +1,10 @@
 # Huyền Cơ Android
 Ứng dụng tra cứu huyền học cổ truyền Việt Nam. Kotlin + Jetpack Compose; dữ liệu tính toán tách khỏi lời giải.
+## v0.9.0 — Giao diện thương mại (mã nguồn, chưa build)
+- Trang chủ dashboard gọn, sáu lối tắt, ngày âm dương và sự kiện sắp tới; 29 đường dẫn chức năng được phân nhóm, tìm tiếng Việt bỏ dấu và chỉ mục cổ thư.
+- Điều hướng 5 tab, mở thẳng chức năng con, icon Canvas thống nhất, hoạt ảnh nhẹ, ghi chú phương pháp thu gọn.
+- Huyền ngọc tối, Giấy ngà sáng và Theo thiết bị, lưu lựa chọn. Không đổi thuật toán, dữ liệu hoặc package ID.
+- [docs/GIAO_DIEN_THUONG_MAI.md](docs/GIAO_DIEN_THUONG_MAI.md): checklist QA. Đã rà tĩnh 29 route; chưa chạy test, chưa build APK, chưa đo hiệu năng hay kiểm thử giao diện thực tế.
 ## v0.8.0 — Cá nhân hóa (mã nguồn, chưa build)
 - Hồ sơ ngày giờ sinh dùng chung cho cân xương, lá số và phong thủy; lưu/sửa/xóa sự kiện, lưu ngày từ kết quả chọn ngày.
 - Đánh dấu trang cổ thư, widget lịch âm/can chi/giờ hoàng đạo, ghim qua launcher nếu hỗ trợ.
