@@ -196,53 +196,50 @@ class MainActivity:ComponentActivity(){
     }
     if(result){
         val w=ClassicEngine.weight(selectedYear,selectedMonth,selectedDay,selectedHour,selectedLeap)
-        Panel{
-            Text("SÁCH COI SỐ · tr. 7–17",color=Muted,fontSize=12.sp)
-            Text(ClassicEngine.display(w.total),fontSize=32.sp,color=Gold,fontWeight=FontWeight.Bold)
-            listOf("Năm" to w.year,"Tháng" to w.month,"Ngày" to w.day,"Giờ" to w.hour).forEach{(label,n)->
-                Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Text(label);Text(ClassicEngine.display(n),color=Gold)}
-            }
-            HorizontalDivider()
-            val reading=WeightReadings.find(w.total)
-            if(reading!=null){
-                Text("Lời tổng đoán theo cổ thư",color=Gold,fontSize=20.sp)
-                Text(reading,style=MaterialTheme.typography.bodyLarge)
-                Text("Lược giải theo Sách Coi Số, mục "+(w.total-21)+". Ý cát hung của sách được giữ lại; đây là quan niệm truyền thống.",fontSize=12.sp,color=Muted)
-            }
-            val entry=WeightSource.find(w.total)
-            if(entry!=null){
-                Text("Lời tổng đoán · trang in ${entry.printedPage}",color=Gold)
-            }else Text("Tổng này không có mục tương ứng trong ấn bản.",color=Muted)
-        }
         val other=DaiDiecWeight.weight(selectedYear,selectedMonth,selectedDay,selectedHour,selectedLeap)
         Panel{
-            Text("ĐẠI DIỆC TOÀN BỘ · BÀI 7",color=Muted,fontSize=12.sp)
-            if(other==null){
-                Text("Chưa áp dụng cho tháng nhuận",color=Gold,fontSize=20.sp)
-                Text("Bài 7 không ghi cách xử lý tháng nhuận. Không lấy quy tắc của Sách Coi Số để thay thế.",color=Muted)
-            }else{
-                Text(ClassicEngine.display(other.total),fontSize=32.sp,color=Gold,fontWeight=FontWeight.Bold)
-                listOf(Triple("Năm",w.year,other.year),Triple("Tháng",w.month,other.month),Triple("Ngày",w.day,other.day),Triple("Giờ",w.hour,other.hour)).forEach{(label,first,second)->
-                    Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){
-                        Text(label)
-                        Text(ClassicEngine.display(second)+if(first!=second)" (khác Sách Coi Số: "+ClassicEngine.display(first)+")" else "",color=Gold,fontSize=13.sp)
-                    }
+            Text("Thông tin dùng để luận",color=Gold,fontSize=20.sp)
+            Text(ClassicEngine.years[selectedYear]+" · Ngày "+selectedDay+" tháng "+selectedMonth+(if(selectedLeap)" nhuận" else "")+" · Giờ "+ClassicEngine.branches[selectedHour])
+            if(solarMode)Text("Dương lịch: "+birth.format(DateTimeFormatter.ofPattern("dd/MM/yyyy"))+" · "+birthTime+" · "+if(useLapXuan)"Năm theo Lập Xuân" else "Năm âm lịch",color=Muted,fontSize=13.sp)
+            if(selectedLeap)Text("Sách Coi Số: dùng trọng lượng tháng "+(if(selectedDay>15)selectedMonth%12+1 else selectedMonth)+"; Đại Diệc chưa có quy ước tháng nhuận.",color=Muted)
+            HorizontalDivider()
+            Text("Đối chiếu hai bảng cân lượng",color=Gold,fontSize=18.sp)
+            Row(Modifier.fillMaxWidth()){
+                Text("Thành phần",Modifier.weight(1f),fontSize=12.sp,color=Muted)
+                Text("Coi Số",Modifier.weight(1f),fontSize=12.sp,color=Muted)
+                Text("Đại Diệc",Modifier.weight(1f),fontSize=12.sp,color=Muted)
+            }
+            listOf(Triple("Năm",w.year,other?.year),Triple("Tháng",w.month,other?.month),Triple("Ngày",w.day,other?.day),Triple("Giờ",w.hour,other?.hour),Triple("Tổng",w.total,other?.total)).forEach{(label,first,second)->
+                Row(Modifier.fillMaxWidth()){
+                    Text(label,Modifier.weight(1f))
+                    Text(first.toString()+" chỉ",Modifier.weight(1f),color=Gold)
+                    Text(second?.let{it.toString()+" chỉ"}?:"—",Modifier.weight(1f),color=if(second!=null&&second!=first)UiPalette.bad else Gold)
                 }
-                HorizontalDivider()
-                val reading=DaiDiecWeight.reading(other.total)
-                if(reading!=null){
-                    Text("Lời tổng đoán theo Đại Diệc Toàn Bộ",color=Gold,fontSize=20.sp)
-                    Text(reading.summary,style=MaterialTheme.typography.bodyLarge)
-                    Text("Lược giải Bài 7 · Số "+reading.total+" chỉ · tr. in "+reading.printedPage+" (PDF "+reading.pdfPage+").",color=Muted,fontSize=12.sp)
-                }else Text("Tổng này nằm ngoài khoảng 22–71 chỉ có lời đoán trong sách.",color=Muted)
-                Text("Bảng lượng chỉ: tr. in 14–15 (PDF 15–16).",color=Muted,fontSize=12.sp)
+            }
+            if(other!=null){
+                val dif=other.total-w.total
+                Text(if(dif==0)"Cùng tổng lượng chỉ, nhưng lời luận của hai sách vẫn độc lập." else "Chênh lệch: "+kotlin.math.abs(dif)+" chỉ. Đại Diệc "+(if(dif>0)"cao hơn" else "thấp hơn")+". Không lấy trung bình.",color=Muted)
             }
         }
-        DetailDisclosure("Vì sao hai sách có thể khác nhau?"){
-            Text("Hai ấn bản có bảng trọng lượng và lời tổng đoán riêng. Không lấy tổng trung bình, không trộn lời giải. Cùng số chỉ vẫn có thể có lời đoán khác nhau. Đây là các lời luận cổ truyền, không phải dự báo được kiểm chứng.",color=Muted)
+        Panel{
+            WeightReadingContent(w.total,false)
+        }
+        Panel{
+            if(other==null){
+                Text("Đại Diệc Toàn Bộ · Bài 7",color=Gold,fontSize=20.sp)
+                Text("Chưa áp dụng cho tháng nhuận",color=Muted)
+                Text("Bài 7 không ghi quy ước tháng nhuận; không tự dùng cách tính của Sách Coi Số.")
+            }else WeightReadingContent(other.total,true)
+        }
+        DetailDisclosure("Cách đọc kết quả và hai phương pháp"){
+            Text("Cân lượng là phép cộng bốn trọng lượng năm, tháng, ngày, giờ (đơn vị chỉ). 10 chỉ là 1 lượng. Không phải cân nặng thật của cơ thể.")
+            Text("Sách Coi Số tr. 7–9: Giáp Tý, tháng Giêng, ngày mùng một, giờ Tý: 12 + 6 + 5 + 16 = 39 chỉ.")
+            Text("Đại Diệc Toàn Bộ bài 7 tr. 14–15: Bính Thân, tháng sáu, ngày 28, giờ Sửu: 5 + 16 + 8 + 6 = 35 chỉ. Ví dụ in ghi 3 giờ rưỡi là giờ Sửu; không tự đổi quy ước của sách. Có thể nhập chi giờ thủ công.")
+            Text("Mỗi lời luận được diễn ý riêng theo đúng mục lượng chỉ của sách. Không lấy tổng cao hơn làm mặc định tốt hơn, không suy ra tuổi thọ, tuổi cưới, bệnh tật hay nghi thức khi đoạn sách không nêu.")
         }
     }
 }
+
 @Composable private fun SettingsScreen(initialRelease:Release?){
     Header("Cài đặt","Huyền Cơ v"+BuildConfig.VERSION_NAME)
     val context=LocalContext.current
