@@ -22,7 +22,7 @@ internal fun todayVN()=LocalDate.now(ZoneOffset.ofHours(7))
 @Composable internal fun SolarPicker(date:LocalDate,onDate:(LocalDate)->Unit){
     val context=LocalContext.current
     OutlinedButton(onClick={
-        DatePickerDialog(context,{_,y,m,d->onDate(LocalDate.of(y,m+1,d))},date.year,date.monthValue-1,date.dayOfMonth).apply {
+        DatePickerDialog(context,if(UiPalette.dark)android.R.style.Theme_Material_Dialog_Alert else android.R.style.Theme_Material_Light_Dialog_Alert,{_,y,m,d->onDate(LocalDate.of(y,m+1,d))},date.year,date.monthValue-1,date.dayOfMonth).apply {
             datePicker.minDate=LocalDate.of(VietCalendar.MIN_YEAR,1,1).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
             datePicker.maxDate=LocalDate.of(VietCalendar.MAX_YEAR,12,31).atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
             show()
@@ -31,7 +31,7 @@ internal fun todayVN()=LocalDate.now(ZoneOffset.ofHours(7))
 }
 @Composable internal fun BirthTimePicker(hour:Int,minute:Int,onTime:(Int,Int)->Unit){
     val context=LocalContext.current
-    OutlinedButton(onClick={TimePickerDialog(context,{_,h,m->onTime(h,m)},hour,minute,true).show()},modifier=Modifier.fillMaxWidth()){
+    OutlinedButton(onClick={TimePickerDialog(context,if(UiPalette.dark)android.R.style.Theme_Material_Dialog_Alert else android.R.style.Theme_Material_Light_Dialog_Alert,{_,h,m->onTime(h,m)},hour,minute,true).show()},modifier=Modifier.fillMaxWidth()){
         Text("%02d:%02d".format(hour,minute)+"  ·  Giờ "+ClassicEngine.branches[VietCalendar.hourBranch(LocalTime.of(hour,minute))])
     }
 }
