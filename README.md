@@ -2,7 +2,7 @@
 Ứng dụng tra cứu huyền học cổ truyền Việt Nam. Kotlin + Jetpack Compose; dữ liệu tính toán tách khỏi lời giải.
 ## v1.0.0 — Release candidate (kiểm thử trước phát hành)
 - Chốt mã nguồn 29 đường dẫn và toàn bộ module đã triển khai. Chưa xác nhận APK chạy thực tế.
-- Kiểm thử và build debug khi tăng phiên bản trên main; chỉ phát hành bản ký khi chạy Android CI thủ công với publish=true.
+- Khi tăng phiên bản trên main, tự động kiểm thử, build, ký và phát hành APK nếu đã có đủ bốn signing secrets. Nếu thiếu, chỉ tạo APK debug và cảnh báo; không công bố APK chưa ký.
 - Kiểm tra package, versionCode, versionName, chữ ký APK cập nhật và chữ ký bản phát hành trước. Đính kèm SHA256 khi phát hành.
 - [Quy trình phát hành và checklist thiết bị](docs/RELEASE_1_0.md).
 ## v0.9.0 — Giao diện thương mại (mã nguồn, chưa build)
@@ -61,7 +61,7 @@
 - Kiểm tra bản cập nhật GitHub Releases; tải APK và mở trình cài đặt Android.
 - Các chức năng xem ngày, tướng, giải mộng đầy đủ sẽ cần dữ liệu đã kiểm chứng; không hiển thị tính năng giả.
 ## Build (chỉ khi đã chốt phát triển)
-Actions → Android CI → Run workflow → publish=false để kiểm thử, hoặc xem lượt tự động khi tăng phiên bản. APK debug chỉ dùng thử. Chỉ chọn publish=true sau khi kiểm thử và cấu hình khóa ký ổn định.
+Khi cập nhật gradle.properties trên main, workflow tự kiểm thử và phát hành nếu đủ cấu hình khóa ký. Có thể chạy thủ công Actions → Android CI → Run workflow → publish=false để chỉ kiểm thử, hoặc publish=true để phát hành. APK debug chỉ dùng thử.
 ## Thiết lập phát hành lần đầu trên Windows (khuyến nghị)
 
 Sau khi CI build debug thành công, dùng [công cụ Setup-AndroidSigning.ps1](tools/Setup-AndroidSigning.ps1). Công cụ kiểm tra đúng tài khoản hungthai56, cài GitHub CLI/JDK nếu thiếu và được đồng ý, tạo hoặc tái sử dụng khóa ký cục bộ, lưu 4 GitHub Actions Secrets qua GitHub CLI rồi kích hoạt Android CI. Không thay khóa nếu đã có release. Không cần PAT.
