@@ -33,8 +33,8 @@ class DaiDiecDestinyTest {
         assertTrue(duong.summary.contains("thuộc Mộc"))
         assertEquals(27,duong.ritualDay)
     }
-    @Test fun onlyReadSections(){
-        assertEquals((0..41).toList(),DaiDiecDestiny.ages.map{it.index})
+    @Test fun allSixtyAgeSections(){
+        assertEquals((0..59).toList(),DaiDiecDestiny.ages.map{it.index})
         assertEquals("Bế",DaiDiecDestiny.age(0)!!.truc)
         assertEquals("Chấn",DaiDiecDestiny.age(0)!!.palace)
         assertEquals("28–29",DaiDiecDestiny.age(4)!!.pages)
@@ -54,6 +54,19 @@ class DaiDiecDestinyTest {
         assertEquals("Định",DaiDiecDestiny.age(35)!!.truc)
         assertEquals("47–48",DaiDiecDestiny.age(36)!!.pages)
         assertEquals("Nguy",DaiDiecDestiny.age(41)!!.truc)
-        for(i in 42..59)assertNull(DaiDiecDestiny.age(i))
+        assertEquals("Càn",DaiDiecDestiny.age(42)!!.palace)
+        assertEquals("Mãn",DaiDiecDestiny.age(42)!!.truc)
+        assertEquals("51–52",DaiDiecDestiny.age(43)!!.pages)
+        assertEquals("Khai",DaiDiecDestiny.age(46)!!.truc)
+        assertEquals("Khai",DaiDiecDestiny.age(47)!!.truc)
+        assertEquals("Phá",DaiDiecDestiny.age(48)!!.truc)
+        assertEquals("Chấn",DaiDiecDestiny.age(54)!!.palace)
+        assertEquals("60–61",DaiDiecDestiny.age(58)!!.pages)
+        assertEquals("Cấn",DaiDiecDestiny.age(59)!!.palace)
+        assertEquals("Nguy",DaiDiecDestiny.age(59)!!.truc)
+        assertEquals("61",DaiDiecDestiny.age(59)!!.pages)
+        assertTrue((0..59).all{DaiDiecDestiny.age(it)!!.summary.isNotBlank()})
+        assertNull(DaiDiecDestiny.age(-1))
+        assertNull(DaiDiecDestiny.age(60))
     }
 }
