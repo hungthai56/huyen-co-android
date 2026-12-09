@@ -1,13 +1,23 @@
 # Huyền Cơ Android
 Ứng dụng tra cứu huyền học cổ truyền Việt Nam. Kotlin + Jetpack Compose; dữ liệu tính toán tách khỏi lời giải.
+## v0.2.0 — Cổ thư số hóa (đang phát triển, chưa build)
+- Lịch Việt UTC+7, chuyển đổi âm ↔ dương, tháng nhuận, lịch tháng, can chi ngày/tháng/năm và tiết khí gần đúng.
+- Phạm vi ngày dương 1976–2099; phép tính thiên văn gần đúng dựa trên công thức Meeus và quy tắc âm lịch Hồ Ngọc Đức (https://lyso.vn/co-ban/thuat-toan-tinh-am-lich-ho-ngoc-duc-t2093/). Nguồn tính lịch bổ sung độc lập, không gán cho cổ thư. Cần đối chiếu ngày sóc sát nửa đêm/giao tiết; không dùng để quyết định giờ chính xác tuyệt đối.
+- Cân xương nhập ngày giờ dương lịch tự đổi sang âm; cho chọn năm theo Lập Xuân (Sách Coi Số, trang 3–5) hoặc năm âm lịch. Tháng/ngày cân xương vẫn dùng ngày âm, không lấy tháng tiết lệnh; hỗ trợ nhập tay để giữ quy ước gốc. Giờ Tý 23:00–00:59, không tự đổi ngày ở 23:00.
+- Đối chiếu bảng 60 năm, 12 tháng, 30 ngày, 12 giờ. Trường hợp tổng 21 chỉ có thể sinh từ bảng, không có mục lời đoán tương ứng trong sách: hiển thị đúng tổng, không tự đặt lời.
+- Chỉ mục đầy đủ 50 lời tổng đoán (2 lượng 2 chỉ đến 7 lượng 1 chỉ), trang in 9–17 (PDF 11–19). Mở đúng trang scan. Chưa phải 50 mục chép toàn văn dạng văn bản.
+- Trình đọc PDF gốc cục bộ cho 4 sách. Người dùng chọn đúng PDF một lần, kiểm tra số trang và bìa; app lưu bản sao riêng, không tải lên server. Không đưa toàn văn lên repo public khi quyền sử dụng chưa xác minh.
+- Tra cứu can chi, con giáp, âm dương, hành can/chi, sinh khắc; chưa phải nạp âm, chưa lập lá số Bát tự.
+- Thêm bộ kiểm thử lịch, tháng nhuận, can chi và chỉ mục; chưa chạy Android CI cho bản mới.
+- Tạm dừng build theo push. Chỉ chạy Android CI bằng workflow_dispatch khi chủ dự án yêu cầu. Không chạy công cụ thiết lập ký cho đến khi hoàn thành lộ trình.
 ## v0.1.0 — nền tảng thử nghiệm
 - Cân xương: bảng 60 năm, 12 tháng, 30 ngày, 12 giờ chép đối chiếu Sách Coi Số trang in 7–9; nhập can chi và ngày âm lịch trực tiếp. Một số trích đoạn nguyên văn, các mục chưa nhập được thông báo rõ.
 - Ngũ sắc: mô phỏng gieo ba lượt, hiển thị tổ hợp màu; chưa nhập đủ lời giải 125 quẻ.
 - Thư viện: danh mục bốn nguồn, không sao chép toàn bộ bản scan lên repo.
 - Kiểm tra bản cập nhật GitHub Releases; tải APK và mở trình cài đặt Android.
 - Các chức năng xem ngày, tướng, giải mộng đầy đủ sẽ cần dữ liệu đã kiểm chứng; không hiển thị tính năng giả.
-## Build
-Actions → Android CI → Artifacts (APK debug dùng thử). Chỉ phát hành APK release khi đã cài đặt khóa ký ổn định.
+## Build (chỉ khi đã chốt phát triển)
+Actions → Android CI → Run workflow → Artifacts (APK debug dùng thử). Chỉ phát hành APK release khi đã cài đặt khóa ký ổn định.
 ## Thiết lập phát hành lần đầu trên Windows (khuyến nghị)
 
 Sau khi CI build debug thành công, dùng [công cụ Setup-AndroidSigning.ps1](tools/Setup-AndroidSigning.ps1). Công cụ kiểm tra đúng tài khoản hungthai56, cài GitHub CLI/JDK nếu thiếu và được đồng ý, tạo hoặc tái sử dụng khóa ký cục bộ, lưu 4 GitHub Actions Secrets qua GitHub CLI rồi kích hoạt Android CI. Không thay khóa nếu đã có release. Không cần PAT.
