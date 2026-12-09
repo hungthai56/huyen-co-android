@@ -82,6 +82,7 @@ class MainActivity:ComponentActivity(){
                 "calendar"->CalendarScreen{d->auspiciousDay=d.toEpochDay();auspiciousBack="calendar";page="auspicious"}
                 "auspicious"->key(auspiciousDay){AuspiciousScreen(auspiciousDay)}
                 "elements"->ElementsScreen()
+                "fengshui"->FengShuiScreen{openSource(SourceBook.BOI,it,"fengshui")}
                 "physiognomy"->PhysiognomyScreen{openSource(SourceBook.TUONG,it,"physiognomy")}
                 "index"->WeightIndexScreen{openSource(SourceBook.SO,it,"index")}
                 "source"->key(bookName,sourcePage){SourceReader(SourceBook.valueOf(bookName),sourcePage)}
@@ -143,6 +144,12 @@ class MainActivity:ComponentActivity(){
         Text("Giải mã giấc mơ",fontSize=21.sp)
         Text("27 nhóm mộng theo cổ thư và nhật ký riêng tư.",color=Muted)
         Button(onClick={go("dream")},modifier=Modifier.fillMaxWidth()){Text("Tra cứu giấc mơ")}
+    }
+    Panel{
+        Text("風 水",color=Gold,fontSize=27.sp)
+        Text("Phong thủy & Hợp tuổi",fontSize=21.sp)
+        Text("Hướng nhà, la bàn, thước Lỗ Ban, tuổi làm nhà và nạp âm.",color=Muted)
+        Button(onClick={go("fengshui")},modifier=Modifier.fillMaxWidth()){Text("Khám phá phong thủy")}
     }
     Panel{
         Text("Can chi & Ngũ hành",fontSize=21.sp,color=Gold)
