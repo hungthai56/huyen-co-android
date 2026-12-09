@@ -28,6 +28,7 @@ class TamNguonRulesTest {
         assertEquals("Sanh khí",TamNguonRules.direction(0,6).fortune)
         assertEquals("Tuyệt mạng",TamNguonRules.direction(0,4).fortune)
         assertEquals("Khôn",TamNguonRules.palaces[TamNguonRules.printedPalace(1992)!!.male])
-        assertNull(TamNguonRules.printedPalace(1993))
+        assertEquals("Đoài",TamNguonRules.palaces[TamNguonRules.printedPalace(1993)!!.male])
+        assertNull(TamNguonRules.printedPalace(2044))
     }
 }
