@@ -30,7 +30,16 @@ object ClassicalAdvice {
         22 to Advice("Sách nêu cách ứng xử thương người mà không nuôi lòng thù giận khi gặp phụ ơn.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 39"),
         24 to Advice("Sách khuyên tu niệm, ăn chay và tránh ác đức; đây là lời dặn theo tín ngưỡng cổ.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 40"),
         26 to Advice("Sách mô tả điều bất lợi của nóng giận, ỷ mạnh hiếp yếu; lời nhắc rút trực tiếp từ đoạn luận, không phải nghi thức.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 42"),
-        27 to Advice("Giữ tròn nhân nghĩa, phước đức; tránh tham tài và ở ác.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 42")
+        27 to Advice("Giữ tròn nhân nghĩa, phước đức; tránh tham tài và ở ác.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 42"),
+        28 to Advice("Sách nêu có chí thì có ngày làm nên, và mô tả giận rồi dịu, bỏ qua. Đây là lời nhắc về cách hành xử, không phải phép giải hạn.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 43"),
+        30 to Advice("Lời nhắc từ đoạn luận: nóng nảy và đánh nhau khi bị thách đố là điều bất lợi.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 44"),
+        31 to Advice("Lời nhắc từ chuyện vay tiền để cho người khác rồi không đòi lại được; sách cũng mô tả cách nhường nhịn khi gặp lời hung dữ.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 45"),
+        33 to Advice("Đoạn luận nêu lòng ngay thẳng, không tham và lo trả tiền cho người đã giúp.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 46"),
+        34 to Advice("Sách dặn dằn bớt tâm tính, nhắc chuyện nóng nảy khi bị thách đố và đồ đạc tiền của dễ mất; cuối đoạn nói đến làm việc từ thiện.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 46"),
+        35 to Advice("Sách nói đến tu niệm, ăn chay và sống có nhân đức; lời ghi theo tín ngưỡng cổ, không phải điều bắt buộc.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 47"),
+        37 to Advice("Sách nêu không có lòng độc ác hại người; lưu ý chuyện vay tiền cho người khác rồi bị quỵt.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 48"),
+        39 to Advice("Đoạn luận mô tả cách dùng lời êm dịu khi gặp người lấn thế; nhắc việc cho bạn mượn tiền dễ gặp phụ ơn.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 49"),
+        41 to Advice("Giữ trung nghĩa, phước đức; tránh tham tài và ác đức.", "Đại Diệc Toàn Bộ · bài 11 · tr. in 50")
     )
     fun star(name:String)=starAdvice[name]
     fun limit(name:String)=limitAdvice[name]
