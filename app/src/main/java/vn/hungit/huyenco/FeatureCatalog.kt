@@ -17,7 +17,7 @@ internal object FeatureCatalog {
         Feature("fengshui:AGE","Tuổi làm nhà","Bảng tuổi cất nhà, Trực sanh khắc","house","Phong thủy","tuổi xây nhà kim lâu hoang ốc hoan ốc tam tai đòn dông đòn tay"),
         Feature("fengshui:PAIR","Phối cung cưới gả","Tra cung theo cổ thư","heart","Phong thủy","vợ chồng cưới gả"),
         Feature("library","Nội dung & tiến độ","Tra cứu nội bộ, mục chưa có","book","Thư viện","sách coi số coi tướng đoán mộng coi bói"),
-        Feature("index","Lời tổng đoán","50 mục cân xương","book","Thư viện","lượng chỉ cổ thư"),
+        Feature("index","Lời tổng đoán","100 mục cân xương từ hai sách","book","Thư viện","lượng chỉ cổ thư"),
         Feature("personal","Cá nhân","Hồ sơ, sự kiện, sao lưu","person","Tiện ích","gia đình sự kiện sao lưu backup"),
         Feature("settings","Cài đặt","Giao diện và cập nhật","settings","Tiện ích","sáng tối dark light phiên bản")
     )
