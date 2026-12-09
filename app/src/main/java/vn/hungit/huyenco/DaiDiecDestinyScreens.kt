@@ -47,7 +47,8 @@ import java.time.LocalDate
     val reading=DaiDiecDestiny.age(yearIndex)
     if(reading!=null)Panel{
         Text(ClassicEngine.years[reading.index],color=Gold,fontSize=27.sp)
-        Text("Cung "+reading.palace+" · Mạng "+reading.element+" · Trực "+reading.truc)
+        Text("Cung sanh "+reading.palace+" · Mạng "+reading.element+" · Trực "+reading.truc)
+        Text("Trực ghi trong bài 11 dùng cho việc gác đòn dông, thả đòn tay; xem thêm bài 12, tr. in 61.",color=Muted,fontSize=12.sp)
         HorizontalDivider()
         Text("Đoán vận mạng",color=Gold,fontSize=20.sp)
         Text(reading.summary,style=MaterialTheme.typography.bodyLarge)
@@ -55,10 +56,10 @@ import java.time.LocalDate
         Text("Đại Diệc Toàn Bộ · Bài 11 · tr. in "+reading.pages+" · Lược giải",color=Muted,fontSize=12.sp)
     }else if(yearIndex>=0)Panel{
         Text("Chưa nhập lời luận tuổi này",color=Gold,fontSize=18.sp)
-        Text("Bài 11 đang được số hóa từng mục. Không dùng lời đoán của tuổi khác để thay thế.",color=Muted)
+        Text("Không tìm được mục tuổi tương ứng. Không dùng lời đoán của tuổi khác để thay thế.",color=Muted)
     }
     DetailDisclosure("Phạm vi dữ liệu"){
-        Text("Đã nhập ${DaiDiecDestiny.ages.size} mục đầu, từ Giáp Tý đến Ất Tỵ (tr. in 26–50, PDF 27–51). Lời luận theo tuổi Can Chi, không phải lá số Tử Vi Đẩu Số. Các mục khác chưa có lời luận trực tiếp.")
+        Text("Đã nhập lược giải ${DaiDiecDestiny.ages.size}/60 tuổi, từ Giáp Tý đến Quý Hợi (tr. in 26–61, PDF 27–62). Lời luận theo tuổi Can Chi, không phải lá số Tử Vi Đẩu Số. Chưa chép toàn văn thơ hoặc tách đầy đủ lời luận riêng nam nữ.")
     }
 }
 @Composable private fun DaiDiecSeasonPanel(){
