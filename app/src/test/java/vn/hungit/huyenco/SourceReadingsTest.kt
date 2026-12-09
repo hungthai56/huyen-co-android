@@ -12,11 +12,11 @@ class SourceReadingsTest {
         assertTrue(WeightReadings.find(39)!!.contains("chiêm bao"))
     }
     @Test fun oracleVerifiedCoverage(){
-        assertEquals(67,OracleReadings.count)
+        assertEquals(105,OracleReadings.count)
         assertEquals("183–184",OracleReadings.find(1)!!.pages)
         assertTrue(OracleReadings.find(3)!!.explanation.contains("từ trên xuống"))
-        val grades=listOf("Thượng thượng","Thượng thượng","Thượng trung","Trung hạ","Trung bình","Thượng thượng","Thượng thượng","Thượng trung","Thượng thượng","Trung hạ","Thượng thượng","Hạ hạ","Thượng trung","Trung bình","Trung bình","Hạ hạ","Trung hạ","Hạ hạ","Trung bình","Thượng trung","Hạ hạ","Trung hạ","Thượng trung","Trung bình","Trung bình","Thượng thượng","Thượng trung","Trung bình","Thượng thượng","Hạ hạ","Thượng thượng","Thượng trung","Trung bình","Hạ hạ","Trung bình","Hạ hạ","Thượng thượng","Thượng trung","Trung hạ","Trung bình","Thượng thượng","Thượng trung","Trung hạ","Thượng thượng","Thượng thượng","Hạ hạ","Hạ hạ","Thượng trung","Trung hạ","Hạ hạ","Thượng thượng","Thượng thượng","Hạ hạ","Trung hạ","Thượng trung","Thượng thượng","Thượng thượng","Thượng thượng","Trung hạ","Thượng trung","Hạ hạ","Trung hạ","Trung hạ","Thượng trung","Hạ hạ","Hạ hạ","Trung bình")
-        for(i in 1..67){
+        val grades=listOf("Thượng thượng","Thượng thượng","Thượng trung","Trung hạ","Trung bình","Thượng thượng","Thượng thượng","Thượng trung","Thượng thượng","Trung hạ","Thượng thượng","Hạ hạ","Thượng trung","Trung bình","Trung bình","Hạ hạ","Trung hạ","Hạ hạ","Trung bình","Thượng trung","Hạ hạ","Trung hạ","Thượng trung","Trung bình","Trung bình","Thượng thượng","Thượng trung","Trung bình","Thượng thượng","Hạ hạ","Thượng thượng","Thượng trung","Trung bình","Hạ hạ","Trung bình","Hạ hạ","Thượng thượng","Thượng trung","Trung hạ","Trung bình","Thượng thượng","Thượng trung","Trung hạ","Thượng thượng","Thượng thượng","Hạ hạ","Hạ hạ","Thượng trung","Trung hạ","Hạ hạ","Thượng thượng","Thượng thượng","Hạ hạ","Trung hạ","Thượng trung","Thượng thượng","Thượng thượng","Thượng thượng","Trung hạ","Thượng trung","Hạ hạ","Trung hạ","Trung hạ","Thượng trung","Hạ hạ","Hạ hạ","Trung bình","Trung hạ","Trung bình","Thượng trung","Thượng thượng","Hạ hạ","Trung hạ","Trung bình","Thượng trung","Thượng thượng","Trung bình","Thượng trung","Trung hạ","Thượng thượng","Hạ hạ","Trung bình","Thượng trung","Trung bình","Trung hạ","Thượng thượng","Trung bình","Thượng trung","Trung bình","Hạ hạ","Trung hạ","Thượng trung","Hạ hạ","Trung hạ","Trung bình","Thượng thượng","Trung hạ","Thượng trung","Thượng thượng","Thượng thượng","Thượng thượng","Hạ hạ","Trung bình","Thượng thượng","Thượng trung")
+        for(i in 1..105){
             val reading=OracleReadings.find(i)!!
             val entry=OracleCatalog.byNumber(i)!!
             assertEquals(grades[i-1],reading.grade)
@@ -71,7 +71,18 @@ class SourceReadingsTest {
         assertTrue(OracleReadings.find(66)!!.conditions!!.contains("Xuân"))
         assertEquals(listOf(2,3,0),OracleCatalog.byNumber(67)!!.colors)
         assertTrue(OracleReadings.find(67)!!.explanation.contains("Ngũ Tử Tư"))
-        assertNull(OracleReadings.find(68))
+        assertTrue(OracleReadings.find(69)!!.explanation.contains("Biện Hòa"))
+        assertTrue(OracleReadings.find(70)!!.explanation.contains("Phạm Lãi"))
+        assertTrue(OracleReadings.find(75)!!.prediction.contains("cầu duyên"))
+        assertEquals(233,OracleCatalog.byNumber(79)!!.printedPage)
+        assertEquals(234,OracleCatalog.byNumber(81)!!.printedPage)
+        assertEquals(listOf(4,4,4),OracleCatalog.byNumber(101)!!.colors)
+        assertTrue(OracleReadings.find(101)!!.conditions!!.contains("chính Bắc"))
+        assertTrue(OracleReadings.find(102)!!.prediction.contains("người tốt chỉ dẫn"))
+        assertTrue(OracleReadings.find(103)!!.explanation.contains("chín năm"))
+        assertTrue(OracleReadings.find(104)!!.explanation.contains("Hàn Dũ"))
+        assertTrue(OracleReadings.find(105)!!.advice!!.contains("làm lành"))
+        assertNull(OracleReadings.find(106))
         assertNull(OracleReadings.find(125))
         assertNull(OracleReadings.find(0))
     }
