@@ -233,6 +233,12 @@ private fun groupsLabel(group:Int)=DreamCatalog.topics.firstOrNull{it.number==gr
             8->"Cổng, giếng, bếp"
             9->"Vàng bạc, tiền lụa"
             10->"Gương & trang sức"
+            11->"Đồ gia dụng"
+            12->"Thuyền, xe, du hành"
+            13->"Đường, cầu, chợ"
+            14->"Vợ chồng & gia đình"
+            15->"Ăn uống & hoa trái"
+            16->"Phần mộ, quan quách"
             else->it.title
         }}
         var groupMenu by remember{mutableStateOf(false)}
