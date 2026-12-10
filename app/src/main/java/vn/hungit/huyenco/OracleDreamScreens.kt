@@ -172,14 +172,90 @@ private class ReflectionStore(context:Context){
     }
 }
 @Composable internal fun DreamScreen(){
-    Header("Nhật ký giấc mơ","Ghi lại giấc mơ và tra cứu lại nhật ký đã lưu")
-    Panel{
-        Text("Giải mộng theo cổ thư: chưa có",color=Gold)
-        Text("Đã có chỉ mục 27 nhóm trong Sách Đoán Mộng nhưng chưa nhập lời đoán cho từng tình huống. Chưa đưa ra kết quả giải mộng.",color=Muted)
+    Header("Giải mộng cổ thư","Tra từng tình huống và ghi nhật ký riêng tư")
+    var tab by rememberSaveable{mutableIntStateOf(0)}
+    Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){
+        FilterChip(tab==0,{tab=0},{Text("Tra cứu")})
+        FilterChip(tab==1,{tab=1},{Text("Nhật ký")})
+        FilterChip(tab==2,{tab=2},{Text("Lời dặn")})
     }
-    val context=LocalContext.current
-    val store=remember(context){ReflectionStore(context)}
-    NoteList(store,"dream")
+    when(tab){
+        1->{
+            val context=LocalContext.current
+            val store=remember(context){ReflectionStore(context)}
+            NoteList(store,"dream")
+        }
+        2->DreamGuidance()
+        else->DreamLookup()
+    }
+}
+@Composable private fun DreamGuidance(){
+    Panel{
+        Text("Trước khi giải mộng",color=Gold,fontSize=20.sp)
+        Text(DreamReadings.advice)
+        Text("Sách Đoán Mộng · tr. in 148",color=Muted,fontSize=12.sp)
+    }
+    Panel{
+        Text("Sửa đức trừ mộng",color=Gold,fontSize=20.sp)
+        Text(DreamReadings.ethics)
+        HorizontalDivider()
+        Text("Phun nước giải mộng",color=Gold,fontSize=20.sp)
+        Text(DreamReadings.ritual)
+        Text("Sách Đoán Mộng · Khảo về Nghĩa Mộng · tr. in 149",color=Muted,fontSize=12.sp)
+    }
+    Text("Những lời luận là tín ngưỡng cổ, không xác định bệnh tật, cái chết, thai kỳ hoặc sự kiện tương lai. Không cần thực hiện nghi thức hay mua vật phẩm vì một giấc mơ.",color=Muted,fontSize=13.sp)
+}
+@Composable private fun DreamLookup(){
+    var query by rememberSaveable{mutableStateOf("")}
+    var group by rememberSaveable{mutableIntStateOf(0)}
+    var page by rememberSaveable{mutableIntStateOf(0)}
+    var selected by rememberSaveable{mutableIntStateOf(-1)}
+    val matches=remember(query,group){DreamReadings.search(query,group.takeIf{it!=0})}
+    val pages=remember(matches){matches.chunked(15)}
+    val activePage=page.coerceIn(0,(pages.size-1).coerceAtLeast(0))
+    Panel{
+        Text("${DreamReadings.entries.size} tình huống · ${DreamReadings.coveredGroups.size}/27 nhóm",color=Gold,fontSize=18.sp)
+        DetailDisclosure("Lời dặn trước khi tra cứu"){
+            Text(DreamReadings.advice)
+            Text("Nguồn: tr. in 148.",color=Muted,fontSize=12.sp)
+        }
+        OutlinedTextField(query,{query=it.take(120);page=0;selected=-1},label={Text("Tìm cảnh mộng, ví dụ: cây khô")},singleLine=true,modifier=Modifier.fillMaxWidth())
+        Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
+            listOf(0 to "Tất cả",1 to "Trời",2 to "Đất & cây").forEach{(id,title)->
+                FilterChip(group==id,{group=id;page=0;selected=-1},{Text(title)})
+            }
+        }
+        Text("Chọn đúng tình huống và điều kiện đã thấy. Từ khóa chỉ giúp tìm mục, không tự ghép lời đoán.",color=Muted,fontSize=12.sp)
+    }
+    if(matches.isEmpty())Panel{
+        Text("Chưa tìm thấy tình huống",color=Gold)
+        Text("Thử từ khóa ngắn hơn hoặc đổi nhóm. Nếu chưa nhập lời luận, ứng dụng không tự tạo kết quả.")
+    }
+    else{
+        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){
+            TextButton(enabled=activePage>0,onClick={page=activePage-1;selected=-1}){Text("Trước")}
+            Text("${matches.size} mục · ${activePage+1}/${pages.size}",color=Muted,fontSize=12.sp)
+            TextButton(enabled=activePage+1<pages.size,onClick={page=activePage+1;selected=-1}){Text("Sau")}
+        }
+        pages[activePage].forEach{entry->
+            Panel{
+                Text(entry.scene,color=Gold,fontSize=17.sp)
+                TextButton(onClick={selected=if(selected==entry.id)-1 else entry.id}){Text(if(selected==entry.id)"Thu gọn" else "Xem lời luận")}
+                if(selected==entry.id){
+                    Text("Lời đoán theo sách",color=Gold)
+                    Text(entry.reading)
+                    Text("Nguồn: Sách Đoán Mộng · nhóm ${entry.group} · trang in ${entry.printedPage}.",color=Muted,fontSize=12.sp)
+                    Text("Không phải dự báo được kiểm chứng; mộng không xác định tình trạng sức khỏe hoặc sự kiện tương lai.",color=Muted,fontSize=12.sp)
+                }
+            }
+        }
+    }
+    DetailDisclosure("Các nhóm chưa có lời luận"){
+        DreamCatalog.topics.filter{it.number !in DreamReadings.coveredGroups}.forEach{topic->
+            Text("${topic.number}. ${topic.title}",color=Muted)
+        }
+        Text("Các nhóm này sẽ được bổ sung sau khi đối chiếu sách. Không cần tải PDF.",color=Muted,fontSize=12.sp)
+    }
 }
 @Composable private fun NoteList(store:ReflectionStore,key:String){
     var refresh by remember{mutableIntStateOf(0)}
