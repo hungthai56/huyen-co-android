@@ -118,3 +118,4 @@ Mỗi lần nâng cấp tăng APP_VERSION_CODE và APP_VERSION_NAME trong gradle
 - [Đợt Ngũ sắc 4](docs/NGU_SAC_SOURCE_4.md): 67/125 quẻ có diễn giải, thêm quẻ 51–67 nhóm Lam; ghi rõ bất nhất bản in ở quẻ 53, 64, 65. Chưa build hoặc phát hành.
 - [Đợt Ngũ sắc 5](docs/NGU_SAC_SOURCE_5.md): 105/125 bản ghi, đối chiếu dữ liệu có sẵn, bổ sung 101–105, sửa trang 79/81, chuẩn bị bản thử 1.0.1.
 - [Giải mộng 1](docs/DREAM_SOURCE_1.md): 122 tình huống nhóm 1–2, tra cứu nội bộ, nhật ký và lời dặn trang 148–149; còn 25 nhóm. Không build APK.
+- [Giải mộng 2](docs/DREAM_SOURCE_2.md): thêm 145 tình huống nhóm 3–6, tổng 267 mục thuộc 6/27 nhóm; lọc nội bộ, không build APK.
