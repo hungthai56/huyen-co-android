@@ -121,3 +121,4 @@ Mỗi lần nâng cấp tăng APP_VERSION_CODE và APP_VERSION_NAME trong gradle
 - [Giải mộng 2](docs/DREAM_SOURCE_2.md): thêm 145 tình huống nhóm 3–6, tổng 267 mục thuộc 6/27 nhóm; lọc nội bộ, không build APK.
 - [Giải mộng 3](docs/DREAM_SOURCE_3.md): thêm 155 tình huống nhóm 7–10, tổng 422 mục thuộc 10/27 nhóm; chọn nhóm gọn và ưu tiên khớp chính xác. Không build APK.
 - [Giải mộng 4](docs/DREAM_SOURCE_4.md): thêm 177 tình huống nhóm 11–16, tổng 599 mục thuộc 16/27 nhóm; còn 11 nhóm. Không build APK.
+- [Giải mộng 5](docs/DREAM_SOURCE_5.md): thêm 158 mục nhóm 17–21, tổng 757 mục thuộc 21/27 nhóm; còn 6 nhóm. Không build APK.
