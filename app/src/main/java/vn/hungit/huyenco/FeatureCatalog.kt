@@ -11,7 +11,7 @@ internal object FeatureCatalog {
         Feature("classicaldestiny","Luận mạng cổ thư","Tuổi, mùa sanh, sao hạn","orbit","Bản mệnh","đại diệc vận mạng cửu diệu trực"),
         Feature("elements","Can chi & Ngũ hành","Thiên can, địa chi","orbit","Bản mệnh","âm dương 12 con giáp"),
         Feature("cast","Ngũ sắc","Gieo và tra 125 quẻ","spark","Chiêm vận & giải mộng","coi bói chiêm vận quẻ"),
-        Feature("dream","Nhật ký giấc mơ","Ghi chép; lời luận đang phát triển","moon","Chiêm vận & giải mộng","giấc mơ đoán mộng"),
+        Feature("dream","Giải mộng","Tra cảnh mộng và nhật ký","moon","Chiêm vận & giải mộng","giấc mơ đoán mộng"),
         Feature("fengshui:HOUSE","Hướng nhà","Cung phi Bát trạch","house","Phong thủy","đông tứ tây tứ mệnh"),
         Feature("fengshui:COMPASS","La bàn","Phương vị Bắc từ","compass","Phong thủy","đo hướng"),
         Feature("fengshui:AGE","Tuổi làm nhà","Bảng tuổi cất nhà, Trực sanh khắc","house","Phong thủy","tuổi xây nhà kim lâu hoang ốc hoan ốc tam tai đòn dông đòn tay"),
