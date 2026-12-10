@@ -42,7 +42,9 @@ class DreamReadingsTest {
         assertTrue(DreamReadings.search("than phat gian quo",6).single().reading.contains("không lành"))
     }
     @Test fun preserveSeasonAndSourceGroup(){
-        val doors=DreamReadings.search("cua nha doi moi")
+        val matches=DreamReadings.search("cua nha doi moi")
+        val doors=matches.filter{it.scene=="Cửa nhà đổi mới"}
+        assertEquals(doors,matches.take(2))
         assertEquals(listOf(7,8),doors.map{it.group})
         assertTrue(doors[0].reading.contains("trùng hưng"))
         assertTrue(doors[1].reading.contains("sinh con"))
