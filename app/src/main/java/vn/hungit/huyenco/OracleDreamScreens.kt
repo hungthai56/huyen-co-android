@@ -227,6 +227,10 @@ private class ReflectionStore(context:Context){
             4->"Y phục"
             5->"Dao, cờ, trống"
             6->"Vua, quan, thần"
+            7->"Nhà & cung điện"
+            8->"Cổng, giếng, bếp"
+            9->"Vàng bạc, tiền lụa"
+            10->"Gương & trang sức"
             else->it.title
         }}
         groups.chunked(2).forEach{pair->
