@@ -205,6 +205,8 @@ private class ReflectionStore(context:Context){
     }
     Text("Những lời luận là tín ngưỡng cổ, không xác định bệnh tật, cái chết, thai kỳ hoặc sự kiện tương lai. Không cần thực hiện nghi thức hay mua vật phẩm vì một giấc mơ.",color=Muted,fontSize=13.sp)
 }
+private fun groupsLabel(group:Int)=DreamCatalog.topics.firstOrNull{it.number==group}?.title.orEmpty()
+
 @Composable private fun DreamLookup(){
     var query by rememberSaveable{mutableStateOf("")}
     var group by rememberSaveable{mutableIntStateOf(0)}
@@ -233,12 +235,16 @@ private class ReflectionStore(context:Context){
             10->"Gương & trang sức"
             else->it.title
         }}
-        groups.chunked(2).forEach{pair->
-            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp)){
-                pair.forEach{(id,title)->
-                    FilterChip(group==id,{group=id;page=0;selected=-1},{Text(title)},modifier=Modifier.weight(1f))
+        var groupMenu by remember{mutableStateOf(false)}
+        Box(Modifier.fillMaxWidth()){
+            OutlinedButton(onClick={groupMenu=true},modifier=Modifier.fillMaxWidth()){
+                Text("Nhóm: "+(groups.firstOrNull{it.first==group}?.second?:"Tất cả")+" ▾")
+            }
+            DropdownMenu(expanded=groupMenu,onDismissRequest={groupMenu=false}){
+                groups.forEach{(id,title)->
+                    val count=if(id==0)DreamReadings.entries.size else DreamReadings.byGroup(id).size
+                    DropdownMenuItem(text={Text("$title · $count mục")},onClick={group=id;page=0;selected=-1;groupMenu=false})
                 }
-                if(pair.size==1)Spacer(Modifier.weight(1f))
             }
         }
         Text("Chọn đúng tình huống và điều kiện đã thấy. Từ khóa chỉ giúp tìm mục, không tự ghép lời đoán.",color=Muted,fontSize=12.sp)
@@ -256,6 +262,7 @@ private class ReflectionStore(context:Context){
         pages[activePage].forEach{entry->
             Panel{
                 Text(entry.scene,color=Gold,fontSize=17.sp)
+                Text("Nhóm "+entry.group+" · "+(groupsLabel(entry.group))+" · tr. "+entry.printedPage,color=Muted,fontSize=12.sp)
                 TextButton(onClick={selected=if(selected==entry.id)-1 else entry.id}){Text(if(selected==entry.id)"Thu gọn" else "Xem lời luận")}
                 if(selected==entry.id){
                     Text("Lời đoán theo sách",color=Gold)
