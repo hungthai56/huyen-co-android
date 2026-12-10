@@ -433,14 +433,16 @@ internal object DreamReadings {
     fun byGroup(group:Int)=entries.filter{it.group==group}
     private val stop=setOf("toi","minh","mo","mong","thay","giac","dem","qua","co","mot","dang","bi","duoc","va")
     fun search(query:String,group:Int?=null):List<Entry>{
-        val words=PhysiognomyCatalog.normalize(query).split(" ").filter{it.isNotBlank()&&it !in stop}.distinct()
+        val normalizedQuery=PhysiognomyCatalog.normalize(query)
+        val words=normalizedQuery.split(" ").filter{it.isNotBlank()&&it !in stop}.distinct()
         val pool=if(group==null)entries else byGroup(group)
         if(words.isEmpty())return pool
         return pool.map{e->
             val normalized=PhysiognomyCatalog.normalize(e.scene)
             val tokens=normalized.split(" ").toSet()
             e to words.count{it in tokens}
-        }.filter{it.second==words.size}.sortedBy{it.first.id}.map{it.first}
+        }.filter{it.second==words.size}.map{it.first}
+            .sortedWith(compareByDescending<Entry>{PhysiognomyCatalog.normalize(it.scene)==normalizedQuery}.thenBy{it.id})
     }
     val advice="Trang 148 phân biệt cảnh, tiếng và tình trạng bất chợt xuất hiện trong giấc ngủ với những điều thường ngày vẫn nghĩ, thấy hoặc nghe. Theo tác giả, loại sau chỉ là mơ tưởng, không dùng để luận điềm. Tác giả cũng dặn xét địa vị, hoàn cảnh, việc đang trải qua và tình cảnh trong mộng; sách chỉ nêu những trường hợp đại khái, không thể máy móc dùng một lệ cố định cho mọi giấc mơ."
     val ethics="Trang 149, mục Sửa đức trừ mộng, dẫn sách Tân Tự: vua gặp mộng xấu thì sửa đức, quan lớn sửa việc làm trong chức vụ, quan nhỏ và dân thường sửa mình. Sách xem việc tự sửa đổi là cách mong tai vạ tiêu tan theo quan niệm cổ."
