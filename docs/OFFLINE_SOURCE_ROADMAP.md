@@ -19,7 +19,7 @@
 |---|---|
 | Sách Coi Số | Phép đo tay; đầy đủ lời cân lượng và ngoại lệ nhập liệu/giao tiết. |
 | Sách Coi Tướng | Bộ vị, ngũ nhạc, tam đình, 12 cung, từng hình tướng, nốt ruồi, 72 mục vân bàn tay/vân lưng tay. |
-| Sách Đoán Mộng | Lời luận từng tình huống thuộc 27 nhóm, điều kiện, lời dặn và khảo nghĩa mộng. Nhật ký đã có. |
+| Sách Đoán Mộng | Đã nhập 122 tình huống nhóm 1–2 và lời dặn tr. 148–149; còn nhóm 3–27, các phần khảo nghĩa/khảo điềm chưa nhập. Nhật ký đã có. |
 | Sách Coi Bói | Đã nhập 125/125; kiểm lại lời luận và các phép hợp/xung/hại/hình, phương pháp gieo, lời dặn cuối sách. |
 | Đại Diệc Toàn Bộ | Mở rộng lời luận cân lượng, tuổi, nam/nữ, mùa sanh, sao/hạn, điều kiện, nghi thức, Trực và đếm đòn tay. |
 | Tam Ngươn Đại Lược | Bảng chọn ngày còn thiếu, bất tương, hung niên, tháng nhuận và điều kỵ riêng. |
