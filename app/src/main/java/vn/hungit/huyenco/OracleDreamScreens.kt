@@ -239,6 +239,11 @@ private fun groupsLabel(group:Int)=DreamCatalog.topics.firstOrNull{it.number==gr
             14->"Vợ chồng & gia đình"
             15->"Ăn uống & hoa trái"
             16->"Phần mộ, quan quách"
+            17->"Văn thơ, bút, ấn tín"
+            18->"Buồn vui & âm nhạc"
+            19->"Tiên Phật, quỷ thần"
+            20->"Xung đột & thương tích"
+            21->"Bắt bớ, hình phạt"
             else->it.title
         }}
         var groupMenu by remember{mutableStateOf(false)}
