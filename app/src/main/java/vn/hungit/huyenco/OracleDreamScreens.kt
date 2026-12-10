@@ -220,9 +220,21 @@ private class ReflectionStore(context:Context){
             Text("Nguồn: tr. in 148.",color=Muted,fontSize=12.sp)
         }
         OutlinedTextField(query,{query=it.take(120);page=0;selected=-1},label={Text("Tìm cảnh mộng, ví dụ: cây khô")},singleLine=true,modifier=Modifier.fillMaxWidth())
-        Row(horizontalArrangement=Arrangement.spacedBy(6.dp)){
-            listOf(0 to "Tất cả",1 to "Trời",2 to "Đất & cây").forEach{(id,title)->
-                FilterChip(group==id,{group=id;page=0;selected=-1},{Text(title)})
+        val groups=listOf(0 to "Tất cả")+DreamCatalog.topics.filter{it.number in DreamReadings.coveredGroups}.map{it.number to when(it.number){
+            1->"Trời"
+            2->"Đất & cây"
+            3->"Thân thể"
+            4->"Y phục"
+            5->"Dao, cờ, trống"
+            6->"Vua, quan, thần"
+            else->it.title
+        }}
+        groups.chunked(2).forEach{pair->
+            Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(6.dp)){
+                pair.forEach{(id,title)->
+                    FilterChip(group==id,{group=id;page=0;selected=-1},{Text(title)},modifier=Modifier.weight(1f))
+                }
+                if(pair.size==1)Spacer(Modifier.weight(1f))
             }
         }
         Text("Chọn đúng tình huống và điều kiện đã thấy. Từ khóa chỉ giúp tìm mục, không tự ghép lời đoán.",color=Muted,fontSize=12.sp)
