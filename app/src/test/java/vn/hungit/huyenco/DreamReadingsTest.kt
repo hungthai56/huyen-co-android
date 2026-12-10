@@ -4,12 +4,12 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class DreamReadingsTest {
-    @Test fun firstSixteenGroupsHaveStableRecords(){
-        assertEquals(599,DreamReadings.entries.size)
+    @Test fun firstTwentyOneGroupsHaveStableRecords(){
+        assertEquals(757,DreamReadings.entries.size)
         assertEquals(66,DreamReadings.byGroup(1).size)
         assertEquals(56,DreamReadings.byGroup(2).size)
-        assertEquals((1..599).toList(),DreamReadings.entries.map{it.id})
-        assertTrue(DreamReadings.entries.all{it.printedPage in 125..139 && it.scene.isNotBlank() && it.reading.isNotBlank()})
+        assertEquals((1..757).toList(),DreamReadings.entries.map{it.id})
+        assertTrue(DreamReadings.entries.all{it.printedPage in 125..142 && it.scene.isNotBlank() && it.reading.isNotBlank()})
         assertEquals(29,DreamReadings.byGroup(3).size)
         assertEquals(50,DreamReadings.byGroup(4).size)
         assertEquals(39,DreamReadings.byGroup(5).size)
@@ -24,8 +24,13 @@ class DreamReadingsTest {
         assertEquals(22,DreamReadings.byGroup(14).size)
         assertEquals(39,DreamReadings.byGroup(15).size)
         assertEquals(14,DreamReadings.byGroup(16).size)
-        assertEquals((1..16).toSet(),DreamReadings.coveredGroups)
-        assertTrue(DreamReadings.byGroup(17).isEmpty())
+        assertEquals(42,DreamReadings.byGroup(17).size)
+        assertEquals(30,DreamReadings.byGroup(18).size)
+        assertEquals(22,DreamReadings.byGroup(19).size)
+        assertEquals(36,DreamReadings.byGroup(20).size)
+        assertEquals(28,DreamReadings.byGroup(21).size)
+        assertEquals((1..21).toSet(),DreamReadings.coveredGroups)
+        assertTrue(DreamReadings.byGroup(22).isEmpty())
     }
     @Test fun lookupRequiresSpecificScenario(){
         val red=DreamReadings.search("cau vong do").single()
@@ -78,6 +83,22 @@ class DreamReadingsTest {
         assertTrue(exact(15,"Thấy bánh bột chưa ăn").reading.contains("tức khí"))
         assertTrue(exact(16,"Trên mồ mọc cây").reading.contains("cây gãy"))
         assertEquals(139,exact(16,"Người chết ra ngoài quan tài").printedPage)
+    }
+    @Test fun preserveStudyMusicAndJusticeConditions(){
+        fun exact(group:Int,scene:String)=DreamReadings.byGroup(group).single{it.scene==scene}
+        assertTrue(exact(17,"Người lấy bút của mình").reading.contains("thụt lùi"))
+        assertTrue(exact(17,"Người khác đưa bút").reading.contains("tiến triển"))
+        assertTrue(exact(17,"Được cuốn nhật lịch").reading.contains("Hoàng giáp"))
+        assertEquals(140,exact(17,"Dây cung khó lên").printedPage)
+        assertTrue(exact(18,"Trong nhà vui vẻ").reading.contains("tốt lành"))
+        assertTrue(exact(18,"Trên thềm hát vui").reading.contains("việc tang"))
+        assertTrue(exact(18,"Người bệnh đứng dậy").reading.contains("không phải căn cứ tiên lượng"))
+        assertTrue(exact(19,"Thấy thần Phật trên thềm").reading.contains("đại cát"))
+        assertTrue(exact(19,"Thấy thần Phật chẳng thành hàng").reading.contains("đại hung"))
+        assertTrue(exact(20,"Mơ tự sát").reading.contains("không luận cát hung"))
+        assertTrue(exact(21,"Gông khóa hư gãy").reading.contains("tiêu tan"))
+        assertTrue(exact(21,"Gông khóa vào nhà").reading.contains("rất xấu"))
+        assertEquals("Người khác đưa bút",DreamReadings.search("nguoi khac dua but",17).first().scene)
     }
     @Test fun sourceGuidanceRetainsConditions(){
         assertTrue(DreamReadings.advice.contains("mơ tưởng"))
