@@ -68,7 +68,7 @@ internal object DreamReadings {
         Entry(60,1,126,"Ánh chớp chiếu vào người","Sách luận có phước lành."),
         Entry(61,1,126,"Cầu vồng đỏ xuất hiện","Điềm tốt lành."),
         Entry(62,1,126,"Cầu vồng đen xuất hiện","Điềm hung dữ."),
-        Entry(63,1,126,"Ánh sáng đầy trời","Sách luận nhiều sự vui mừng."),
+        Entry(63,1,126,"Bóng dáng đầy trời","Sách luận nhiều sự vui mừng."),
         Entry(64,1,126,"Gió cuồng, mưa lớn","Sách luận điềm người qua đời."),
         Entry(65,1,126,"Gió thổi áo người","Sách luận bệnh tật."),
         Entry(66,1,126,"Gió gầm thét","Sách luận có tin từ xa."),
@@ -90,7 +90,7 @@ internal object DreamReadings {
         Entry(82,2,127,"Lên núi phá hoại","Điềm hung ác."),
         Entry(83,2,127,"Đi chơi ngắm núi cao","Sách ghi điềm tốt vào mùa xuân và mùa hạ."),
         Entry(84,2,127,"Chạy dọc bờ đất","Sách luận bệnh hoạn được trừ."),
-        Entry(85,2,127,"Ở đầu núi cao","Sách luận có việc làm ăn."),
+        Entry(85,2,127,"Ở đầu núi cao","Sách luận có việc vui mừng."),
         Entry(86,2,127,"Đi đường núi được của","Điềm có phước lộc."),
         Entry(87,2,127,"Ôm đồ vật lên núi","Sách luận sinh con sang quý."),
         Entry(88,2,127,"Cày cấy trong núi","Sách luận ăn mặc sung túc."),
@@ -131,7 +131,7 @@ internal object DreamReadings {
     )
     val coveredGroups=setOf(1,2)
     fun byGroup(group:Int)=entries.filter{it.group==group}
-    private val stop=setOf("toi","minh","mo","mong","thay","giac","dem","qua","co","mot","dang","bi","duoc","va","trong")
+    private val stop=setOf("toi","minh","mo","mong","thay","giac","dem","qua","co","mot","dang","bi","duoc","va")
     fun search(query:String,group:Int?=null):List<Entry>{
         val words=PhysiognomyCatalog.normalize(query).split(" ").filter{it.isNotBlank()&&it !in stop}.distinct()
         val pool=if(group==null)entries else byGroup(group)
