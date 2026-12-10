@@ -14,7 +14,7 @@ internal object ClassicalCoverage {
     val sources get()=listOf(
         Source("Sách Coi Số","Can Chi, lịch và 50 lời cân lượng chi tiết",listOf("Phép đo tay đoán số (tr. in 17–47)","Đã đối chiếu lời tổng đoán; tiếp tục xác minh quy ước giao tiết và cách chia nửa tháng nhuận")),
         Source("Sách Coi Tướng","Mới có dữ liệu chỉ mục; chưa mở chức năng luận tướng",listOf("Bộ vị, ngũ nhạc, tam đình, 12 cung và các hình tướng","Mắt, mũi, tai, miệng, lông mày và từng hình dạng","Nốt ruồi theo vị trí; 72 mục vân bàn tay và vân lưng tay","Hình minh họa và mô tả đúng sách, không nhận diện hoặc phán đoán người thật bằng ảnh")),
-        Source("Sách Đoán Mộng","${DreamReadings.entries.size} tình huống thuộc ${DreamReadings.coveredGroups.size}/27 nhóm; nhật ký, lời dặn tr. 148–149",listOf("Nhập nhóm 7–27 theo từng tình huống, giữ điều kiện và lời đoán","Đối chiếu các phần Khảo về Nghĩa Mộng và Khảo về điềm Mộng còn lại")),
+        Source("Sách Đoán Mộng","${DreamReadings.entries.size} tình huống thuộc ${DreamReadings.coveredGroups.size}/27 nhóm; nhật ký, lời dặn tr. 148–149",listOf("Nhập nhóm 11–27 theo từng tình huống, giữ điều kiện và lời đoán","Đối chiếu các phần Khảo về Nghĩa Mộng và Khảo về điềm Mộng còn lại")),
         Source("Sách Coi Bói","${OracleReadings.count}/125 quẻ có lời luận nội bộ; có bảng quan hệ Can Chi",listOf("Rà soát các quẻ đã nhập theo bản in, đặc biệt những chỗ bất nhất","Đối chiếu phép gieo cổ; các bảng hợp, xung, hại, hình chưa đủ căn cứ và ngoại lệ")),
         Source("Đại Diệc Toàn Bộ","50 lời cân lượng chi tiết, 60 tuổi, mùa sanh, sao hạn và một phần Trực",listOf("Mở rộng lời luận từng tuổi, các đoạn riêng nam/nữ, điều kiện và lời khuyên","Đối chiếu đầy đủ 12 Trực, phép đếm đòn tay và các phần chưa nhập","Rà soát đủ ý lời sao, hạn và nghi thức; không trộn dị bản")),
         Source("Tam Ngươn Đại Lược","Bảng tháng cưới và một phần bảng ngày cưới/dựng nhà",listOf("Ngày bất tương, hung niên, các điều kỵ và ngoại lệ; giải câu viết tắt chưa rõ","Xác minh các phép chọn ngày còn thiếu theo từng việc, tháng nhuận")),
@@ -27,7 +27,7 @@ internal object ClassicalCoverage {
         "Tử vi Đẩu Số" to "Chưa đủ quy tắc lập lá số, an sao và luận hạn từ bộ sách.",
         "Bát tự / Tứ trụ" to "Chưa đủ căn cứ luận trụ, nhật chủ, tàng can và vận.",
         "Nhân tướng, vân tay, nốt ruồi" to "Chưa có lời luận chi tiết cho từng hình tướng.",
-        "Giải mộng nhóm 7–27" to "Sáu nhóm đầu đã tra cứu được; các nhóm còn lại chưa nhập lời luận.",
+        "Giải mộng nhóm 11–27" to "Mười nhóm đầu đã tra cứu được; các nhóm còn lại chưa nhập lời luận.",
         "Nhập trạch, khai trương, nhận xe, ký hợp đồng" to "Chưa có đủ phép chọn ngày riêng từ tài liệu.",
         "Ngày tốt tổng quát, giờ hoàng đạo" to "Chưa kiểm chứng đầy đủ bảng và ngoại lệ; không hiển thị suy đoán.",
         "Nạp âm và thước Lỗ Ban" to "Chưa đối chiếu được toàn bộ dữ liệu và phép tính trong bộ tài liệu.",
